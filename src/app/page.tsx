@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ChessGame from "@/components/ChessGame";
 import Classes from "@/components/Classes";
+import Backdrop from "@/components/Backdrop";
 import Hero from "@/components/Hero";
 import Icon from "@/components/Icon";
 import Panel from "@/components/Panel";
@@ -40,11 +41,12 @@ export default async function Home() {
         </ul>
         {latest ? <p className={css.latest}>Latest post, {formatDate(latest.date)}: <Link href={`/blog/${latest.slug}`}>{postTitle(latest)}</Link></p> : null}
       </Hero>
+      <Backdrop />
       <div className="wrap">
-        <Panel id="about" title="About">
+        <Panel id="about" edit="about" title="About">
           <div className={css.about}><div className={css.words}>{s.about.map((p) => <p key={p}>{p}</p>)}</div><PhotoStack photos={s.photos} /></div>
         </Panel>
-        <Panel id="experience" title="Experience" aside={<a href={s.resume} target="_blank">Resume</a>}>
+        <Panel id="experience" edit="experience" title="Experience" aside={<a href={s.resume} target="_blank">Resume</a>}>
           <ol className={css.roles} role="list">
             {roles.map((r) => (
               <li key={r.org + r.role} className={r.current ? css.now : undefined}>
@@ -55,32 +57,32 @@ export default async function Home() {
                   <p className={css.date}>{r.date}</p>
                   <h3>{r.href ? <a href={r.href} target="_blank" rel="noopener">{r.org}</a> : r.org}</h3>
                   <p className={css.job}>{r.role}{r.place ? <span>, {r.place}</span> : null}</p>
-                  <p>{r.summary}</p>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {r.image ? <img src={r.image} alt={r.imageAlt} className={css.shot} loading="lazy" /> : null}
+                  {r.summary ? <p>{r.summary}</p> : null}
                   {r.bullets.length ? <details><summary>What I did</summary><ul>{r.bullets.map((b) => <li key={b}>{b}</li>)}</ul>{r.stack.length ? <ul className="tags" role="list">{r.stack.map((x) => <li key={x}>{icons[x] ? <Icon icon={icons[x]} size={14} /> : null}{x}</li>)}</ul> : null}</details> : null}
                 </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {r.image ? <img src={r.image} alt={r.imageAlt} className={css.shot} loading="lazy" /> : null}
               </li>
             ))}
           </ol>
         </Panel>
-        <Panel id="projects" title="Projects" aside={github ? <a href={`${github}?tab=repositories`} target="_blank" rel="noopener">All repositories</a> : undefined}><Projects projects={projects} icons={icons} /></Panel>
-        {research.length ? <Panel id="research" title="Research"><Research projects={research} icons={icons} /></Panel> : null}
+        <Panel id="projects" edit="projects" title="Projects" aside={github ? <a href={`${github}?tab=repositories`} target="_blank" rel="noopener">All repositories</a> : undefined}><Projects projects={projects} icons={icons} /></Panel>
+        {research.length ? <Panel id="research" edit="projects" title="Research"><Research projects={research} /></Panel> : null}
         <Panel id="commits" title="Commit city" aside={github ? <a href={github} target="_blank" rel="noopener">GitHub</a> : undefined}><Skyline start={commits.start} days={commits.days} /></Panel>
-        <Panel id="chess" title="Play me at chess"><ChessGame /></Panel>
-        <Panel id="education" title="Brown">
+        <Panel id="chess" edit="about" title="Play me at chess"><ChessGame line={s.chess.line} rating={s.chess.rating} /></Panel>
+        <Panel id="education" edit="education" title="Brown">
           {s.education.map((e) => (
             // eslint-disable-next-line @next/next/no-img-element
             <div key={e.school} className={css.school}>{e.logo ? <img src={e.logo} alt="" width={56} height={56} className={css.logo} /> : null}<div><h3>{e.school}</h3><p>{e.degree}, {e.date}</p>{e.activities.length ? <p className={css.soft}>{e.activities.join(", ")}</p> : null}</div></div>
           ))}
           <Classes classes={s.classes} />
         </Panel>
-        <Panel id="books" title="Books and films"><Library books={s.books} films={s.films} /></Panel>
-        <Panel id="tools" title="Tools">
+        <Panel id="books" edit="room" title="Books and movies"><Library books={s.books} films={s.films} /></Panel>
+        <Panel id="tools" edit="education" title="Tools">
           <dl className={css.tools}>{s.skills.map((k) => <div key={k.label}><dt>{k.label}</dt><dd><ul role="list" className={css.tiles}>{k.items.map((i) => <li key={i} style={{ "--c": icons[i] ? `#${icons[i].hex}` : "var(--accent)" } as React.CSSProperties}>{icons[i] ? <Icon icon={icons[i]} size={26} /> : <b aria-hidden="true">{i.replace(/[^A-Za-z]/g, "").slice(0, 3)}</b>}<span>{i}</span></li>)}</ul></dd></div>)}</dl>
         </Panel>
-        {social.length ? <Panel id="social" title="Posts" aside={<span className={css.pair}>{s.links.filter((l) => ["X", "LinkedIn", "Instagram"].includes(l.label)).map((l) => <a key={l.href} href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}</span>}><SocialWall posts={social} icons={icons} /></Panel> : null}
-        <Panel id="blog" title="Blog" aside={posts.length > 3 ? <Link href="/blog">All posts</Link> : undefined}><PostList posts={posts.slice(0, 3)} /></Panel>
+        {social.length ? <Panel id="social" edit="social" title="Posts" aside={<span className={css.pair}>{s.links.filter((l) => ["X", "LinkedIn", "Instagram"].includes(l.label)).map((l) => <a key={l.href} href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}</span>}><SocialWall posts={social} icons={icons} /></Panel> : null}
+        <Panel id="blog" edit="posts" title="Blog" aside={posts.length > 3 ? <Link href="/blog">All posts</Link> : undefined}><PostList posts={posts.slice(0, 3)} /></Panel>
       </div>
     </>
   );

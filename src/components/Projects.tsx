@@ -4,7 +4,6 @@ import type { Project } from "@/lib/types";
 import type { Icon as I } from "@/lib/icons";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
-import Toy from "./Toys";
 import css from "./Projects.module.css";
 
 export function Clip({ p, controls }: { p: Project; controls?: boolean }) {
@@ -18,7 +17,7 @@ export function Clip({ p, controls }: { p: Project; controls?: boolean }) {
   }, []);
   if (p.video) return <video ref={ref} src={p.video} poster={p.image || undefined} muted loop playsInline preload="none" aria-label={p.imageAlt} controls={controls} />;
   // eslint-disable-next-line @next/next/no-img-element
-  return p.image ? <img src={p.image} alt={p.imageAlt} loading="lazy" /> : <Toy id={p.id} />;
+  return p.image ? <img src={p.image} alt={p.imageAlt} loading="lazy" /> : <span className={css.blank} aria-hidden="true">{p.title[0]}</span>;
 }
 function Stack({ names, icons }: { names: string[]; icons: Record<string, I> }) {
   const have = names.filter((n, i) => icons[n] && names.findIndex((m) => icons[m]?.path === icons[n].path) === i);
@@ -26,13 +25,13 @@ function Stack({ names, icons }: { names: string[]; icons: Record<string, I> }) 
 }
 
 /** Wipes between two renders of the same view. */
-function Shot({ g }: { g: Project["gallery"][number] }) {
+export function Shot({ g, n }: { g: Project["gallery"][number]; n?: number }) {
   const [at, setAt] = useState(50);
   return (
     <figure className={css.shot}>
       {/* eslint-disable @next/next/no-img-element */}
       <div style={{ "--at": `${at}%` } as React.CSSProperties}><img src={g.src} alt={g.alt} loading="lazy" />{g.before ? <><img src={g.before} alt="" loading="lazy" className={css.before} /><i aria-hidden="true" /><input type="range" min={0} max={100} value={at} onChange={(e) => setAt(+e.target.value)} aria-label={`Compare before and after: ${g.alt}`} /></> : null}</div>
-      {g.caption ? <figcaption>{g.caption}</figcaption> : null}
+      {g.caption || n ? <figcaption>{n ? <b>Figure {n}. </b> : null}{g.caption}</figcaption> : null}
     </figure>
   );
 }

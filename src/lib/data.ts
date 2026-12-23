@@ -12,7 +12,7 @@ const cachedSite = unstable_cache(async () => (await readJson<Site>("site.json",
 const cachedPosts = unstable_cache(async () => (await readJson<Post[]>("posts.json", true))?.value ?? [], ["posts"], { tags: ["posts"], revalidate: 3600 });
 
 /** Fields added to the site later still get their default. */
-export const withDefaults = (s: Site | null): Site => { const v = { ...seedSite, ...(s ?? {}) }; return { ...v, projects: v.projects.map((p) => ({ ...p, research: p.research ?? false, gallery: p.gallery ?? [], chart: p.chart ?? [], chartKeys: p.chartKeys ?? [] })) }; };
+export const withDefaults = (s: Site | null): Site => { const v = { ...seedSite, ...(s ?? {}) }; return { ...v, projects: v.projects.map((p) => ({ ...p, research: p.research ?? false, authors: p.authors ?? "", gallery: p.gallery ?? [], chart: p.chart ?? [], chartKeys: p.chartKeys ?? [] })) }; };
 
 
 export async function getSite(): Promise<Site> {

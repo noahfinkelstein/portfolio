@@ -1,0 +1,4 @@
+.me { position: relative; width: 13rem; aspect-ratio: 1; flex: none; margin: 3px; overflow: hidden; box-shadow: 0 0 0 3px var(--line), 7px 7px 0 var(--shade); background: linear-gradient(#a9cfe0 0 34%, #c2dfea 34% 62%, #d9ecf1 62%); } :global(html[data-theme="dark"]) .me { background: linear-gradient(#26346e 0 34%, #33438a 34% 62%, #4354a2 62%); }
+.pose { position: absolute; inset: 0; opacity: 0; transition: opacity 0.22s linear; } .pose[data-on] { opacity: 1; }
+.pose img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 51.4% 65%; will-change: transform; } .pose img[data-body] { transform-origin: 50% 100%; }
+@media (max-width: 480px) { .me { width: 8.6rem; } }

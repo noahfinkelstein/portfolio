@@ -1,5 +1,5 @@
-.panel { position: relative; margin: 3.6rem 3px 0; padding: 2.4rem clamp(1rem, 3vw, 2rem) clamp(1.3rem, 3vw, 2rem); box-shadow: 0 -3px var(--line), 0 3px var(--line), -3px 0 var(--line), 3px 0 var(--line); scroll-margin-top: 2rem; }
+.panel { position: relative; margin: clamp(4.2rem, 9vw, 7rem) 3px 0; background: var(--bg); padding: 2.4rem clamp(1rem, 3vw, 2rem) clamp(1.3rem, 3vw, 2rem); box-shadow: 0 -3px var(--line), 0 3px var(--line), -3px 0 var(--line), 3px 0 var(--line); scroll-margin-top: 2rem; }
 .top { position: absolute; left: clamp(0.4rem, 2vw, 1.3rem); right: clamp(0.4rem, 2vw, 1.3rem); top: 0; transform: translateY(-52%); display: flex; justify-content: space-between; align-items: center; }
-.top h2, .aside { background: var(--bg); padding-inline: 0.7rem; }
+.top h2, .aside { background: linear-gradient(transparent 48%, var(--bg) 48%); padding-inline: 0.7rem; }
 .top h2 { font: 800 1.35rem/1.2 var(--mono); }
-.aside { font-size: 0.95rem; }
+.aside { display: flex; gap: 1.2rem; font-size: 0.95rem; } .aside:empty { display: none; }

@@ -3,7 +3,7 @@ export type Role = { date: string; role: string; org: string; href: string; plac
 export type Project = {
   id: string; title: string; date: string; status: string; summary: string; details: string; stack: string[]; links: Link[];
   image: string; video: string; imageAlt: string; featured: boolean; hidden: boolean;
-  /** Shown under Research instead of Projects */ research: boolean; chartKeys: string[]; chart: { label: string; a: string; b: string }[];
+  /** Shown under Research, set out like a paper */ research: boolean; authors: string; chartKeys: string[]; chart: { label: string; a: string; b: string }[];
   /** `before` turns the picture into a before-and-after slider */ gallery: { src: string; before?: string; alt: string; caption: string }[];
 };
 export type SocialPost = { url: string; text: string; image: string; alt: string; video: boolean; hidden: boolean };
@@ -11,9 +11,9 @@ export type School = { date: string; school: string; degree: string; note: strin
 export type Site = {
   name: string; tagline: string; description: string; email: string; links: Link[]; about: string[];
   photos: { src: string; alt: string; caption: string }[];
-  resume: string; motto: string;
+  resume: string; motto: string; /** what I say first at the chess board, and how strong I start */ chess: { line: string; rating: string };
   classes: { code: string; name: string; needs: string[] }[];
-  books: { title: string; author: string; shelf: string; summary: string; link: string }[]; films: string[];
+  books: { title: string; author: string; link: string }[]; films: string[];
   experience: Role[]; projects: Project[]; education: School[]; skills: { label: string; items: string[] }[];
   social: SocialPost[]; /** pull in new X posts when the site has an X key */ autoX: boolean;
   press: { outlet: string; title: string; date: string; url: string }[];

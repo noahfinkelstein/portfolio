@@ -20,6 +20,8 @@ export type SceneState = {
   meteor?: { x: number; y: number; k: number } | null;
   /** Seconds since the drones took off, or null. */
   drones: number | null;
+  /** Seconds since the first firework, or null. */
+  boom?: number | null;
   /** Three suns. */
   chaos: boolean;
 };
@@ -472,6 +474,9 @@ export function frame(P: Prepared, t: number, s: SceneState): Buf {
     }
   }
 
+  flyers(out, L, t, ox, oy);
+  if (s.boom != null) fireworks(out, s.boom, w, oy);
+
   const over = (b: Buf) => { const q = b.d; for (let i = 3; i < q.length; i += 4) if (q[i]) { d[i - 3] = q[i - 3]; d[i - 2] = q[i - 2]; d[i - 1] = q[i - 1]; } };
   over(land);
   train(new Pen(out, ox, oy, L), t, L);
@@ -490,6 +495,8 @@ export function frame(P: Prepared, t: number, s: SceneState): Buf {
   }
 
   if (L.night < 0.35 && P.season !== "winter") crew(new Pen(out, ox, oy, L), t);
+
+  if (L.night >= 0.35) gondola(new Pen(out, ox, oy, L), t);
 
   // WaterFire: braziers burn on the river once the light goes.
   for (const [n, b] of BRAZIERS.entries()) {
@@ -534,6 +541,49 @@ function train(p: Pen, t: number, L: Light) {
     if (c === 3) { p.rect(x + 28, y + 1, 4, 4, hex("#33405e")); p.raw(x + 32, y + 5, [255, 244, 190]); }
     for (const w of [4, 8, 23, 27]) p.rect(x + w, BASE - 2, 2, 2, hex("#33343f"));
   }
+}
+
+/** What's in the air: balloons and geese by day, a plane towing a banner, and lights at night. */
+const BANNER = ["xxx.x.x.xxx.xx....xxx.xx..x.x.xxx", "x...x.x.x...x.x....x..x.x.x.x.x..", "xx..x.x.xx..xx.....x..xx..x.x.xx.", "x...x.x.x...x.x....x..x.x.x.x.x..", "xxx..x..xxx.x.x....x..x.x.xxx.xxx"];
+function flyers(b: Buf, L: Light, t: number, ox: number, oy: number) {
+  const P = (x: number, y: number, c: RGB) => put(b, Math.round(x), Math.round(y), c), day = L.night < 0.45;
+  if (day) {
+    for (const [i, a, z, c, d] of [[0, 330, 46, "#a3262a", "#f4ead6"], [1, 90, 30, "#e0a92e", "#2f5d8a"], [2, 480, 62, "#35633f", "#f4ead6"]] as const) {
+      const x = ((a + t * (1.5 + i * 0.5)) % (WORLD_W + 60)) - 30 - ox, y = z + oy * 0.7 + Math.sin(t * 0.35 + i * 2) * 4, r = 11 - i * 2;
+      for (let j = -r; j <= r + 3; j++) for (let k = -r; k <= r; k++) { const wd = j < 2 ? Math.sqrt(Math.max(0, r * r - j * j)) : r * (1 - (j - 1) / (r + 6)); if (Math.abs(k) <= wd) { const s = Math.floor(((k / Math.max(1, wd)) * 0.5 + 0.5) * 4.99); P(x + k, y + j, mul(hex(s & 1 ? d : c), mix(L.ambient, [k > r * 0.4 ? 0.8 : 1.05, 1, 1], 0.5))); } }
+      for (const q of [-2, 2]) for (let j = 0; j < 4; j++) P(x + q, y + r + 4 + j, [90, 66, 50]); for (let j = 0; j < 3; j++) for (let k = -2; k <= 2; k++) P(x + k, y + r + 8 + j, mul([150, 104, 66], L.ambient));
+    }
+    const gx = WORLD_W + 40 - ((t * 9) % (WORLD_W + 260)) - ox, gy = 74 + oy * 0.6; for (let i = -4; i <= 4; i++) { const x = gx + Math.abs(i) * 6, y = gy + i * 4, f = Math.sin(t * 7 + i) > 0 ? -1 : 1; P(x, y, [58, 52, 60]); P(x - 1, y, [58, 52, 60]); P(x + 1, y + f, [58, 52, 60]); P(x + 2, y + f, [58, 52, 60]); }
+  }
+  // A little plane, with EVER TRUE behind it in daylight.
+  const px = ((t * 15 + 120) % (WORLD_W + 420)) - 90 - ox, py = 24 + oy * 0.6 + Math.sin(t * 0.5) * 2;
+  if (day) {
+    const red: RGB = [190, 52, 44], cr: RGB = [250, 244, 230]; for (let i = 0; i < 11; i++) for (let j = 0; j < 3; j++) if (!(i === 10 && j !== 1)) P(px + i, py + j, red); for (let i = 0; i < 6; i++) P(px + 3 + i, py - 1 + (i & 1 ? 0 : 0), cr); P(px, py - 1, red); P(px, py - 2, red); P(px + 7, py, [90, 130, 160]); if (Math.sin(t * 40) > 0) { P(px + 11, py - 1, cr); P(px + 11, py + 3, cr); } else P(px + 11, py + 1, cr);
+    for (let i = 1; i < 10; i++) P(px - i, py + 1, [90, 90, 100]);
+    for (let x = 0; x < 39; x++) { const wy = Math.round(Math.sin(x * 0.22 - t * 4) * 1.4); for (let j = -2; j < 7; j++) P(px - 49 + x, py - 1 + j + wy, x < 1 || x > 37 ? red : cr); for (let j = 0; j < 5; j++) if (BANNER[j][x - 3] === "x") P(px - 49 + x, py - 1 + j + wy, red); }
+  } else { P(px, py, [220, 226, 246]); P(px + 1, py, [220, 226, 246]); if (t % 1.1 < 0.18) P(px - 2, py, [255, 92, 80]); if ((t + 0.5) % 1.1 < 0.18) P(px + 4, py, [120, 255, 160]); }
+}
+/** Shells climb, burst and fall. The river picks up the light. */
+const SHELLS = 14, SHELL_GAP = 0.62;
+export const BOOM_LENGTH = SHELLS * SHELL_GAP + 3.4;
+function fireworks(b: Buf, at: number, w: number, oy: number) {
+  const hues: RGB[] = [[255, 206, 104], [255, 118, 104], [118, 240, 232], [255, 250, 232], [190, 150, 255]];
+  for (let n = 0; n < SHELLS; n++) {
+    const a = at - n * SHELL_GAP; if (a < 0 || a > 3.4) continue;
+    const r = rng(n * 97 + 5), x = w * (0.32 + r() * 0.6), y = 28 + oy * 0.6 + r() * 46, c = hues[n % 5], c2 = hues[(n + 2) % 5];
+    if (a < 0.8) { const k = 1 - (1 - a / 0.8) ** 2, yy = 160 + oy + (y - 160 - oy) * k; for (let i = 0; i < 5; i++) put(b, Math.round(x), Math.round(yy + i * 2), c, 1 - i / 5); continue; }
+    const q = a - 0.8, R = 34 * (1 - Math.exp(-q * 2.3)) * (0.75 + (n % 3) * 0.18), fade = clamp(1.25 - q / 2.1);
+    for (let i = 0; i < 54; i++) { const an = (i / 54) * Math.PI * 2 + n, ring = n % 3 === 1 ? 1 : 0.35 + ((i * 7) % 10) / 13, dx = Math.cos(an) * R * ring, dy = Math.sin(an) * R * ring + q * q * 5; for (let k = 0; k < 4; k++) { const z = 1 - k * 0.07; put(b, Math.round(x + dx * z), Math.round(y + dy * z - k * 0.3), i & 1 ? c : c2, fade * (1 - k / 4) * (q > 1.1 && Math.sin(q * 30 + i) > 0.2 ? 0.35 : 1)); } }
+    if (q < 0.12) for (let j = -5; j <= 5; j++) for (let k = -5; k <= 5; k++) if (Math.hypot(j, k) < 5) put(b, Math.round(x + k), Math.round(y + j), [255, 255, 245], 0.9);
+  }
+}
+/** WaterFire has gondolas. */
+function gondola(p: Pen, t: number) {
+  const x = Math.round(WORLD_W + 20 - ((t * 4 + 190) % (WORLD_W + 80))), y = BASE + 20 + Math.round(Math.sin(t * 0.9) * 0.6), k = hex("#2a2230"), lean = Math.round(Math.sin(t * 1.3) * 2);
+  p.rect(x + 2, y, 30, 2, k); p.rect(x + 5, y + 2, 24, 1, k); p.rect(x, y - 3, 2, 4, k); p.rect(x - 1, y - 4, 2, 1, hex("#d9b25a")); p.rect(x + 31, y - 2, 2, 3, k); p.rect(x + 11, y - 1, 9, 1, hex("#a3262a"));
+  p.rect(x + 13, y - 4, 2, 3, hex("#7b4a62")); p.px(x + 13, y - 5, hex("#e8b795")); p.rect(x + 16, y - 4, 2, 3, hex("#3f5a86")); p.px(x + 16, y - 5, hex("#e8b795"));
+  p.rect(x + 26, y - 8, 2, 4, hex("#f0ead8")); p.rect(x + 26, y - 4, 2, 4, k); p.px(x + 26, y - 9, hex("#e8b795")); p.rect(x + 25, y - 10, 4, 1, hex("#d9b25a")); p.line(x + 28, y - 7, x + 31 + lean, y + 5, hex("#c9a36a"));
+  p.raw(x + 3, y - 2, [255, 214, 120]); p.raw(x + 3, y - 3, [255, 240, 180]);
 }
 
 /** An eight out for practice. */

@@ -15,7 +15,7 @@ export default function Studio({ site, posts }: { site: Site; posts: Post[] }) {
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
   // The bookmark opens /studio?add=<post>&text=<selected words>.
   useEffect(() => {
-    const q = new URLSearchParams(location.search), url = q.get("add"); if (!url) return;
+    const q = new URLSearchParams(location.search), url = q.get("add"), want = TABS.find((t) => t.id === q.get("tab")); if (want) setTab(want.id); if (!url) return;
     history.replaceState(null, "", "/studio"); setTab("social"); const s = parseSocial(url);
     if (!s) return setErr("That page isn’t a single post. Open the post itself, then use the bookmark.");
     setDraft((d) => (d.social.some((p) => { const o = parseSocial(p.url); return o?.site === s.site && o.id === s.id; }) ? d : { ...d, social: [{ url: url.split("?")[0], text: (q.get("text") ?? "").slice(0, 1500), image: "", alt: "", video: false, hidden: false }, ...d.social] }));

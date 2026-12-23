@@ -32,3 +32,4 @@
 .gallery { display: grid; gap: 1.2rem; } .gallery:empty { display: none; } .phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } @media (max-width: 620px) { .phones { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; overflow-x: auto; padding-bottom: 0.5rem; } }
 .card .media > img, .card .media > video { transition: transform 0.4s steps(8); } .card:hover .media > img, .card:hover .media > video { transform: scale(1.05); }
 .card[data-tall] .media { aspect-ratio: 16 / 9; }
+.blank { display: grid; place-items: center; font: 800 4rem/1 var(--mono); color: var(--soft); min-height: 9rem; }

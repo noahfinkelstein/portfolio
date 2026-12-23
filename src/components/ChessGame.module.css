@@ -6,7 +6,7 @@
 .sq[data-dot="go"]::after { content: ""; position: absolute; inset: 38%; background: #2f8f83; } .sq[data-dot="take"] { box-shadow: inset 0 0 0 5px #d6484a; }
 .sq:focus-visible { outline-offset: -5px; z-index: 1; }
 .sq svg { width: 100%; height: 100%; transition: transform 0.12s steps(3); } .sq:hover svg { transform: translateY(-3px); }
-.side { display: grid; gap: 1.1rem; justify-items: start; } .bot { display: flex; align-items: center; gap: 1.2rem; } .bot canvas { width: 130px; height: 140px; box-shadow: 0 0 0 3px var(--line); margin: 3px; image-rendering: pixelated; flex: none; }
+.side { display: grid; gap: 1.1rem; justify-items: start; } .bot { display: flex; align-items: center; gap: 1.2rem; }
 .say { position: relative; font: 700 1rem/1.4 var(--mono); background: #fff; color: #1b1e33; padding: 0.7rem 0.9rem; box-shadow: 0 -3px #1b1e33, 0 3px #1b1e33, -3px 0 #1b1e33, 3px 0 #1b1e33; } .say::before { content: ""; position: absolute; left: -12px; top: 40%; width: 9px; height: 9px; background: #1b1e33; }
 .tools { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
 .moves { font: 500 0.85rem/1.6 var(--mono); color: var(--soft); }
@@ -14,3 +14,4 @@
 .elo { display: grid; gap: 0.5rem; width: min(100%, 22rem); font-weight: 600; } .elo > span { display: flex; justify-content: space-between; } .elo output { font: 800 1.15rem/1.4 var(--mono); color: var(--accent); } .elo small { color: var(--soft); font-weight: 400; font-size: 0.92rem; }
 .elo input { appearance: none; height: 14px; width: 100%; background: repeating-linear-gradient(90deg, var(--line) 0 3px, transparent 3px 6.25%) var(--sunk); box-shadow: 0 0 0 3px var(--line); cursor: pointer; margin: 6px 0; }
 .elo input::-webkit-slider-thumb { appearance: none; width: 20px; height: 30px; background: var(--accent); box-shadow: 0 0 0 3px var(--line); } .elo input::-moz-range-thumb { width: 20px; height: 30px; border: 0; border-radius: 0; background: var(--accent); box-shadow: 0 0 0 3px var(--line); }
+@media (max-width: 480px) { .bot { gap: 0.9rem; } }

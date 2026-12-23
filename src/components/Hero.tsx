@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { goLive, setMinutes, startClock, time, useClock } from "@/lib/clock";
-import { BOT_RANGE, frame, hotspots, prepare, SHOW_LENGTH, WORLD_W, type Prepared, type SceneState } from "@/scene/render";
+import { BOOM_LENGTH, BOT_RANGE, frame, hotspots, prepare, SHOW_LENGTH, WORLD_W, type Prepared, type SceneState } from "@/scene/render";
 import { minutesInProvidence, moon, phaseName, sun } from "@/scene/sky";
 import css from "./Hero.module.css";
 
@@ -27,7 +27,7 @@ export default function Hero({ children }: { children: React.ReactNode }) {
   const [labels, setLabels] = useState<Label[]>([]);
   const [says, setSays] = useState("");
   const live = useRef({ chaos: false, paused: false, figures: false, dirty: true, scale: 3 });
-  const st = useRef<SceneState & { target: number; wait: number }>({ figures: false, botX: 408, botDir: 1, rolling: false, look: 0, joy: 0, meteor: null, drones: null, chaos: false, target: 408, wait: 2 });
+  const st = useRef<SceneState & { target: number; wait: number }>({ figures: false, botX: 408, botDir: 1, rolling: false, look: 0, joy: 0, meteor: null, drones: null, boom: null, chaos: false, target: 408, wait: 2 });
 
   useEffect(() => {
     startClock();
@@ -52,6 +52,7 @@ export default function Hero({ children }: { children: React.ReactNode }) {
     const think = (dt: number) => {
       const s = st.current;
       if (s.drones !== null && (s.drones += dt) > SHOW_LENGTH) s.drones = null;
+      if (s.boom != null && (s.boom += dt) > BOOM_LENGTH) s.boom = null;
       // It watches the pointer.
       if (P) { const eye = s.botX - P.ox + 6; s.look += (Math.max(-1, Math.min(1, (mouse.x - eye) / 60)) - s.look) * Math.min(1, dt * 7); }
       if (s.joy > 0) s.joy = Math.max(0, s.joy - dt);
@@ -127,8 +128,9 @@ export default function Hero({ children }: { children: React.ReactNode }) {
           <input type="range" min={0} max={1439} step={5} className={css.range} aria-label="Time of day in Providence" aria-valuetext={ms ? clockText(ms) : undefined}
             value={ms ? minutesInProvidence(ms) : 720} onChange={(e) => { setMinutes(Number(e.target.value)); setMs(time()); }} />
           <div className={css.tools}>
-            {!clock.live ? <button className={css.mini} onClick={goLive}>Back to now</button> : null}
-            <button className={css.mini} onClick={() => { setPaused(false); st.current.drones = 0; }}>Launch drones</button>
+            {!clock.live ? <button className={css.mini} onClick={goLive}>Now</button> : null}
+            <button className={css.mini} onClick={() => { setPaused(false); st.current.drones = 0; }}>Drones</button>
+            <button className={css.mini} onClick={() => { setPaused(false); st.current.boom = 0; }}>Fireworks</button>
             <button className={css.mini} onClick={() => setPaused((p) => !p)}>{paused ? "Play" : "Pause"}</button>
           </div>
         </div>

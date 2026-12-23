@@ -12,7 +12,7 @@ Go to `/studio` and sign in. From there you can:
 - show posts from X, LinkedIn and Instagram on the home page, in the **Social posts** tab (see below)
 - edit the bio, photos, experience, projects, research, classes, tools, books and films, and swap in a new resume PDF.
 
-Changes are live as soon as you publish, with no redeploy.
+Changes are live as soon as you publish, with no redeploy. While you’re signed in, every section of the home page shows an **Edit** link that opens the right tab.
 
 ### Setting it up once
 
@@ -35,7 +35,7 @@ A GitHub link on a project stays hidden while its repository is private and appe
 
 - `sky.ts` works out where the sun, moon and bright stars are over Providence.
 - `render.ts` draws Providence, Boston, Brown's gates and the robot. `prepare()` runs when the time changes and `frame()` runs for each animation frame.
-- `room.ts` draws my room, above the books. The window shows the real sky and the monitor shows the site.
+- `room.ts` draws my room, on the blog page. The window shows the real sky and the monitor shows the site.
 
 The page is light while the sun is up in Providence and dark once it sets (`src/lib/clock.ts`). Trees, grass and weather follow the season.
 
@@ -43,7 +43,9 @@ The page is light while the sun is up in Providence and dark once it sets (`src/
 
 - `src/components/chess.worker.ts` is the chess engine: alpha-beta with a transposition table, in a web worker. The rating slider sets how far it looks ahead, how roughly it judges and how often it slips. `chess.js` enforces the rules on the page.
 - `src/lib/commits.ts` reads my public GitHub calendar every six hours for the skyline, with a saved copy in `content/commits.json` if that fails.
-- `src/components/Toys.tsx` has the small animations for projects without a recording.
+- `src/components/Me.tsx` is the portrait at the chess board: two real photos in `public/images/me`, cut out and jointed at the neck. It moves whole pieces of the photos and never redraws the face.
+- `src/components/Backdrop.tsx` draws the sky, balloons and the train behind the page. The train’s position is how far you’ve scrolled.
+- `src/components/Research.tsx` sets a project out like a paper when **Show under Research** is ticked.
 - `src/lib/icons.ts` finds a logo for a tool by its name, so new tools added in the studio get one too.
 
 ## Running it

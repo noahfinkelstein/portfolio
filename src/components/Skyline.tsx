@@ -34,7 +34,7 @@ export default function Skyline({ start, days }: { start: string; days: number[]
   }, { fps: 20 });
   return (
     <div>
-      <p className={css.lead}><strong>{total.toLocaleString("en-US")}</strong> contributions in the last year. Each building is a week, and taller means busier.</p>
+      <p className={css.lead}><strong>{total.toLocaleString("en-US")}</strong> contributions this year</p>
       <div className={css.scroll} ref={pan}><canvas ref={ref} width={W} height={H} className={css.city} role="img" aria-label={`GitHub activity as a skyline: ${total.toLocaleString("en-US")} contributions in the last year. The busiest day was ${nice(best)}.`}
         onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(), i = Math.floor((((e.clientX - r.left) / r.width) * W - 5) / 9); setHot(i >= 0 && i < sums.length ? i : -1); }} onPointerLeave={() => setHot(-1)} /></div>
       <p className={css.note} aria-hidden="true">{hot >= 0 ? `Week of ${nice(hot * 7 - first)}: ${sums[hot].toLocaleString("en-US")}` : `Busiest day: ${nice(best)}, with ${days[best].toLocaleString("en-US")}`}</p>
