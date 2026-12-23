@@ -9,7 +9,7 @@ export default function Header({ name, resume }: { name: string; resume: string 
   const path = usePathname(), { theme } = useClock();
   useEffect(startClock, []);
   if (path.startsWith("/studio")) return null;
-  const items = [["Experience", "/#experience"], ["Projects", "/#projects"], ["Room", "/#room"], ["Blog", "/blog"]];
+  const items = [["Experience", "/#experience"], ["Projects", "/#projects"], ["Room", "/#room"], ["Posts", "/#social"], ["Blog", "/blog"]];
   return (
     <header className={css.header} data-print-hide>
       <div className={`wrap ${css.row}`}>

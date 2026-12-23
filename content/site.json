@@ -197,16 +197,23 @@
       "video": "/projects/coursetrees/hero-graph.mp4",
       "imageAlt": "The CourseTrees map of Brown's courses: colour-coded course nodes joined by prerequisite arrows, clustered by department.",
       "featured": true,
-      "hidden": false
+      "hidden": false,
+      "group": "Built",
+      "gallery": []
     },
     {
       "id": "brunonia",
       "title": "Brunonia Simulator",
       "date": "Dec 2026",
-      "status": "Work in progress",
-      "summary": "Walk, run or fly around College Hill in your browser. Ground, buildings and trees come from city lidar.",
-      "details": "A free-roam game version of College Hill that runs in the browser. The ground, buildings and trees come from city lidar and Brown’s own building data, and landmark textures were generated from real photos. You can start anywhere from the Main Green to the Sciences Library and jump between landmarks with the number keys. A story mode about your first week at Brown is on the way.",
-      "stack": [],
+      "status": "Computer vision final project",
+      "summary": "Walk, run or fly around Brown in your browser. About 3,100 buildings from lidar, 3D tiles, street photos and phone video.",
+      "details": "A playable copy of College Hill, built with a partner as the final project for computer vision. It lines up five kinds of source data in one coordinate frame: Google 3D Tiles, USGS lidar, OpenStreetMap, Street View and our own phone video. Google’s heights and the lidar’s disagreed by 30.70 metres, a number we measured across 14,684 ground cells before anything would sit on the ground properly.\n\nTo improve it we fixed 87 cameras around campus, scored every render for realism, repaired the worst problems and scored again. Over four rounds the average went from 3.30 to 5.26 out of 10 and severe defects fell from 67 to 9. Drag the slider to see the first round against the last. There is also a separate pipeline that turns handheld video into 3D Gaussian splats.",
+      "stack": [
+        "Python",
+        "Three.js",
+        "COLMAP",
+        "CUDA"
+      ],
       "links": [
         {
           "label": "Play it",
@@ -217,7 +224,28 @@
       "video": "",
       "imageAlt": "The Brunonia Simulator start menu over Wriston Quadrangle, with free roam, character and settings.",
       "featured": true,
-      "hidden": false
+      "hidden": false,
+      "group": "Class work",
+      "gallery": [
+        {
+          "before": "/projects/brunonia/wriston-before.webp",
+          "src": "/projects/brunonia/wriston-after.webp",
+          "alt": "Aerial render of Wriston Quadrangle",
+          "caption": "Wriston Quad, round 0 and round 4"
+        },
+        {
+          "before": "/projects/brunonia/gates-before.webp",
+          "src": "/projects/brunonia/gates-after.webp",
+          "alt": "Render of the Van Wickle Gates from inside campus",
+          "caption": "Van Wickle Gates, round 0 and round 4"
+        },
+        {
+          "before": "/projects/brunonia/manning-before.webp",
+          "src": "/projects/brunonia/manning-after.webp",
+          "alt": "Render of the front of Manning Hall",
+          "caption": "Manning Hall, round 0 and round 4"
+        }
+      ]
     },
     {
       "id": "brownsync",
@@ -237,19 +265,66 @@
         {
           "label": "brownsync.pages.dev",
           "href": "https://brownsync.pages.dev"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/noahfinkelstein/BrownSync"
         }
       ],
       "image": "/projects/brownsync/campus-drift-loop-poster.webp",
       "video": "/projects/brownsync/campus-drift-loop.mp4",
       "imageAlt": "BrownSync's 3D map of College Hill, with buildings that have classes in session lit up and a feed of upcoming events beside it.",
       "featured": true,
-      "hidden": false
+      "hidden": false,
+      "group": "Built",
+      "gallery": []
+    },
+    {
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": true,
+      "hidden": false,
+      "links": [],
+      "gallery": [],
+      "id": "modality-order",
+      "group": "Research",
+      "title": "Does order matter to a model that sees?",
+      "date": "Fall 2026",
+      "status": "Deep learning, team of four",
+      "summary": "Show a vision-language model the picture before the question and it gets 58% right. Swap the two and it gets 47%.",
+      "details": "The same picture and the same question, in a different order, should get the same answer. We tested that on two sizes of Qwen2.5-VL with 1,000 MathVista problems and 2,017 from ScienceQA. With the image first, the 3B model scored 58.3%. With the text first it scored 46.7%. The 7B model lost 5.8 points and ScienceQA lost 7.6. Adding harmless newlines changed nothing, so it really is the order, and asking for step-by-step reasoning closed about 60% of the gap.\n\nThe disagreement turns out to be useful. If the model answers only when at least two of three other orderings agree with it, it answers 666 of the 1,000 questions at 73.4%, against 60.4% when you pick by the model’s own confidence. It did not beat simply sampling the model several times, which we also report.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Hugging Face"
+      ]
+    },
+    {
+      "id": "finkos",
+      "title": "FinkOS",
+      "date": "Fall 2026",
+      "status": "Operating systems course",
+      "summary": "An operating system for the Raspberry Pi 3, with virtual memory, a file system and a desktop that runs TinyBASIC.",
+      "details": "A kernel in C and assembly for the Raspberry Pi 3, built up over a semester in Brown’s operating systems course and tested in QEMU. It has virtual memory, system calls, its own on-disk file system and a tiling desktop. The picture is the real thing: a FinkOS terminal, TinyBASIC, a clock and a drawing program running side by side.\n\nThe file system uses 1 KiB blocks. I started with 512 bytes to keep latency and wasted space down, but throughput dropped too far, so I doubled it. Each inode has ten direct pointers, one indirect and one double indirect.",
+      "stack": [
+        "C",
+        "Assembly"
+      ],
+      "links": [],
+      "image": "/projects/finkos/desktop.webp",
+      "video": "",
+      "imageAlt": "The FinkOS desktop: a terminal, TinyBASIC, an analogue clock and a drawing window tiled on one screen.",
+      "featured": true,
+      "hidden": false,
+      "group": "Class work",
+      "gallery": []
     },
     {
       "id": "betago",
       "title": "BetaGo",
       "date": "Fall 2025",
-      "status": "Course project",
+      "status": "Artificial intelligence project",
       "summary": "A 9×9 Go agent. Depth-3 alpha-beta with a small learned value network beat a greedy baseline 293 games out of 300.",
       "details": "A Go/Baduk agent for the 9×9 board, written to compare greedy, minimax, alpha-beta, iterative deepening, and Monte Carlo tree search under a fixed per-move time budget. The winner was not the interesting-sounding one: alpha-beta at depth 3, with a small learned value network standing in for the stone-count heuristic, won 293/300 games against the greedy baseline and 99/100 against depth-2 alpha-beta in project evaluations, while MCTS never beat alpha-beta at any depth I tried.",
       "stack": [
@@ -261,7 +336,9 @@
       "video": "",
       "imageAlt": "",
       "featured": true,
-      "hidden": false
+      "hidden": false,
+      "group": "Class work",
+      "gallery": []
     },
     {
       "id": "brown3d",
@@ -286,13 +363,15 @@
       "video": "/projects/brown3d/aerial-orbit-main-green.mp4",
       "imageAlt": "An aerial view in brown3d over Brown's Main Green, with extruded brick buildings running to the horizon.",
       "featured": true,
-      "hidden": false
+      "hidden": false,
+      "group": "Built",
+      "gallery": []
     },
     {
       "id": "kvstore",
       "title": "Distributed key-value store",
       "date": "Spring 2026",
-      "status": "Course project",
+      "status": "Computer systems project",
       "summary": "A sharded key-value store with dynamic key-range routing and lock ordering that rules out deadlock.",
       "details": "A sharded key-value store in C and C++ with dynamic key-range routing: a shard controller assigns key ranges to servers, and a client routes each operation to whichever server currently owns that key. There is one reader-writer lock per hash bucket, and multi-key operations sort and deduplicate their bucket indices before taking any of them, so two concurrent MultiPuts cannot deadlock against each other.",
       "stack": [
@@ -304,7 +383,96 @@
       "video": "/projects/kvstore/loop-control-plane.mp4",
       "imageAlt": "Terminal panes for the shard controller, a client and three servers, showing key ranges being moved between servers.",
       "featured": true,
-      "hidden": false
+      "hidden": false,
+      "group": "Class work",
+      "gallery": []
+    },
+    {
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": false,
+      "hidden": false,
+      "links": [],
+      "gallery": [],
+      "id": "long-covid-index",
+      "group": "Research",
+      "title": "Where to draw the line on Long COVID",
+      "date": "Summer 2026",
+      "status": "Mass General Hospital, NIH RECOVER",
+      "summary": "A simulation study of the score that decides who counts as having Long COVID.",
+      "details": "NIH RECOVER uses a symptom score, the Long COVID Research Index, to identify who has Long COVID. Move the cutoff and you change who gets counted. In the Biostatistics Research Group at Massachusetts General Hospital I built a simulation study that compares candidate cutoffs using k-means clustering with LASSO regularization, and presented it to the senior statisticians.\n\nI also ran the simulations in parallel and moved parts of the R pipeline to Python, which took the data generation step from 12 hours to 3. The animation uses made-up points, not patient data.",
+      "stack": [
+        "R",
+        "Python",
+        "scikit-learn"
+      ]
+    },
+    {
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": false,
+      "hidden": false,
+      "links": [],
+      "gallery": [],
+      "id": "membranes",
+      "group": "Research",
+      "title": "Particles in crowded membranes",
+      "date": "2024–2026",
+      "status": "Prism, with Harvard’s Weitz Lab",
+      "summary": "Neural networks that have to obey the physics, used to model particles squeezing through dense polymer.",
+      "details": "How does a particle get through a dense polymer membrane? At Prism I modeled it three ways: Brownian motion, Monte Carlo simulation, and physics-informed neural networks, which are trained to satisfy the transport equations as well as fit the data. I also worked with Brown Engineering and Harvard’s Weitz Lab on computational methods for centrifugal particle filtration.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "PINNs"
+      ]
+    },
+    {
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": false,
+      "hidden": false,
+      "links": [
+        {
+          "label": "Try it",
+          "href": "/#knight"
+        }
+      ],
+      "gallery": [],
+      "id": "knights-tour",
+      "group": "Built",
+      "title": "Knight’s Tour cipher",
+      "date": "Dec 2026",
+      "status": "Try it on this page",
+      "summary": "A chess knight visits every square of a picture once and leaves noise behind it. The right key walks it back.",
+      "details": "A knight can visit every square of a chessboard exactly once. There are a huge number of ways to do it, so a tour can act as a key: use a password to pick one, then move the tiles of a picture along it. This demo uses 16 by 16 boards, once for the tiles and again for the pixels inside each tile, for three rounds, then masks the colours.\n\nIt is a toy. It shows the idea well, but use real encryption for real secrets.",
+      "stack": [
+        "TypeScript"
+      ]
+    },
+    {
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": false,
+      "hidden": false,
+      "links": [],
+      "gallery": [],
+      "id": "textworld",
+      "group": "Class work",
+      "title": "Teaching a model to play text adventures",
+      "date": "Fall 2026",
+      "status": "Deep learning project",
+      "summary": "A small language model learned to finish text games: 15% of the time out of the box, 80% after training.",
+      "details": "In a text adventure you read a room and type what to do. The base model finished 15% of games. After supervised fine-tuning on good playthroughs it finished 65%, and reinforcement learning on top of that took it to 80%. Reinforcement learning alone did no better than the base model: it never won often enough to learn from winning.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Hugging Face"
+      ]
     },
     {
       "id": "resumearena",
@@ -332,25 +500,30 @@
       "video": "",
       "imageAlt": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "group": "Built",
+      "gallery": []
     },
     {
-      "id": "finkos",
-      "title": "FinkOS",
-      "date": "",
-      "status": "Systems project",
-      "summary": "An operating-system kernel written from scratch. Boots on a Raspberry Pi 3.",
-      "details": "An operating-system kernel written from scratch in C and Assembly, tested using QEMU, and running on the Raspberry Pi 3 Model B+/B.",
-      "stack": [
-        "C",
-        "Assembly"
-      ],
-      "links": [],
       "image": "",
       "video": "",
       "imageAlt": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "links": [],
+      "gallery": [],
+      "id": "beras",
+      "group": "Class work",
+      "title": "A neural network library, from the gradients up",
+      "date": "Fall 2026",
+      "status": "Deep learning coursework",
+      "summary": "Layers, losses, optimizers and the gradient tape that ties them together. Later, the same for Llama’s attention.",
+      "details": "Deep learning at Brown starts by taking the library away. I wrote the pieces myself: a gradient tape that records operations and replays them backwards, then layers, losses and optimizers on top of it. Later assignments did the same for convolutions, diffusion denoising, and the parts of a Llama model: attention, rotary position embeddings, the optimizer and a classifier. The code stays private because the course reuses the assignments.",
+      "stack": [
+        "Python",
+        "NumPy",
+        "PyTorch"
+      ]
     },
     {
       "id": "sopranos-cli",
@@ -373,7 +546,9 @@
       "video": "/projects/sopranos-cli/loop-desktop.mp4",
       "imageAlt": "A terminal running sopranos: a grayscale half-block portrait of Tony Soprano above one of his quotes.",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "group": "Built",
+      "gallery": []
     },
     {
       "id": "cupid-on-thayer",
@@ -391,7 +566,9 @@
       "video": "",
       "imageAlt": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "group": "Built",
+      "gallery": []
     },
     {
       "id": "campus-clash",
@@ -411,7 +588,9 @@
       "video": "",
       "imageAlt": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "group": "Built",
+      "gallery": []
     },
     {
       "id": "ops-deck",
@@ -430,7 +609,9 @@
       "video": "",
       "imageAlt": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "group": "Built",
+      "gallery": []
     },
     {
       "id": "warm-path",
@@ -448,7 +629,9 @@
       "video": "",
       "imageAlt": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "group": "Built",
+      "gallery": []
     }
   ],
   "education": [
@@ -522,6 +705,11 @@
       "caption": "The summit"
     },
     {
+      "src": "/images/photos/workshop.webp",
+      "alt": "Noah giving a thumbs up at the podium of an OpenAI workshop at Brown",
+      "caption": "First OpenAI workshop"
+    },
+    {
       "src": "/images/photos/bruno.webp",
       "alt": "Noah with Brown’s bear mascot on the Main Green",
       "caption": "Me and Bruno"
@@ -530,6 +718,16 @@
       "src": "/images/photos/snow_couch.webp",
       "alt": "Noah sitting on a couch carved out of snow",
       "caption": "A couch made of snow"
+    },
+    {
+      "src": "/images/photos/graduation.webp",
+      "alt": "Noah in a cap and gown on a school field",
+      "caption": "Graduation"
+    },
+    {
+      "src": "/images/photos/farm.webp",
+      "alt": "Noah at a picnic table with two full plates of barbecue",
+      "caption": "Two plates"
     }
   ],
   "resume": "/NoahFinkelstein_Resume.pdf",
@@ -612,6 +810,10 @@
       "author": "Douglas Hofstadter"
     },
     {
+      "title": "Siddhartha",
+      "author": "Hermann Hesse"
+    },
+    {
       "title": "Crime and Punishment",
       "author": "Fyodor Dostoevsky"
     },
@@ -658,5 +860,79 @@
     "The Pianist",
     "Anything set in ancient Rome",
     "Documentaries"
+  ],
+  "social": [
+    {
+      "image": "",
+      "alt": "",
+      "video": false,
+      "hidden": false,
+      "url": "https://x.com/n0ahfinkelstein/status/2135221567973974170",
+      "text": "I'm studying Math-CS at an Ivy. Going to CS lectures in the age of AI is basically a waste of time if you want to become cracked.\n\nHere's a full undergraduate Computer Science curriculum using free university courses and open-access textbooks…"
+    },
+    {
+      "image": "/posts/campus.webp",
+      "alt": "A character standing on Brown’s Main Green in the Brunonia Simulator",
+      "video": true,
+      "hidden": false,
+      "url": "https://x.com/n0ahfinkelstein/status/2131974891452891513",
+      "text": "I made a photorealistic, playable version of my college campus. @BrownUniversity, did I cook?"
+    },
+    {
+      "image": "",
+      "alt": "",
+      "video": false,
+      "hidden": false,
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7519126324519809025",
+      "text": "You could choose a random word concatenated with “Theory” and odds are it’s the name for a niche Math subfield."
+    },
+    {
+      "image": "/posts/walk.webp",
+      "alt": "Wriston Quadrangle at Brown in early winter",
+      "video": true,
+      "hidden": false,
+      "url": "https://x.com/n0ahfinkelstein/status/2135434778455466196",
+      "text": "Meandering around campus is a very serene experience. I’m inclined to agree with Nietzsche in that one’s best thoughts are had during long walks. Many great individuals throughout history have had their “Eureka” moments during physical activity. Solvitur ambulando—it is solved by walking!"
+    },
+    {
+      "image": "/posts/workshop.webp",
+      "alt": "Noah at the podium beside a slide reading OpenAI Student Collective at Brown University",
+      "video": false,
+      "hidden": false,
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7514671493197238272",
+      "text": "Shoutout to everyone who came to the first OpenAI @ Brown workshop yesterday! Very solid turnout, and people were able to come up with really cool use cases for personalized research agents.…"
+    },
+    {
+      "image": "",
+      "alt": "",
+      "video": false,
+      "hidden": false,
+      "url": "https://x.com/n0ahfinkelstein/status/2131224895577108865",
+      "text": "This post got some engagement, so I might as well introduce myself.\n\nHey @X! My name's Noah, and I'm a junior at Brown double concentrating in Math and CS.…"
+    },
+    {
+      "image": "/posts/finkos-classes.webp",
+      "alt": "The CourseTrees app showing the systems courses that CSCI 0300 opens up",
+      "video": false,
+      "hidden": false,
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7509794052611973120",
+      "text": "Taking an OS course this semester and all the assignments are essentially step by step instructions for creating an Operating System from scratch.\n\nCoding in assembly is kinda cooked but we get to name and run it using a QEMU emulator. Current name is FinkOS, but I’m open to new suggestions!…"
+    },
+    {
+      "image": "/posts/grant.webp",
+      "alt": "The Nelson Center for Entrepreneurship and CourseTrees logos",
+      "video": false,
+      "hidden": false,
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7518395264987136000",
+      "text": "We’re pleased to announce that CourseTrees has received a zero equity investment of $2,500 through the Nelson Center for Entrepreneurship’s Expand Grant.…"
+    },
+    {
+      "image": "",
+      "alt": "",
+      "video": false,
+      "hidden": false,
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533206120501268480",
+      "text": "A startup called OpenAI just released an LLM (Large Language Model) based on the transformer architecture introduced in Google Deepmind’s 2017 paper. They’re calling it “ChatGPT.” […] Do you think this product has potential?"
+    }
   ]
 }

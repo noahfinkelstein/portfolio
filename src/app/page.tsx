@@ -3,11 +3,13 @@ import ChessGame from "@/components/ChessGame";
 import Classes from "@/components/Classes";
 import Hero from "@/components/Hero";
 import Icon from "@/components/Icon";
+import KnightCipher from "@/components/KnightCipher";
 import Panel from "@/components/Panel";
 import PhotoStack from "@/components/PhotoStack";
 import PostList from "@/components/PostList";
 import Projects from "@/components/Projects";
 import Room from "@/components/Room";
+import SocialWall from "@/components/SocialWall";
 import Skyline from "@/components/Skyline";
 import { getCommits } from "@/lib/commits";
 import { getPosts, getSite } from "@/lib/data";
@@ -20,7 +22,7 @@ export const revalidate = 3600;
 export default async function Home() {
   const [s, posts, commits] = await Promise.all([getSite(), getPosts(), getCommits()]);
   const roles = s.experience.filter((r) => !r.hidden), projects = s.projects.filter((p) => !p.hidden), latest = posts[0];
-  const icons = iconsFor([...new Set([...s.links.map((l) => l.label), ...projects.flatMap((p) => p.stack), ...s.skills.flatMap((k) => k.items), ...roles.flatMap((r) => r.stack), "Gmail"])]);
+  const icons = iconsFor([...new Set([...s.links.map((l) => l.label), ...projects.flatMap((p) => p.stack), ...s.skills.flatMap((k) => k.items), ...roles.flatMap((r) => r.stack), "Gmail", "X", "LinkedIn"])]);
   const github = s.links.find((l) => l.label === "GitHub")?.href;
   return (
     <>
@@ -59,6 +61,7 @@ export default async function Home() {
         <Panel id="projects" title="Projects" aside={github ? <a href={`${github}?tab=repositories`} target="_blank" rel="noopener">All repositories</a> : undefined}><Projects projects={projects} icons={icons} /></Panel>
         <Panel id="commits" title="Commit city" aside={github ? <a href={github} target="_blank" rel="noopener">GitHub</a> : undefined}><Skyline start={commits.start} days={commits.days} /></Panel>
         <Panel id="chess" title="Your move"><ChessGame /></Panel>
+        <Panel id="knight" title="Knight’s Tour cipher"><KnightCipher photo={s.photos[0]?.src ?? "/images/photos/thumbs_up.webp"} alt={s.photos[0]?.alt ?? "A photo"} /></Panel>
         <Panel id="education" title="Brown">
           {s.education.map((e) => (
             // eslint-disable-next-line @next/next/no-img-element
@@ -70,6 +73,7 @@ export default async function Home() {
         <Panel id="tools" title="Tools">
           <dl className={css.tools}>{s.skills.map((k) => <div key={k.label}><dt>{k.label}</dt><dd><ul role="list" className={css.tiles}>{k.items.map((i) => <li key={i} style={{ "--c": icons[i] ? `#${icons[i].hex}` : "var(--accent)" } as React.CSSProperties}>{icons[i] ? <Icon icon={icons[i]} size={26} /> : <b aria-hidden="true">{i.replace(/[^A-Za-z]/g, "").slice(0, 3)}</b>}<span>{i}</span></li>)}</ul></dd></div>)}</dl>
         </Panel>
+        {s.social.some((p) => !p.hidden) ? <Panel id="social" title="Posted elsewhere" aside={<>{s.links.filter((l) => ["X", "LinkedIn"].includes(l.label)).map((l) => <a key={l.href} href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}</>}><SocialWall posts={s.social} icons={icons} /></Panel> : null}
         <Panel id="blog" title="Blog" aside={posts.length > 3 ? <Link href="/blog">All posts</Link> : undefined}><PostList posts={posts.slice(0, 3)} /></Panel>
       </div>
     </>

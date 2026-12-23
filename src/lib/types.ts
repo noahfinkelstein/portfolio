@@ -3,7 +3,10 @@ export type Role = { date: string; role: string; org: string; href: string; plac
 export type Project = {
   id: string; title: string; date: string; status: string; summary: string; details: string; stack: string[]; links: Link[];
   image: string; video: string; imageAlt: string; featured: boolean; hidden: boolean;
+  group: string; /** `before` turns the picture into a before-and-after slider */ gallery: { src: string; before?: string; alt: string; caption: string }[];
 };
+export const GROUPS = ["Built", "Research", "Class work"];
+export type SocialPost = { url: string; text: string; image: string; alt: string; video: boolean; hidden: boolean };
 export type School = { date: string; school: string; degree: string; note: string; logo: string; coursework: string[]; activities: string[] };
 export type Site = {
   name: string; tagline: string; description: string; email: string; links: Link[]; about: string[];
@@ -12,6 +15,7 @@ export type Site = {
   classes: { name: string; needs: string[] }[];
   books: { title: string; author: string }[]; films: string[];
   experience: Role[]; projects: Project[]; education: School[]; skills: { label: string; items: string[] }[];
+  social: SocialPost[];
   press: { outlet: string; title: string; date: string; url: string }[];
 };
 

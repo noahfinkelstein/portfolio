@@ -1,5 +1,5 @@
-/* Markdown to HTML for posts: tables, footnotes, $math$, and a YouTube link
-   on a line of its own becomes a player. Raw HTML in a post is dropped. */
+/* Markdown to HTML for posts: tables, footnotes, $math$, and a YouTube, X
+   or LinkedIn post link on a line of its own becomes the real thing. Raw HTML in a post is dropped. */
 
 import "server-only";
 import rehypeKatex from "rehype-katex";
@@ -10,6 +10,7 @@ import remarkMath from "remark-math";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import { parseSocial } from "./social";
 
 type Node = { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: Node[] };
 const YT = /^https:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})(?:[?&].*)?$/;
@@ -23,6 +24,12 @@ function polish() {
           if (id) {
             c.tagName = "div"; c.properties = { className: ["video"] };
             c.children = [{ type: "element", tagName: "iframe", properties: { src: `https://www.youtube-nocookie.com/embed/${id}`, title: "Video", loading: "lazy", allowFullScreen: true }, children: [] }];
+            continue;
+          }
+          const s = parseSocial(String(c.children[0].properties?.href ?? ""));
+          if (s) {
+            c.tagName = "div"; c.properties = { className: ["social"], dataSite: s.site };
+            c.children = [{ type: "element", tagName: "iframe", properties: { src: s.embed, title: `Post on ${s.site}`, loading: "lazy", allowFullScreen: true }, children: [] }];
             continue;
           }
         }

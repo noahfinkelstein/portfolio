@@ -2,6 +2,7 @@
 /* Small pixel scenes for projects that have no recording: each acts out what
    the project does. 160 by 100. */
 import { useRef } from "react";
+import { rng, tour } from "@/lib/knight";
 import { usePixels } from "@/lib/usePixels";
 type C = CanvasRenderingContext2D;
 type Toy = { label: string; make: () => (c: C, t: number, dt: number) => void; fps?: number };
@@ -98,9 +99,75 @@ function moves() {
     for (let gx = -1; gx < 14; gx++) for (let gy = 0; gy < 6; gy++) { const h = 8 + ((gx * 7 + gy * 13) & 15) * 1.6, x = ((gx * 17 + cx) % 221 + 221) % 221 - 30 + (gy % 2) * 8, y = 34 + gy * 12; box(c, "#26406e", x, y - h, 12, h); box(c, "#3b5f9c", x, y - h, 12, 2); box(c, "#1b2f55", x + 9, y - h, 3, h); }
   };
 }
+const line = (c: C, col: string, x0: number, y0: number, x1: number, y1: number, w = 1) => { const n = Math.max(1, Math.hypot(x1 - x0, y1 - y0) | 0); for (let i = 0; i <= n; i++) box(c, col, x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n, w, w); };
+const ease = (k: number) => { const q = Math.min(1, Math.max(0, k)); return q * q * (3 - 2 * q); };
+function order() {
+  // Picture first, then question first. The bars show the scores we measured.
+  const pic = (c: C, x: number, y: number) => { box(c, "#fff", x, y, 26, 20); box(c, "#8fd0ee", x + 2, y + 2, 22, 16); box(c, "#ffe08a", x + 17, y + 4, 4, 4); box(c, "#5f9f58", x + 2, y + 13, 22, 5); box(c, "#7a8fb5", x + 7, y + 8, 7, 5); box(c, "#7a8fb5", x + 9, y + 6, 3, 2); };
+  const ask = (c: C, x: number, y: number) => { box(c, "#ffe9c2", x, y, 26, 20); box(c, "#a0733a", x + 4, y + 5, 18, 2); box(c, "#a0733a", x + 4, y + 9, 14, 2); box(c, "#a0733a", x + 4, y + 13, 9, 2); };
+  return (c: C, t: number) => {
+    bg(c, "#1d2350"); const T = t % 9, two = T > 4.5, k = two ? T - 4.5 : T, first = two ? ask : pic, second = two ? pic : ask;
+    box(c, "#2a3270", 0, 46, 92, 5); for (let i = 0; i < 12; i++) box(c, "#3c468f", ((i * 9 + t * 14) % 100) - 6, 47, 4, 3);
+    second(c, -30 + ease((k - 0.9) / 1.6) * 122, 26); first(c, -30 + ease(k / 1.6) * 122, 26);
+    box(c, "#c9ccd6", 66, 18, 34, 36); box(c, "#9296ab", 66, 48, 34, 6); box(c, "#0f1430", 71, 24, 24, 14); const look = k < 2.4 ? -5 : 5; box(c, "#6ef5dc", 80 + look, 28, 6, 6); box(c, "#fff", 82 + look, 29, 2, 2); box(c, "#7a7f96", 80, 12, 2, 6); box(c, Math.sin(t * 9) > 0 ? "#ff6b5e" : "#7a2b26", 79, 9, 4, 4);
+    [[58.3, "#5fd07a", pic, ask, 114], [46.7, "#ffb347", ask, pic, 138]].forEach(([v, col, , , x], i) => { const q = i ? (two ? ease((k - 2.4) / 1.2) : 0) : two ? 1 : ease((k - 2.4) / 1.2), h = (v as number) * q; box(c, "#2a3270", x as number, 16, 14, 68); box(c, col as string, x as number, 84 - h, 14, h); const w = i ? ["#ffe9c2", "#8fd0ee"] : ["#8fd0ee", "#ffe9c2"]; box(c, w[0], x as number, 88, 6, 5); box(c, w[1], (x as number) + 8, 88, 6, 5); });
+    for (let i = 0; i < 5; i++) box(c, "#3c468f", 8 + i * 12, 70 + ((i * 7) % 4) * 4, 8, 2);
+  };
+}
+function cutoff() {
+  const pts = Array.from({ length: 150 }, () => { const b = rnd() < 0.42, g = () => rnd() + rnd() + rnd() - 1.5; return { x: (b ? 108 : 52) + g() * 27, y: 50 + g() * 26, b }; });
+  return (c: C, t: number) => {
+    bg(c, "#f2efe6"); for (let i = 0; i < 9; i++) { box(c, "#ddd8ca", 8 + i * 18, 6, 1, 82); box(c, "#ddd8ca", 6, 6 + i * 10, 148, 1); } box(c, "#4f5670", 6, 88, 148, 2); box(c, "#4f5670", 6, 6, 2, 84);
+    const cut = 80 + Math.sin(t * 0.55) * 30; let miss = 0;
+    for (const p of pts) { const over = p.x > cut, bad = over !== p.b; if (bad) miss++; box(c, over ? "#d6484a" : "#3f7fb8", p.x, p.y, 3, 3); if (bad) { box(c, "#1b1e33", p.x - 1, p.y - 1, 5, 1); box(c, "#1b1e33", p.x - 1, p.y + 3, 5, 1); } }
+    for (let y = 6; y < 88; y += 5) box(c, "#1b1e33", cut, y, 2, 3); box(c, "#1b1e33", cut - 3, 90, 8, 5); box(c, "#1b1e33", 10, 95, 140, 3); box(c, "#ffb347", 10, 95, (140 * miss) / 60, 3);
+  };
+}
+function membrane() {
+  const rods = Array.from({ length: 58 }, () => ({ x: 52 + rnd() * 56, y: rnd() * 100, r: 2 + rnd() * 3 })), ps = Array.from({ length: 60 }, () => ({ x: rnd() * 46, y: rnd() * 100, tr: [] as [number, number][] }));
+  return (c: C, _t: number, dt: number) => {
+    bg(c, "#0f2a3a"); box(c, "#16394c", 48, 0, 64, 100); for (const r of rods) { box(c, "#3f7f8c", r.x - r.r, r.y - r.r + 1, r.r * 2, r.r * 2 - 2); box(c, "#3f7f8c", r.x - r.r + 1, r.y - r.r, r.r * 2 - 2, r.r * 2); box(c, "#66aeb8", r.x - r.r + 1, r.y - r.r + 1, 2, 2); }
+    for (const p of ps) {
+      for (let s = 0; s < 3; s++) { const v = Math.sqrt(dt) * 9, x = p.x + (rnd() - 0.485) * v, y = p.y + (rnd() - 0.5) * v; if (x > 1 && y > 1 && y < 98 && !rods.some((r) => Math.abs(r.x - x) < r.r + 1 && Math.abs(r.y - y) < r.r + 1)) { p.x = x; p.y = y; } }
+      if (p.x > 157) { p.x = 2; p.y = rnd() * 100; p.tr = []; } p.tr = [...p.tr.slice(-7), [p.x, p.y]]; p.tr.forEach(([x, y], i) => box(c, i > 5 ? "#ffcf5c" : "#8a7a45", x, y, 1, 1)); box(c, "#ffcf5c", p.x - 1, p.y - 1, 3, 3);
+    }
+  };
+}
+function rooms() {
+  const at = (i: number) => [14 + (i % 4) * 35, 8 + ((i / 4) | 0) * 24] as const, doors = [[0, 1], [1, 2], [2, 6], [6, 5], [5, 9], [9, 10], [10, 11], [2, 3], [4, 5], [8, 9]], path = [0, 1, 2, 6, 5, 9, 10, 11];
+  return (c: C, t: number) => {
+    bg(c, "#14201a"); const k = (t * 0.9) % 10, s = Math.min(6, Math.floor(k)), f = k >= 7 ? 1 : ease((k - s) * 1.5);
+    for (const [a, b] of doors) { const [x, y] = at(a), [u, v] = at(b); line(c, "#355a43", x + 13, y + 8, u + 13, v + 8, 3); }
+    for (let i = 0; i < 12; i++) { const [x, y] = at(i), seen = path.indexOf(i) >= 0 && path.indexOf(i) <= s + (f > 0.6 ? 1 : 0); box(c, seen ? "#5fd07a" : "#355a43", x, y, 27, 17); box(c, seen ? "#1f3b2b" : "#192a20", x + 1, y + 1, 25, 15); }
+    const [gx, gy] = at(11); if (k < 7) { box(c, "#ffcf5c", gx + 16, gy + 6, 6, 4); box(c, "#ffcf5c", gx + 18, gy + 10, 2, 3); }
+    const [x, y] = at(path[s]), [u, v] = at(path[s + 1]), X = x + (u - x) * f + 9, Y = y + (v - y) * f + 4; box(c, "#f3efe6", X, Y, 8, 7); box(c, "#1b1e33", X + 2, Y + 2, 1, 2); box(c, "#1b1e33", X + 5, Y + 2, 1, 2); box(c, "#c9ccd6", X + 1, Y + 7, 2, 2); box(c, "#c9ccd6", X + 5, Y + 7, 2, 2);
+    if (k >= 7) for (let i = 0; i < 14; i++) box(c, ["#ffcf5c", "#ff6b5e", "#6ec6ff"][i % 3], gx + 13 + Math.sin(i * 2.4) * (k - 7) * 16, gy + 6 + Math.cos(i * 2.4) * (k - 7) * 12, 2, 2);
+    box(c, "#0b120e", 6, 82, 148, 14); box(c, "#5fd07a", 10, 87, 3, 3); box(c, "#9fe0b0", 17, 87, 10 + ((path[s] * 17) % 40) * Math.min(1, (k % 1) * 2), 3); if (t % 0.6 < 0.3) box(c, "#9fe0b0", 72, 86, 3, 5);
+  };
+}
+function backprop() {
+  const L = [4, 6, 6, 3], at = (l: number, i: number) => [18 + l * 32, 44 + (i - (L[l] - 1) / 2) * 12] as const; let loss = 1, hist: number[] = [];
+  return (c: C, t: number) => {
+    bg(c, "#231a38"); const T = (t * 0.8) % 2, back = T > 1, p = (back ? 2 - T : T) * 3.4, n = Math.floor(t * 0.8 / 2) % 26; loss = Math.exp(-n / 8) * 0.9 + 0.08; if (hist.length !== n + 1) hist = Array.from({ length: n + 1 }, (_, i) => Math.exp(-i / 8) * 0.9 + 0.08 + Math.sin(i * 4) * 0.03);
+    for (let l = 0; l < 3; l++) for (let i = 0; i < L[l]; i++) for (let j = 0; j < L[l + 1]; j++) { const [x, y] = at(l, i), [u, v] = at(l + 1, j); line(c, "#3d2f5e", x, y, u, v); const q = p - l; if (q > 0 && q < 1 && (i + j + n) % 2) box(c, back ? "#ff9f6b" : "#6ec6ff", x + (u - x) * q - 1, y + (v - y) * q - 1, 2, 2); }
+    L.forEach((m, l) => { for (let i = 0; i < m; i++) { const [x, y] = at(l, i), hot = Math.abs(p - l) < 0.4; box(c, hot ? (back ? "#ff9f6b" : "#6ec6ff") : "#8573b5", x - 3, y - 3, 7, 7); box(c, "#fff", x - 1, y - 1, 2, 2); } });
+    box(c, "#3d2f5e", 130, 16, 24, 56); hist.forEach((h, i) => box(c, "#5fd07a", 131 + i * 0.85, 70 - h * 50, 2, 2)); box(c, "#3d2f5e", 10, 86, 144, 5); box(c, "#ff8fab", 10, 86, 144 * loss, 5);
+  };
+}
+function knight() {
+  const w = tour(rng("noah"), 8), at = (i: number) => [32 + (w[i] % 8) * 12, 2 + ((w[i] / 8) | 0) * 12] as const;
+  return (c: C, t: number) => {
+    bg(c, "#2b3f78"); const k = (t * 9) % 150, n = k < 64 ? Math.floor(k) : k < 75 ? 64 : Math.max(0, 139 - Math.floor(k));
+    // A small picture: sky, sun, hills. Visited squares turn to noise.
+    box(c, "#8fd0ee", 32, 2, 96, 60); box(c, "#ffe08a", 98, 10, 14, 14); box(c, "#7fb552", 32, 60, 96, 38); for (let i = 0; i < 96; i += 3) { const h = 14 + Math.sin(i / 13) * 10 + Math.sin(i / 5) * 3; box(c, "#5f8f78", 32 + i, 60 - h, 3, h); } box(c, "#d6484a", 52, 62, 18, 14); box(c, "#8a3a30", 50, 58, 22, 4); box(c, "#ffe08a", 58, 68, 5, 8);
+    for (let i = 0; i < n; i++) { const [x, y] = at(i); for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) box(c, ["#d6484a", "#ffcf5c", "#3f7fb8", "#5fd07a", "#1b1e33", "#f3efe6", "#cdb4ff"][(w[i] * 31 + a * 17 + b * 7 + a * b * 5) % 7], x + a * 3, y + b * 3, 3, 3); }
+    const [x, y] = at(Math.min(63, Math.max(0, n - 1))); for (let i = Math.max(1, n - 5); i < n; i++) { const [a, b] = at(i - 1), [d, e] = at(i); line(c, "#ffcf5c", a + 6, b + 6, d + 6, e + 6); }
+    box(c, "#1b1e33", x + 1, y - 1, 11, 13); box(c, "#fff", x + 4, y, 5, 3); box(c, "#fff", x + 2, y + 2, 8, 4); box(c, "#fff", x + 5, y + 5, 5, 3); box(c, "#fff", x + 3, y + 8, 8, 3); box(c, "#1b1e33", x + 5, y + 2, 1, 1);
+  };
+}
 export const TOYS: Record<string, Toy> = {
   betago: { label: "A 9 by 9 Go board playing out a game", make: go }, finkos: { label: "A Raspberry Pi printing a kernel boot log", make: kernel, fps: 10 }, "cupid-on-thayer": { label: "Two columns of students being matched up", make: hearts },
-  resumearena: { label: "Resumes trading places on a rating ladder", make: ladder, fps: 24 }, "campus-clash": { label: "An archer shooting at a target", make: archery, fps: 20 }, "ops-deck": { label: "Four coding agents at work in one window", make: agents }, "warm-path": { label: "Job postings being sorted by a machine", make: sorter, fps: 20 }, "*": { label: "A small pixel city", make: moves },
+  resumearena: { label: "Resumes trading places on a rating ladder", make: ladder, fps: 24 }, "campus-clash": { label: "An archer shooting at a target", make: archery, fps: 20 }, "ops-deck": { label: "Four coding agents at work in one window", make: agents }, "warm-path": { label: "Job postings being sorted by a machine", make: sorter, fps: 20 }, "modality-order": { label: "A robot shown a picture then a question, and the reverse, with its two scores", make: order, fps: 20 }, "long-covid-index": { label: "Two groups of made-up points and a cutoff sliding between them", make: cutoff }, membranes: { label: "Particles jostling through a dense membrane", make: membrane, fps: 20 }, textworld: { label: "A small agent finding its way through connected rooms", make: rooms, fps: 20 }, beras: { label: "Signals running forward through a network and gradients running back", make: backprop, fps: 20 }, "knights-tour": { label: "A knight turning a picture to noise square by square", make: knight, fps: 20 }, "*": { label: "A small pixel city", make: moves },
 };
 export default function Toy({ id }: { id: string }) {
   const toy = TOYS[id] ?? TOYS["*"], run = useRef<ReturnType<Toy["make"]> | null>(null);
