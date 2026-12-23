@@ -243,7 +243,7 @@
         {
           "src": "/projects/coursetrees/app-cam.webp",
           "before": "",
-          "alt": "Cam, the advising agent, laying out what CSCI 0200 leads to",
+          "alt": "Cam, the advising agent, laying out what a course leads to",
           "caption": ""
         }
       ],
@@ -344,7 +344,7 @@
       "id": "finkos",
       "title": "FinkOS",
       "date": "Fall 2026",
-      "status": "CSCI 1670, Raspberry Pi 3",
+      "status": "Raspberry Pi 3",
       "summary": "An operating system for the Raspberry Pi 3.",
       "details": "A kernel in C and assembly, with virtual memory, system calls, its own file system and a tiling desktop. That’s a terminal, TinyBASIC, a clock and a drawing program running side by side.",
       "stack": [
@@ -460,7 +460,7 @@
       "id": "kvstore",
       "title": "Distributed key-value store",
       "date": "Spring 2026",
-      "status": "CSCI 0300",
+      "status": "",
       "summary": "A key-value store that can’t deadlock.",
       "details": "Sharded across servers in C and C++. A controller hands out key ranges, and multi-key operations always take their locks in the same order.",
       "stack": [
@@ -483,7 +483,7 @@
       "id": "betago",
       "title": "BetaGo",
       "date": "Fall 2025",
-      "status": "CSCI 0410",
+      "status": "",
       "summary": "A 9×9 Go player.",
       "details": "Alpha-beta search with a small learned value network. It beat a greedy player in 293 of 300 games.",
       "stack": [
@@ -605,7 +605,7 @@
       "id": "beras",
       "title": "Neural networks from scratch",
       "date": "Fall 2026",
-      "status": "CSCI 2470",
+      "status": "",
       "summary": "A small deep learning library, written by hand.",
       "details": "A gradient tape, layers, losses and optimizers in plain NumPy, then the attention inside Llama. Trained on handwritten digits, it reads 97.7% of the ones it has never seen.\n\nThe second picture is where it started: a straight line can’t separate the green points, a small network can.",
       "stack": [
@@ -629,7 +629,7 @@
       "id": "textworld",
       "title": "Text-adventure model",
       "date": "Fall 2026",
-      "status": "CSCI 2470",
+      "status": "",
       "summary": "Teaching a model to play text adventures.",
       "details": "Out of the box it solved 1 game in 10. Learning from examples took it to 6, and practice took it to 8.",
       "stack": [
@@ -646,7 +646,7 @@
       "id": "diffusion",
       "title": "Pictures out of noise",
       "date": "Dec 2026",
-      "status": "CSCI 2470",
+      "status": "",
       "summary": "Turning static into a lighthouse, one step at a time.",
       "details": "I wrote the sampling loops around a pretrained diffusion model, DeepFloyd: denoising, guidance, editing a real photo, and pictures that read two ways. Turned one way up it’s a skull, and the other way it’s waterfalls.",
       "stack": [
@@ -670,7 +670,7 @@
       "id": "vision-transformer",
       "title": "What a transformer looks at",
       "date": "Dec 2026",
-      "status": "CSCI 1430",
+      "status": "",
       "summary": "Attention maps from a vision transformer I trained.",
       "details": "Trained without labels, the way DINO is. The bright squares are where the model looks: mostly at the cat.",
       "stack": [
@@ -701,7 +701,7 @@
       "id": "weensyos",
       "title": "WeensyOS",
       "date": "Spring 2026",
-      "status": "CSCI 0300",
+      "status": "",
       "summary": "A small kernel, and a map of its memory.",
       "details": "Four programs share one machine. Each gets its own page tables, so none can touch another’s memory. The numbers show who owns each page, live.",
       "stack": [
@@ -724,7 +724,7 @@
       "id": "othello",
       "title": "Othello",
       "date": "Dec 2024",
-      "status": "CSCI 0150",
+      "status": "",
       "research": false,
       "summary": "Othello, with an opponent that thinks ahead.",
       "details": "Play a friend, play the computer, or watch two computers play. It looks ahead with minimax, further at each level.",
@@ -746,7 +746,7 @@
       "id": "feature-matching",
       "title": "Matching two photos",
       "date": "Oct 2026",
-      "status": "CSCI 1430",
+      "status": "",
       "summary": "Finding the same points in two photos of Notre-Dame.",
       "details": "Corner detection, patch descriptors and matching, written from scratch. 92 of 104 matches are right (green), and 12 aren’t (red).",
       "stack": [
@@ -776,7 +776,7 @@
       "id": "cnn-filters",
       "title": "What a neural network sees first",
       "date": "Nov 2026",
-      "status": "CSCI 1430",
+      "status": "",
       "summary": "The first layer of an image network, after training.",
       "details": "A convolutional network that learned to see by guessing which way up a photo was. These are its 32 first-layer filters: edges, spots and colors, and nobody told it to look for them.",
       "stack": [
@@ -833,7 +833,7 @@
       "id": "blackjack",
       "title": "Learning blackjack",
       "date": "Nov 2025",
-      "status": "CSCI 0410",
+      "status": "",
       "summary": "A player that taught itself when to stop.",
       "details": "Always standing wins 38.5% of hands. After value iteration it wins 43.2%, and learning only by playing gets to 43.0%, over 100,000 hands each. The house still wins.",
       "stack": [
@@ -893,7 +893,7 @@
       "id": "image-filters",
       "title": "Image filters",
       "date": "Sep 2026",
-      "status": "CSCI 1430",
+      "status": "",
       "summary": "Blur, edges and detail, from one small loop.",
       "details": "Convolution written by hand. The same loop blurs, sharpens and finds edges, depending on the numbers you give it.",
       "stack": [
@@ -916,7 +916,7 @@
       "id": "snake",
       "title": "Snake",
       "date": "Spring 2026",
-      "status": "CSCI 0300",
+      "status": "",
       "summary": "Snake in the terminal, in C.",
       "details": "A linked list for the snake, and nothing left in memory at the end.",
       "stack": [
@@ -938,7 +938,7 @@
       "id": "tetris",
       "title": "Tetris",
       "date": "Nov 2024",
-      "status": "CSCI 0150",
+      "status": "",
       "summary": "Tetris, from an empty window.",
       "details": "",
       "stack": [
@@ -960,7 +960,7 @@
       "id": "nightfall",
       "title": "Nightfall",
       "date": "Nov 2024",
-      "status": "CSCI 0150",
+      "status": "",
       "summary": "My favorite Asimov story, as a cartoon.",
       "details": "On this planet night comes once every 2,500 years. When the sun leaves the screen, the astronomer panics.",
       "stack": [
@@ -982,7 +982,7 @@
       "id": "doodle-jump",
       "title": "Doodle Jump",
       "date": "Oct 2024",
-      "status": "CSCI 0150, with a partner",
+      "status": "With a partner",
       "summary": "Four kinds of platform and real gravity.",
       "details": "It also tells you to take a break after a minute.",
       "stack": [
@@ -1016,7 +1016,7 @@
       "id": "modality-order",
       "title": "Adaptive Modality Ordering for Multimodal Reasoning",
       "date": "Dec 2026",
-      "status": "CSCI 2470 Deep Learning, Brown University",
+      "status": "Brown University",
       "summary": "Does it matter whether a model sees the picture or the question first? It does: on 1,000 MathVista questions, picture first scored 58% and question first 47%.",
       "details": "",
       "stack": [
@@ -1045,7 +1045,7 @@
       "id": "brunonia-paper",
       "title": "Brunonia: Geo-Registered Reconstruction of a University Campus from LiDAR, Street-Level Imagery and Handheld Video",
       "date": "Dec 2026",
-      "status": "CSCI 1430 Computer Vision, Brown University",
+      "status": "Brown University",
       "summary": "Brown’s campus rebuilt as a 3D model you can walk through in a browser, from laser scans, street photos and phone video that didn’t agree with each other.",
       "details": "",
       "stack": [
@@ -1066,10 +1066,10 @@
       "links": [],
       "gallery": [],
       "id": "long-covid-index",
-      "title": "Choosing a Cutoff for the Long COVID Research Index",
+      "title": "Distance Metrics for the Long COVID Research Index Cutoff",
       "date": "Summer 2026",
       "status": "Biostatistics Research Group, Massachusetts General Hospital",
-      "summary": "Thousands of simulated studies, to compare ways of setting the score that decides who counts as having Long COVID.",
+      "summary": "NIH RECOVER adds up symptoms into a score, and a cutoff decides who counts as having Long COVID. A good cutoff leaves the infected people below it looking most like people who were never infected. I compared ways to measure that likeness, Mahalanobis against Minkowski distances (Euclidean and Manhattan), across thousands of simulated studies, and checked each one’s sensitivity, specificity and predictive values.",
       "details": "",
       "stack": [
         "R",
@@ -1545,7 +1545,7 @@
     },
     {
       "image": "/posts/finkos-classes.webp",
-      "alt": "The CourseTrees app showing the systems courses that CSCI 0300 opens up",
+      "alt": "The CourseTrees app showing the systems courses that one class opens up",
       "video": false,
       "hidden": false,
       "url": "https://www.linkedin.com/feed/update/urn:li:share:7509794052611973120",

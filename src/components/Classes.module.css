@@ -1,6 +1,5 @@
 .gates { width: 100%; height: 192px; image-rendering: pixelated; object-fit: cover; margin-bottom: 1.8rem; }
 .depts { columns: 3 18rem; column-gap: 2.4rem; } .depts section { margin-bottom: 1.8rem; break-inside: avoid; } .depts h4 { font: 700 1rem/1.4 var(--mono); margin-bottom: 0.7rem; break-after: avoid; }
-.depts li { position: relative; display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: 0.2rem; padding: 0.45rem 0.6rem; line-height: 1.4; break-inside: avoid; transition: transform 0.12s steps(3), opacity 0.12s steps(3); }
-.depts li span { font: 600 0.82rem/1.7 var(--mono); font-stretch: 80%; color: var(--soft); }
-.depts li[data-state="here"] { background: var(--accent); color: var(--on); transform: translateX(6px); } .depts li[data-state="here"] span { color: inherit; }
+.depts li { position: relative; padding: 0.4rem 0.6rem; margin-left: -0.6rem; line-height: 1.4; break-inside: avoid; transition: transform 0.12s steps(3), opacity 0.12s steps(3); }
+.depts li[data-state="here"] { background: var(--accent); color: var(--on); transform: translateX(6px); }
 .depts li[data-state="before"], .depts li[data-state="after"] { background: var(--sunk); transform: translateX(6px); } .depts li[data-state="before"] { box-shadow: -4px 0 0 var(--accent); } .depts li[data-state="after"] { box-shadow: 4px 0 0 var(--accent); } .depts li[data-state="off"] { opacity: 0.45; }

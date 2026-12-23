@@ -1,44 +1,47 @@
 "use client";
-/* Me across the board, drawn in pixels. One face that blinks, breathes, follows the pointer and reacts to the game. */
-import { useEffect, useRef } from "react";
-import { usePixels } from "@/lib/usePixels";
+/* Me across the board. Two real photos, a smile and a straight face, cut out and jointed at the neck.
+   Nothing in a face is redrawn: the head turns, nods, hops, shakes and looks at the pointer. */
+import { useEffect, useRef, useState } from "react";
 import css from "./Me.module.css";
 export type Mood = "smile" | "calm" | "happy" | "grin" | "laugh" | "smirk" | "worried";
-const HAIR = "#5d3a22", LIGHT = "#7d5232", SKIN = "#f0bd98", SHADE = "#e2a681", LIP = "#b5684f", TOP = "#6b1f24";
-type State = { mood: Mood; busy: boolean; joy: number; talk: number; look: number };
-
-function paint(c: CanvasRenderingContext2D, t: number, m: State) {
-  const r = (x: number, y: number, w: number, h: number, f: string) => { c.fillStyle = f; c.fillRect(x, y, w, h); };
-  const glad = m.joy > 0, low = m.mood === "worried" && !m.busy, hop = glad ? Math.round(Math.abs(Math.sin(t * 9)) * 2) : 0, y = 1 + (Math.sin(t * 1.8) > 0.6 ? 1 : 0) - hop + (low ? 1 : 0), look = m.busy ? Math.round(Math.sin(t * 3)) : m.look, blink = t % 4.2 < 0.14, shut = m.mood === "laugh" && glad;
-  r(0, 0, 26, 28, "#8fb9cf"); r(0, 0, 26, 9, "#a9cfe0");
-  r(3, 22 + y, 20, 8, TOP); r(5, 21 + y, 16, 2, "#7d272c"); r(10, 19 + y, 6, 4, "#d79f7c"); r(9, 21 + y, 2, 5, "#551619"); r(15, 21 + y, 2, 5, "#551619"); r(12, 23 + y, 2, 5, "#e9ddd0");
-  r(7, 7 + y, 12, 12, SKIN); r(8, 19 + y, 10, 1, SHADE); r(6, 11 + y, 1, 3, SHADE); r(19, 11 + y, 1, 3, SHADE);
-  r(6, 3 + y, 14, 5, HAIR); r(8, 2 + y, 10, 1, HAIR); r(5, 5 + y, 2, 6, HAIR); r(19, 5 + y, 2, 6, HAIR); r(7, 8 + y, 4, 2, HAIR); r(12, 8 + y, 5, 1, HAIR); r(9, 3 + y, 5, 1, LIGHT); r(14, 5 + y, 4, 1, LIGHT); r(8, 6 + y, 3, 1, LIGHT);
-  for (const x of [9, 15]) {
-    const lift = glad || (m.mood === "smirk" && x === 15) ? 1 : 0;
-    if (low) { r(x - 1, 10 + y, 3, 1, "#4a2d1a"); r(x === 9 ? 10 : 14, 9 + y, 1, 1, "#4a2d1a"); } else r(x - 1, 10 + y - lift, 3, 1, "#4a2d1a");
-    if (blink || shut) r(x - 1, (shut ? 13 : 12) + y, 3, 1, shut ? "#4a2d1a" : "#c98f6c"); else { r(x - 1, 12 + y, 3, 2, "#ffffff"); r(x + look, 12 + y, 1, 2, "#33485a"); }
-  }
-  r(12, 13 + y, 2, 2, "#dd9f7b");
-  const open = m.talk > 0 && Math.sin(t * 22) > -0.2;
-  if (open) { r(11, 16 + y, 4, 2, "#7a2f2a"); r(11, 16 + y, 4, 1, "#ffffff"); }
-  else if (m.mood === "laugh" && glad) { r(10, 15 + y, 6, 1, "#ffffff"); r(10, 16 + y, 6, 2, "#7a2f2a"); r(11, 18 + y, 4, 1, "#b5584c"); }
-  else if (glad || m.mood === "grin") { r(10, 16 + y, 6, 2, "#ffffff"); r(10, 17 + y, 6, 1, "#b5584c"); }
-  else if (m.busy || m.mood === "calm") r(12, 17 + y, 3, 1, LIP);
-  else if (low) { r(11, 16 + y, 4, 1, LIP); r(10, 17 + y, 1, 1, LIP); r(15, 17 + y, 1, 1, LIP); r(19, 8 + y + Math.floor((t * 2) % 3), 1, 2, "#d9f1fb"); }
-  else if (m.mood === "smirk") { r(11, 17 + y, 4, 1, LIP); r(15, 16 + y, 1, 1, LIP); }
-  else { r(10, 16 + y, 1, 1, LIP); r(11, 17 + y, 5, 1, LIP); r(16, 16 + y, 1, 1, LIP); }
-  // Hand on chin while I think.
-  if (m.busy) { r(16, 18 + y, 4, 3, SKIN); r(17, 21 + y, 4, 7, TOP); }
-}
+const PHOTOS = ["smile", "calm"] as const;
+/** Moods differ in how I move; only the serious ones use the straight face. */
+const photo = (m: Mood) => (m === "calm" || m === "worried" ? "calm" : "smile");
 /** `beat` goes up each time I react, so the same mood twice in a row still moves. */
 export default function Me({ mood, busy, beat }: { mood: Mood; busy: boolean; beat: number }) {
-  const s = useRef<State>({ mood, busy, joy: 0, talk: 0, look: 0 }); s.current.busy = busy; s.current.mood = mood;
-  useEffect(() => { if (!beat) return; s.current.talk = busy ? 0.35 : 0.8; s.current.joy = mood === "laugh" ? 3 : mood === "grin" ? 1.2 : 0; }, [beat, busy, mood]);
-  const ref = usePixels((c, t, dt) => { const m = s.current; m.joy = Math.max(0, m.joy - dt); m.talk = Math.max(0, m.talk - dt); paint(c, t, m); }, { fps: 12 });
+  const box = useRef<HTMLDivElement>(null), s = useRef({ busy, mood, nod: 0, joy: 0, sink: 0, x: 0, y: 0, tx: 0, ty: 0, lean: 0 });
+  const [all, setAll] = useState(false), show = busy ? "calm" : photo(mood);
+  s.current.busy = busy; s.current.mood = mood;
   useEffect(() => {
-    const aim = (e: PointerEvent) => { const b = ref.current?.getBoundingClientRect(); if (b) { const d = e.clientX - b.left - b.width / 2; s.current.look = Math.abs(d) < 60 ? 0 : Math.sign(d); } };
-    addEventListener("pointermove", aim, { passive: true }); return () => removeEventListener("pointermove", aim);
-  }, [ref]);
-  return <canvas ref={ref} width={26} height={28} className={css.me} role="img" aria-label="A pixel drawing of Noah" />;
+    const q = s.current; q.nod = 1; q.joy = mood === "laugh" ? 1 : mood === "grin" ? 0.55 : 0; q.sink = mood === "worried" ? 1 : 0;
+  }, [mood, beat, busy]);
+  useEffect(() => {
+    const el = box.current!, io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setAll(true); io.disconnect(); } }, { rootMargin: "600px" }); io.observe(el); return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    const el = box.current!; if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0, last = 0, t = 0, seen = false;
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; }); io.observe(el);
+    const aim = (e: PointerEvent) => { const r = el.getBoundingClientRect(); s.current.tx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 420)); s.current.ty = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / 420)); };
+    addEventListener("pointermove", aim, { passive: true });
+    const tick = (n: number) => {
+      raf = requestAnimationFrame(tick); const dt = Math.min(0.05, (n - last) / 1000); last = n; if (!seen) return; t += dt;
+      const q = s.current, to = (a: number, b: number, k: number) => a + (b - a) * Math.min(1, dt * k);
+      // Thinking: eyes on the board, drifting from one side of it to the other.
+      q.x = to(q.x, q.busy ? -0.55 + Math.sin(t * 1.9) * 0.45 : q.tx, 4); q.y = to(q.y, q.busy ? 0.85 + Math.sin(t * 0.9) * 0.15 : q.ty, 4); q.lean = to(q.lean, q.busy ? 1 : 0, 3);
+      q.nod = Math.max(0, q.nod - dt * 1.5); q.joy = Math.max(0, q.joy - dt * 0.55); q.sink = Math.max(0, q.sink - dt * 0.5);
+      const breath = Math.sin(t * 1.55), nod = Math.sin(q.nod * Math.PI * 2) * q.nod * 6, hop = Math.abs(Math.sin(q.joy * 15)) * q.joy * 14, shake = Math.sin(q.sink * 20) * q.sink * 5;
+      const rot = q.x * 3.6 + Math.sin(t * 0.63) * 1.1 + Math.sin(q.joy * 22) * q.joy * 5 + (q.mood === "smirk" ? -3 : q.mood === "worried" ? 2.5 : 0) * (q.busy ? 0.4 : 1), hx = q.x * 5.5 + Math.sin(t * 0.63) + shake, hy = q.y * 4 - breath * 1.1 + nod - hop + q.sink * 6;
+      el.style.setProperty("--head", `translate(${hx}px, ${hy}px) rotate(${rot}deg)`);
+      el.style.setProperty("--body", `translate(${q.x * 1.6}px, ${-hop * 0.75 + q.lean * 2}px) rotate(${q.x * 0.7}deg) scale(${1 + q.lean * 0.02}, ${1 + breath * 0.005 + q.lean * 0.02})`);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener("pointermove", aim); };
+  }, []);
+  return (
+    <div ref={box} className={css.me} role="img" aria-label="Noah, across the board">
+      {/* eslint-disable @next/next/no-img-element */}
+      {PHOTOS.filter((m) => all || m === "smile").map((m) => <div key={m} className={css.pose} data-on={m === show || undefined}><img data-body="" src={`/images/me/${m}-body.webp`} alt="" draggable={false} /><img data-head="" src={`/images/me/${m}-head.webp`} alt="" draggable={false} /></div>)}
+    </div>
+  );
 }

@@ -22,7 +22,7 @@ export default function Classes({ classes }: { classes: Class[] }) {
         {depts.map((d) => (
           <section key={d} aria-label={d}><h4>{d}</h4>
             <ul role="list">{classes.filter((c) => (DEPT[c.code.split(" ")[0]] ?? "Everything else") === d).map((c) => (
-              <li key={c.code} data-state={state(c.code)} onPointerEnter={() => setHot(c.code)} onPointerLeave={() => setHot("")}><span>{c.code}</span>{c.name}</li>))}</ul>
+              <li key={c.code} data-state={state(c.code)} onPointerEnter={() => setHot(c.code)} onPointerLeave={() => setHot("")}>{c.name}</li>))}</ul>
           </section>
         ))}
       </div>
