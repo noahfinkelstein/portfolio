@@ -8,7 +8,8 @@ Next.js 15, React 19, TypeScript, CSS Modules. No UI, animation or canvas librar
 
 Go to `/studio` and sign in. From there you can:
 
-- write posts: articles, notes, photos and links, with drafts and scheduling. Drop or paste pictures anywhere. Markdown, `$math$` and YouTube links work.
+- write posts: articles, notes, photos and links, with drafts and scheduling. Drop or paste pictures anywhere. Markdown and `$math$` work, and a YouTube, X or LinkedIn post link on its own line becomes the real thing.
+- show posts from X and LinkedIn on the home page: paste the address in the **X and LinkedIn** tab (X fills in the words by itself)
 - edit the bio, photos, experience, projects, classes, tools, books and films, and swap in a new resume PDF.
 
 Changes are live as soon as you publish, with no redeploy.
