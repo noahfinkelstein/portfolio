@@ -21,7 +21,7 @@ const nextConfig = {
       {
         // The project recordings and photos change rarely and are a few MB:
         // let browsers keep them for a day instead of revalidating every view.
-        source: "/(projects|images|linkedin)/:path*",
+        source: "/(projects|images|logos)/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
     ];
@@ -31,8 +31,9 @@ const nextConfig = {
       // Old links to /photos land on the home page.
       { source: "/projects", destination: "/#projects", permanent: false },
       { source: "/photos", destination: "/", permanent: true },
-      // The CV lives at /cv; old links to /experience land there.
-      { source: "/experience", destination: "/cv", permanent: true },
+      // Old CV links go to the resume.
+      { source: "/experience", destination: "/#experience", permanent: false },
+      { source: "/cv", destination: "/NoahFinkelstein_Resume.pdf", permanent: false },
     ];
   },
 };

@@ -9,7 +9,7 @@ export async function call<T>(url: string, method: string, body?: unknown): Prom
 /** Shrinks a photo in the browser before upload. Re-encoding also drops its location data. GIFs go up as they are. */
 export async function upload(file: File): Promise<string> {
   let blob: Blob = file;
-  if (file.type !== "image/gif") {
+  if (file.type !== "image/gif" && file.type !== "application/pdf") {
     let bmp: ImageBitmap;
     try { bmp = await createImageBitmap(file, { imageOrientation: "from-image" }); }
     catch { throw new Error(`This browser can’t open ${file.name}. Export it as a JPG and try again.`); }

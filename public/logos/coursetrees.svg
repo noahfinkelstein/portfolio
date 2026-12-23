@@ -1,0 +1,26 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ct-fav" x1="32" y1="6" x2="32" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BEF264"/>
+      <stop offset="1" stop-color="#4ADE80"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0B1710"/>
+  <g transform="translate(0 1) scale(0.94) translate(2 1)">
+    <g stroke="#3B5C44" stroke-width="2" stroke-linecap="round" fill="none">
+      <path d="M32 44 L18 53"/><path d="M32 44 L32 57"/><path d="M32 44 L46 53"/>
+    </g>
+    <g fill="#5C7E64">
+      <circle cx="18" cy="53" r="2.4"/><circle cx="32" cy="57" r="2.4"/><circle cx="46" cy="53" r="2.4"/>
+    </g>
+    <path d="M32 23 L32 44" stroke="#EAF6EC" stroke-width="3" stroke-linecap="round"/>
+    <g stroke="url(#ct-fav)" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <path d="M32 23 L32 8"/><path d="M32 24 L18 12"/><path d="M32 24 L46 12"/>
+      <path d="M32 26 L9 22"/><path d="M32 26 L55 22"/>
+    </g>
+    <g fill="url(#ct-fav)">
+      <circle cx="32" cy="7" r="3.6"/><circle cx="18" cy="11" r="3.4"/><circle cx="46" cy="11" r="3.4"/>
+      <circle cx="9" cy="21" r="3"/><circle cx="55" cy="21" r="3"/>
+    </g>
+  </g>
+</svg>

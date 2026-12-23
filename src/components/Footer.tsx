@@ -1,49 +1,36 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { time } from "@/lib/clock";
+import type { Icon as I } from "@/lib/icons";
 import type { Link as L } from "@/lib/types";
-import { footerStrip, type SceneState } from "@/scene/render";
+import { blit, usePixels } from "@/lib/usePixels";
+import { boston } from "@/scene/render";
+import Icon from "./Icon";
 import css from "./Footer.module.css";
 
-export default function Footer({ email, links }: { email: string; links: L[] }) {
-  const path = usePathname(), ref = useRef<HTMLCanvasElement>(null), [copied, setCopied] = useState(false);
-  const off = path.startsWith("/studio");
-  // The turkey follows your pointer along the bottom of the page.
-  useEffect(() => {
-    const cv = ref.current, c = cv?.getContext("2d");
-    if (!cv || !c) return;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const s: SceneState = { figures: false, gobble: 0, turkeyX: 40, turkeyDir: 1, walking: false, peck: false };
-    let goal = 130, seen = false, t = 0, last = 0, raf = 0, idle = 0;
-    const move = (e: PointerEvent) => { goal = e.clientX / 3 - 10; };
-    addEventListener("pointermove", move, { passive: true });
-    const poke = () => { s.gobble = 0.9; };
-    cv.addEventListener("click", poke);
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && still) draw(); }); io.observe(cv);
-    const draw = () => { const w = Math.ceil(cv.clientWidth / 3); if (cv.width !== w) cv.width = w; const b = footerStrip(w, 40, time(), t, s); c.putImageData(new ImageData(b.d as Uint8ClampedArray<ArrayBuffer>, w, 40), 0, 0); };
-    const tick = (n: number) => {
-      raf = requestAnimationFrame(tick);
-      if (!seen || n - last < 70) return;
-      const dt = Math.min(0.2, (n - last) / 1000); last = n; t += dt;
-      const to = Math.max(2, Math.min(cv.width - 26, goal)), d = to - s.turkeyX;
-      s.gobble = Math.max(0, s.gobble - dt); s.walking = Math.abs(d) > 3;
-      if (s.walking) { s.turkeyDir = d > 0 ? 1 : -1; s.turkeyX += Math.sign(d) * Math.min(Math.abs(d), dt * 46); idle = 0; } else idle += dt;
-      s.peck = idle > 1.4 && Math.floor(idle / 1.1) % 2 === 1;
-      draw();
-    };
-    if (!still) raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); removeEventListener("pointermove", move); cv.removeEventListener("click", poke); io.disconnect(); };
-  }, [off]);
-  if (off) return null;
+export default function Footer({ email, links, icons, motto }: { email: string; links: L[]; icons: Record<string, I>; motto: string }) {
+  const path = usePathname();
+  return path.startsWith("/studio") ? null : <Inner {...{ email, links, icons, motto }} />;
+}
+function Inner({ email, links, icons, motto }: { email: string; links: L[]; icons: Record<string, I>; motto: string }) {
+  const [copied, setCopied] = useState(false), bot = useRef({ x: 40, rolling: false, look: 0, joy: 0 }), goal = useRef(120);
+  // The rook follows your pointer along the Esplanade.
+  useEffect(() => { const m = (e: PointerEvent) => { goal.current = e.clientX; }; addEventListener("pointermove", m, { passive: true }); return () => removeEventListener("pointermove", m); }, []);
+  const ref = usePixels((c, t, dt, cv) => {
+    const k = cv.clientWidth < 720 ? 2 : 3, w = Math.max(200, Math.ceil(cv.clientWidth / k)), b = bot.current; if (cv.width !== w) cv.width = w; cv.style.height = `${86 * k}px`;
+    const d = Math.max(2, Math.min(w - 16, goal.current / k - 6)) - b.x; b.rolling = Math.abs(d) > 2; if (b.rolling) b.x += Math.sign(d) * Math.min(Math.abs(d), dt * 62); b.look += (Math.max(-1, Math.min(1, d / 30)) - b.look) * Math.min(1, dt * 8); b.joy = Math.max(0, b.joy - dt);
+    blit(c, boston(w, 86, time(), t, b));
+  }, { fps: 14 });
   return (
-    <footer className={css.footer} data-print-hide>
+    <footer className={css.footer}>
       <div className={`wrap ${css.row}`}>
         <h2>Say hello</h2>
         <p className={css.mail}><a href={`mailto:${email}`}>{email}</a><button onClick={() => navigator.clipboard.writeText(email).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })}>{copied ? "Copied" : "Copy"}</button></p>
-        <ul role="list">{links.map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="me noopener">{l.label}</a></li>)}<li><a href="/feed.xml">RSS</a></li></ul>
+        <ul role="list">{links.map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="me noopener">{icons[l.label] ? <Icon icon={icons[l.label]} /> : null}{l.label}</a></li>)}<li><a href="/feed.xml">RSS</a></li></ul>
+        {motto ? <p className={css.motto} lang="la">{motto}</p> : null}
       </div>
-      <canvas ref={ref} width={480} height={40} className={css.strip} aria-hidden="true" />
+      <canvas ref={ref} width={480} height={86} className={css.strip} onClick={() => { bot.current.joy = 1.2; }} role="img" aria-label="Boston at the end of the line: the Prudential, the Hancock, the Custom House, the Zakim Bridge and a Green Line trolley" />
     </footer>
   );
 }

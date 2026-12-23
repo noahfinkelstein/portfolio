@@ -11,18 +11,25 @@
     {
       "label": "LinkedIn",
       "href": "https://www.linkedin.com/in/noah-finkelstein"
+    },
+    {
+      "label": "X",
+      "href": "https://x.com/n0ahfinkelstein"
+    },
+    {
+      "label": "Hugging Face",
+      "href": "https://huggingface.co/noahfinkelstein"
+    },
+    {
+      "label": "Calendly",
+      "href": "https://calendly.com/noah_finkelstein-brown/30min"
     }
   ],
   "about": [
     "I’m an undergraduate at Brown, class of 2028. Right now I run CourseTrees, work on go-to-market at Totem, and lead campus programming for OpenAI. In summer 2027 I’m joining General Dynamics Mission Systems as a software engineering intern.",
     "My work spans machine learning, biostatistics and software: physics-informed neural networks at Prism, Long COVID research at Massachusetts General Hospital, and more maps of Brown’s campus than anyone asked for.",
-    "Away from that I play chess, which I have been losing at since I was seven and running tournaments for since I was sixteen. I also do astrophotography, which is mostly standing in a field in the cold waiting for a cloud to move. If any of this overlaps with something you’re working on, I’d like to hear about it."
+    "One of my main goals in life is to learn as much as possible about every subject, so I’m always studying something new. Ask me about graph theory: did you know the Knight’s Tour can be used to encrypt images? If any of this overlaps with something you’re working on, I’d like to hear about it."
   ],
-  "photo": {
-    "src": "/images/photos/turkey.jpg",
-    "alt": "Noah on a Providence sidewalk, a wild turkey behind him",
-    "caption": "Providence, 2026. The turkey lives on College Hill."
-  },
   "experience": [
     {
       "date": "Summer 2027",
@@ -34,7 +41,8 @@
       "bullets": [],
       "stack": [],
       "current": false,
-      "hidden": false
+      "hidden": false,
+      "logo": "/logos/gdms.webp"
     },
     {
       "date": "Nov 2026 – now",
@@ -46,7 +54,8 @@
       "bullets": [],
       "stack": [],
       "current": true,
-      "hidden": false
+      "hidden": false,
+      "logo": "/logos/totem.webp"
     },
     {
       "date": "Aug 2026 – now",
@@ -60,7 +69,8 @@
       ],
       "stack": [],
       "current": true,
-      "hidden": false
+      "hidden": false,
+      "logo": "/logos/openai.webp"
     },
     {
       "date": "Jun 2026 – now",
@@ -83,7 +93,8 @@
         "Redis"
       ],
       "current": true,
-      "hidden": false
+      "hidden": false,
+      "logo": "/logos/coursetrees.svg"
     },
     {
       "date": "Jun–Aug 2026",
@@ -102,7 +113,8 @@
         "scikit-learn"
       ],
       "current": false,
-      "hidden": false
+      "hidden": false,
+      "logo": "/logos/mgh.webp"
     },
     {
       "date": "Nov 2024 – May 2026",
@@ -121,7 +133,8 @@
         "PINNs"
       ],
       "current": false,
-      "hidden": false
+      "hidden": false,
+      "logo": "/logos/prism.svg"
     },
     {
       "date": "May–Aug 2025",
@@ -137,7 +150,8 @@
         "C++"
       ],
       "current": false,
-      "hidden": false
+      "hidden": false,
+      "logo": "/logos/biotech.svg"
     },
     {
       "date": "Jan 2022 – May 2024",
@@ -151,7 +165,8 @@
       ],
       "stack": [],
       "current": false,
-      "hidden": false
+      "hidden": false,
+      "logo": "/logos/chess.svg"
     }
   ],
   "projects": [
@@ -402,7 +417,7 @@
       "id": "ops-deck",
       "title": "Ops Deck",
       "date": "Jul–Aug 2026",
-      "status": "Unpublished",
+      "status": "Private",
       "summary": "A local dashboard for watching several coding agents at once.",
       "details": "A local dashboard for watching several coding agents at once. It tails the transcript files Claude Code, Codex, and Cursor each write to disk, merges them into one event stream, and pushes that to a React UI over server-sent events. Its doctor command reports ok, unverified, or blocked, and never rounds unverified up to ok.",
       "stack": [
@@ -415,13 +430,13 @@
       "video": "",
       "imageAlt": "",
       "featured": false,
-      "hidden": true
+      "hidden": false
     },
     {
       "id": "warm-path",
       "title": "Warm Path",
       "date": "Jul 2026",
-      "status": "Unpublished",
+      "status": "Private",
       "summary": "Pulls job postings from six applicant-tracking APIs into one ranked, local, read-only list.",
       "details": "Pulls postings from six applicant-tracking APIs across 350 companies into a local SQLite database, deduplicates them, and ranks them by keyword fit. A test suite fails the build if any connector grows a method that could log in or submit an application, so the pipeline can only ever read.",
       "stack": [
@@ -433,7 +448,7 @@
       "video": "",
       "imageAlt": "",
       "featured": false,
-      "hidden": true
+      "hidden": false
     }
   ],
   "education": [
@@ -455,7 +470,8 @@
         "Quantitative Trading at Brown",
         "Chess Club",
         "Safewalk"
-      ]
+      ],
+      "logo": "/logos/brown.webp"
     }
   ],
   "skills": [
@@ -498,5 +514,149 @@
       ]
     }
   ],
-  "press": []
+  "press": [],
+  "photos": [
+    {
+      "src": "/images/photos/thumbs_up.webp",
+      "alt": "Noah on a mountain summit, both arms up",
+      "caption": "The summit"
+    },
+    {
+      "src": "/images/photos/bruno.webp",
+      "alt": "Noah with Brown’s bear mascot on the Main Green",
+      "caption": "Me and Bruno"
+    },
+    {
+      "src": "/images/photos/snow_couch.webp",
+      "alt": "Noah sitting on a couch carved out of snow",
+      "caption": "A couch made of snow"
+    }
+  ],
+  "resume": "/NoahFinkelstein_Resume.pdf",
+  "languages": "English, German, Spanish and Latin",
+  "motto": "Sic itur ad astra",
+  "classes": [
+    {
+      "name": "Data Structures & Algorithms",
+      "needs": []
+    },
+    {
+      "name": "Computer Systems",
+      "needs": [
+        "Data Structures & Algorithms"
+      ]
+    },
+    {
+      "name": "Operating Systems",
+      "needs": [
+        "Computer Systems"
+      ]
+    },
+    {
+      "name": "Graph Theory",
+      "needs": []
+    },
+    {
+      "name": "Artificial Intelligence",
+      "needs": [
+        "Data Structures & Algorithms"
+      ]
+    },
+    {
+      "name": "Multivariable Calculus",
+      "needs": []
+    },
+    {
+      "name": "Linear Algebra with Theory",
+      "needs": []
+    },
+    {
+      "name": "Statistics with Theory",
+      "needs": [
+        "Multivariable Calculus"
+      ]
+    },
+    {
+      "name": "Machine Learning",
+      "needs": [
+        "Linear Algebra with Theory",
+        "Statistics with Theory",
+        "Data Structures & Algorithms"
+      ]
+    },
+    {
+      "name": "Deep Learning",
+      "needs": [
+        "Machine Learning"
+      ]
+    },
+    {
+      "name": "Computer Vision",
+      "needs": [
+        "Linear Algebra with Theory",
+        "Deep Learning"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "title": "The Three-Body Problem",
+      "author": "Cixin Liu"
+    },
+    {
+      "title": "Foundation",
+      "author": "Isaac Asimov"
+    },
+    {
+      "title": "Gödel, Escher, Bach",
+      "author": "Douglas Hofstadter"
+    },
+    {
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky"
+    },
+    {
+      "title": "Fathers and Sons",
+      "author": "Ivan Turgenev"
+    },
+    {
+      "title": "The Accidental Billionaires",
+      "author": "Ben Mezrich"
+    },
+    {
+      "title": "Anything by Tolstoy",
+      "author": ""
+    },
+    {
+      "title": "Nietzsche",
+      "author": ""
+    },
+    {
+      "title": "Kant",
+      "author": ""
+    },
+    {
+      "title": "Descartes",
+      "author": ""
+    },
+    {
+      "title": "Springer math texts",
+      "author": ""
+    },
+    {
+      "title": "Histories and biographies",
+      "author": ""
+    }
+  ],
+  "films": [
+    "Metropolis",
+    "Nosferatu",
+    "Dr. Strangelove",
+    "The Social Network",
+    "Star Wars",
+    "Joker",
+    "The Pianist",
+    "Anything set in ancient Rome",
+    "Documentaries"
+  ]
 }

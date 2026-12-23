@@ -9,11 +9,20 @@
 
 import { altAz, FIGURES, monthInProvidence, moon, STARS, sun } from "./sky";
 
-type RGB = [number, number, number];
-type Buf = { w: number; h: number; d: Uint8ClampedArray };
+export type RGB = [number, number, number];
+export type Buf = { w: number; h: number; d: Uint8ClampedArray };
 /** foot: extra rows of hillside below the world, for controls to sit on. */
 export type View = { w: number; h: number; foot?: number };
-export type SceneState = { figures: boolean; gobble: number; turkeyX: number; turkeyDir: 1 | -1; walking: boolean; peck: boolean; meteor?: { x: number; y: number; k: number } | null };
+export type SceneState = {
+  figures: boolean;
+  /** The rook: where it is, which way it rolls, where it looks (-1 to 1), seconds of joy left. */
+  botX: number; botDir: 1 | -1; rolling: boolean; look: number; joy: number;
+  meteor?: { x: number; y: number; k: number } | null;
+  /** Seconds since the drones took off, or null. */
+  drones: number | null;
+  /** Three suns. */
+  chaos: boolean;
+};
 
 export const WORLD_W = 560;
 export const WORLD_H = 240;
@@ -22,12 +31,12 @@ const PX_PER_DEG = 1.8;
 const skyX = (az: number) => 280 + (az - 209) * PX_PER_DEG;
 const skyY = (alt: number) => HORIZON - 4 - alt * PX_PER_DEG;
 
-const hex = (s: string): RGB => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
-const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-const mul = (a: RGB, b: RGB): RGB => [a[0] * b[0], a[1] * b[1], a[2] * b[2]];
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+export const hex = (s: string): RGB => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+export const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+export const mul = (a: RGB, b: RGB): RGB => [a[0] * b[0], a[1] * b[1], a[2] * b[2]];
+export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-function rng(seed: number) {
+export function rng(seed: number) {
   let s = seed >>> 0;
   return () => {
     s = (s + 0x6d2b79f5) >>> 0;
@@ -37,11 +46,11 @@ function rng(seed: number) {
   };
 }
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
-const bayer = (x: number, y: number) => BAYER[(y & 3) * 4 + (x & 3)];
+export const bayer = (x: number, y: number) => BAYER[(y & 3) * 4 + (x & 3)];
 
 /* --- light ---------------------------------------------------------------- */
 
-type Light = { alt: number; sky: RGB[]; ambient: RGB; cloud: RGB[]; water: RGB; night: number };
+export type Light = { alt: number; sky: RGB[]; ambient: RGB; cloud: RGB[]; water: RGB; night: number };
 const K: { a: number; sky: string[]; amb: RGB; cloud: string[]; water: string }[] = [
   { a: 28, sky: ["#6fb0d6", "#9ccbe2", "#c9e3e6", "#eef0dd"], amb: [1, 1, 1], cloud: ["#ffffff", "#e6eff2", "#bdd3df"], water: "#6fa3b8" },
   { a: 9, sky: ["#83b4d2", "#b4d1d8", "#ecd9b8", "#ffc98a"], amb: [1.05, 0.95, 0.82], cloud: ["#fff6e2", "#fbd9b4", "#cfb1b4"], water: "#8fa9ad" },
@@ -52,7 +61,7 @@ const K: { a: number; sky: string[]; amb: RGB; cloud: string[]; water: string }[
   { a: -16, sky: ["#0a0f2c", "#111a40", "#1b2a58", "#2f4373"], amb: [0.25, 0.28, 0.47], cloud: ["#33447a", "#263463", "#1a264e"], water: "#18244d" },
 ];
 
-function lightAt(alt: number, morning: boolean): Light {
+export function lightAt(alt: number, morning: boolean): Light {
   const top = K[0], end = K[K.length - 1];
   let a = top, b = top, t = 0;
   if (alt <= end.a) a = b = end;
@@ -71,8 +80,8 @@ function lightAt(alt: number, morning: boolean): Light {
 
 /* --- drawing into a buffer -------------------------------------------------- */
 
-const make = (w: number, h: number): Buf => ({ w, h, d: new Uint8ClampedArray(w * h * 4) });
-function put(b: Buf, x: number, y: number, c: RGB, a = 1) {
+export const make = (w: number, h: number): Buf => ({ w, h, d: new Uint8ClampedArray(w * h * 4) });
+export function put(b: Buf, x: number, y: number, c: RGB, a = 1) {
   x |= 0; y |= 0;
   if (x < 0 || y < 0 || x >= b.w || y >= b.h) return;
   const i = (y * b.w + x) * 4, d = b.d;
@@ -82,7 +91,7 @@ function put(b: Buf, x: number, y: number, c: RGB, a = 1) {
 }
 
 /** Draws in world coordinates, applying the light and some distance haze. */
-class Pen {
+export class Pen {
   /** Extra light after dark: floodlit marble, people near a lamp. */
   boost = 0;
   constructor(public b: Buf, private ox: number, private oy: number, private L: Light, public haze = 0) {}
@@ -216,7 +225,7 @@ function tuft(p: Pen, x: number, y: number, s: number, r: () => number, pal: str
 /* --- College Hill, in front ------------------------------------------------- */
 
 const hillY = (x: number) => Math.round(226 - 29 * (1 / (1 + Math.exp(-(x - 372) / 34))) + Math.sin(x / 23) * 1.3 + Math.sin(x / 9.5) * 0.6);
-export const TURKEY_RANGE: [number, number] = [392, 438];
+export const BOT_RANGE: [number, number] = [392, 440];
 
 /* n hair (dark to light: n m l), f face, k hoodie black, g grey panel, G its
    edge, j jeans, J shade, b boots, s strap */
@@ -229,34 +238,33 @@ const NOAH = [
 ];
 const NOAH_PAL: Record<string, RGB> = { n: hex("#4c3427"), m: hex("#75523a"), l: hex("#a67a50"), f: hex("#f0bd9b"), F: hex("#cf9276"), k: hex("#33343f"), g: hex("#8a8d9a"), G: hex("#565966"), j: hex("#4c6186"), J: hex("#36466a"), b: hex("#8a5b3c") };
 
-const TURKEY = [
-  "...............rr.....", "..............rrwy....", "..............brryy...", "...............rr.....", "...............br.....", "...............bb.....", ".........dddd..bb.....",
-  "......ddddcddddbbb....", "....ddcddcddcddddb....", "...ddtddcddtddcdddd...", "..dttddtddcddtddddd...", ".tttwwwtddtddcdddcd...", "ttwwwwdwwddddddddd....", "twooowwdddddddddd.....", "oooto...ddddddd.......", "oot......dd.dd........",
+/* The robot: a chess rook on treads, with one eye. */
+const ROOK = [
+  "LLL..MMM..DDD", "LLL..MMM..DDD", "LLLMMMMMMMDDD", ".LMMMMMMMMDD.", ".LKKKKKKKKKD.", ".LKKKKKKKKKD.", ".LKKKKKKKKKD.", ".LKKKKKKKKKD.", ".LMMMMMMMMDD.",
+  "..LMMMMMMDD..", "..LMMMMMMDD..", "A.LMMRRMMDD.A", "AALMMRRMMDDAA", "..LMMMMMMDD..", ".LMMMMMMMMDD.", "LLMMMMMMMMMDD",
 ];
-const T_LEGS = [[".........l..l.........", ".........l..l.........", ".........l..l.........", "........ll.ll........."], [".........l..l.........", "........l....l........", ".......l......l.......", "......ll.....ll......."]];
-const T_PAL: Record<string, RGB> = { r: hex("#d6484a"), b: hex("#6f8fae"), w: hex("#e0d2b6"), y: hex("#e0a63f"), d: hex("#4a3630"), c: hex("#8a6a43"), t: hex("#33262a"), o: hex("#a5532f"), l: hex("#c9826a") };
-
-function drawTurkey(p: Pen, x: number, t: number, s: SceneState, ground?: number) {
-  const hop = s.gobble > 0 ? Math.round(Math.abs(Math.sin(s.gobble * 9)) * 5) : 0;
-  const y = (ground ?? hillY(x + 10)) - 19 - hop, flip = s.turkeyDir < 0;
-  p.sprite(x, y + 16, T_LEGS[s.walking && (t * 5) & 1 ? 1 : 0], T_PAL, flip);
-  if (s.peck && !hop) {
-    // Head down, looking for something in the grass.
-    p.sprite(x, y + 6, TURKEY.slice(6), T_PAL, flip);
-    const hx = flip ? x + 1 : x + 18, d = flip ? -1 : 1;
-    p.line(hx, y + 10, hx + d * 2, y + 15, T_PAL.b, 2); p.rect(hx + d * 2, y + 15, 2, 3, T_PAL.r); p.px(hx + d * 3, y + 18, T_PAL.y);
-  } else p.sprite(x, y, TURKEY, T_PAL, flip);
+const ROOK_PAL: Record<string, RGB> = { L: hex("#fffaf0"), M: hex("#ece0c6"), D: hex("#b7a184"), K: hex("#1c2140"), R: hex("#d6484a"), A: hex("#8d8fa3") };
+export function drawRook(p: Pen, x: number, ground: number, t: number, o: { rolling?: boolean; look?: number; joy?: number }) {
+  const joy = o.joy ?? 0, hop = joy > 0 ? Math.round(Math.abs(Math.sin(joy * 8)) * 6) : 0, y = ground - 19 - hop;
+  const bob = o.rolling && (t * 6) & 1 ? 1 : 0;
+  p.sprite(x, y + bob, ROOK, ROOK_PAL);
+  p.rect(x, y + 16, 13, 3, hex("#3a3d55")); p.rect(x + 1, y + 19, 11, 1, hex("#3a3d55"));
+  for (let i = 0; i < 4; i++) p.px(x + 1 + ((i * 3 + (o.rolling ? Math.floor(t * 9) : 0)) % 12), y + 17, hex("#9a9db8"));
+  const ex = x + 5 + Math.round((o.look ?? 0) * 3), glow: RGB = joy > 0 ? [255, 214, 110] : [110, 245, 220], shut = t % 4.3 < 0.14;
+  if (shut) { p.raw(ex, y + 6 + bob, glow); p.raw(ex + 1, y + 6 + bob, glow); p.raw(ex + 2, y + 6 + bob, glow); }
+  else if (joy > 0) for (const [i, j] of [[0, 1], [1, 0], [2, 1]]) p.raw(ex + i, y + 5 + j + bob, glow);
+  else for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) p.raw(ex + i, y + 5 + j + bob, glow);
 }
 
 type Season = "winter" | "spring" | "summer" | "autumn";
 export const seasonOf = (m: number): Season => (m === 12 || m < 3 ? "winter" : m < 6 ? "spring" : m < 9 ? "summer" : "autumn");
-const LEAF: Record<Season, string[]> = {
+export const LEAF: Record<Season, string[]> = {
   winter: ["#f2f6fb", "#cfd9e6", "#a9b6c9"],
   spring: ["#f7c9d4", "#e59fb4", "#b66f8d"],
   summer: ["#9cc05a", "#5f9348", "#386640"],
   autumn: ["#f5a83c", "#d9622f", "#99372f"],
 };
-const GRASS: Record<Season, string[]> = {
+export const GRASS: Record<Season, string[]> = {
   winter: ["#f3f7fc", "#dfe7f1", "#bccadb", "#9aabc3"],
   spring: ["#a8cb63", "#82ad53", "#5b8748", "#3e6440"],
   summer: ["#a5c25a", "#7ba04c", "#567d43", "#3a5d3c"],
@@ -442,6 +450,14 @@ export function frame(P: Prepared, t: number, s: SceneState): Buf {
     for (let i = 0; i < 26; i++) { const q = head - i; if (q > 0) put(out, m.x - q, m.y + q * 0.42, [255, 255, 240], (1 - i / 26) * Math.sin(m.k * Math.PI)); }
   }
 
+  if (s.chaos) for (const [i, c] of (["#fffbe6", "#ffd27a", "#ff9d6b"] as const).entries()) {
+    const a = t * (0.21 + i * 0.13) + i * 2.4, x = w * (0.5 + 0.36 * Math.sin(a) + 0.09 * Math.sin(a * 2.7 + i)), y = h * (0.24 + 0.15 * Math.cos(a * 1.31 + i) + 0.04 * Math.sin(a * 3.9)), r = 10 - i * 2;
+    for (let j = -r * 3; j <= r * 3; j++) for (let k = -r * 3; k <= r * 3; k++) {
+      const q = Math.hypot(k, j);
+      if (q < r) put(out, x + k, y + j, hex(c)); else { const g = (1 - q / (r * 3)) * 0.55; if (g > bayer((x + k) | 0, (y + j) | 0) * 0.5) put(out, x + k, y + j, hex(c), g); }
+    }
+  }
+
   // Clouds: flat-bottomed heaps in three tones.
   const span = WORLD_W + 160, ca = 0.93 - L.night * 0.4;
   for (const c of CLOUDS) {
@@ -458,6 +474,7 @@ export function frame(P: Prepared, t: number, s: SceneState): Buf {
 
   const over = (b: Buf) => { const q = b.d; for (let i = 3; i < q.length; i += 4) if (q[i]) { d[i - 3] = q[i - 3]; d[i - 2] = q[i - 2]; d[i - 1] = q[i - 1]; } };
   over(land);
+  train(new Pen(out, ox, oy, L), t, L);
 
   // The river mirrors whatever is above it, in broken rows.
   const y0 = BASE + 5 + oy;
@@ -471,6 +488,8 @@ export function frame(P: Prepared, t: number, s: SceneState): Buf {
     }
     if (P.glow) for (let x = Math.round(P.glow.x) - 9; x < P.glow.x + 9; x++) if (Math.sin(x * 1.1 + y * 2.3 + t * 3) > 0.35) put(out, x, y, mix(L.sky[3], [255, 250, 220], 0.6), 0.45);
   }
+
+  if (L.night < 0.35 && P.season !== "winter") crew(new Pen(out, ox, oy, L), t);
 
   // WaterFire: braziers burn on the river once the light goes.
   for (const [n, b] of BRAZIERS.entries()) {
@@ -489,7 +508,8 @@ export function frame(P: Prepared, t: number, s: SceneState): Buf {
   over(front);
   const pen = new Pen(out, ox, oy, L);
   pen.boost = 0.45;
-  drawTurkey(pen, Math.round(s.turkeyX), t, s);
+  drawRook(pen, Math.round(s.botX), hillY(s.botX + 6) + 1, t, { rolling: s.rolling, look: s.look, joy: s.joy });
+  if (s.drones !== null) drones(P, s.drones, t);
 
   // Snow, petals, fireflies or leaves, by season.
   const N = P.season === "summer" && L.night < 0.5 ? 0 : Math.round(w * (P.season === "winter" ? 0.16 : 0.05));
@@ -503,25 +523,149 @@ export function frame(P: Prepared, t: number, s: SceneState): Buf {
   return out;
 }
 
+/** The train to Boston, along the embankment every so often. */
+function train(p: Pen, t: number, L: Light) {
+  const x0 = Math.round(((t + 38) % 52) * 26 - 190);
+  if (x0 > WORLD_W + 10) return;
+  for (let c = 0; c < 4; c++) {
+    const x = x0 + c * 34, y = BASE - 10;
+    p.rect(x, y, 32, 8, hex("#d5d9e2")); p.rect(x, y, 32, 1, hex("#a9afbd")); p.rect(x, y + 6, 32, 2, hex("#7a2f86")); p.rect(x + 32, y + 5, 2, 1, hex("#3c3a44"));
+    for (let i = 3; i < 29; i += 4) if (L.night > 0.3) { p.raw(x + i, y + 3, WARM); p.raw(x + i + 1, y + 3, WARM); } else p.rect(x + i, y + 3, 2, 2, hex("#4a5a78"));
+    if (c === 3) { p.rect(x + 28, y + 1, 4, 4, hex("#33405e")); p.raw(x + 32, y + 5, [255, 244, 190]); }
+    for (const w of [4, 8, 23, 27]) p.rect(x + w, BASE - 2, 2, 2, hex("#33343f"));
+  }
+}
+
+/** An eight out for practice. */
+function crew(p: Pen, t: number) {
+  const s = (t * 0.55) % 1, x = Math.round(((t * 7 + s * 3 + 60) % (WORLD_W + 80)) - 60), y = BASE + 17, stroke = Math.round(Math.sin(s * Math.PI * 2) * 3);
+  p.rect(x, y, 46, 1, hex("#f3ead6")); p.rect(x + 3, y + 1, 40, 1, hex("#7b2b22"));
+  for (let i = 0; i < 8; i++) {
+    const a = x + 6 + i * 4 - (stroke > 0 ? 1 : 0);
+    p.rect(a, y - 3, 2, 3, hex("#6b2a20")); p.px(a, y - 4, hex("#e8b795"));
+    p.line(a + 1, y, a + 1 + stroke, y + (i & 1 ? 5 : 4), hex("#e6d7b4")); if (s < 0.5) p.raw(a + 1 + stroke, y + (i & 1 ? 6 : 5), [240, 248, 250], 0.7);
+  }
+  p.rect(x + 41, y - 3, 2, 3, hex("#2b2c38")); p.px(x + 41, y - 4, hex("#e8b795"));
+}
+
+/* --- drone show -------------------------------------------------------------- */
+
+const N = 72;
+const fromBitmap = (rows: string[]) => {
+  const pts: [number, number][] = [];
+  rows.forEach((r, j) => [...r].forEach((c, i) => { if (c === "x") pts.push([(i / (r.length - 1)) * 2 - 1, (j / (rows.length - 1)) * 2 - 1]); }));
+  return Array.from({ length: N }, (_, i) => pts[Math.floor((i * pts.length) / N) % pts.length]);
+};
+const SHAPES: ((t: number) => [number, number][])[] = [
+  // A trefoil knot, turning.
+  (t) => Array.from({ length: N }, (_, i) => { const a = (i / N) * Math.PI * 2, x = Math.sin(a) + 2 * Math.sin(2 * a), y = Math.cos(a) - 2 * Math.cos(2 * a), z = -Math.sin(3 * a) * 1.4, c = Math.cos(t * 0.9), s = Math.sin(t * 0.9); return [(x * c + z * s) / 3, y / 3]; }),
+  ...[
+    [".....x.x....", "....xxxxx...", "...x.....x..", "..x..x....x.", ".x........x.", "x.........x.", "x..xxx....x.", ".xx...x...x.", ".....x....x.", "....x....x..", "...x.....x..", "..xxxxxxxxx.", ".x.........x", ".xxxxxxxxxxx"],
+    ["xx..xxx..xx", "xx..x.x..xx", "xxxxx.xxxxx", "x.........x", ".xxxxxxxxx.", "..x.....x..", "..x..x..x..", "..x..x..x..", "..x.....x..", ".x.......x.", "xxxxxxxxxxx", "xxxxxxxxxxx"],
+  ].map((b) => { const pts = fromBitmap(b); return () => pts; }),
+  // A ringed planet.
+  (t) => Array.from({ length: N }, (_, i) => { const a = (i / N) * Math.PI * 4 + t * 0.5; if (i < 34) return [Math.cos(a) * 0.5, Math.sin(a) * 0.5]; const x = Math.cos(a) * 1.15, y = Math.sin(a) * 0.3; return [x * 0.94 + y * 0.34, y * 0.94 - x * 0.34]; }),
+];
+const HOLD = 6, MOVE = 2.4;
+export const SHOW_LENGTH = 3 + SHAPES.length * (HOLD + MOVE) + 3;
+const ease = (k: number) => k * k * (3 - 2 * k);
+function drones(P: Prepared, at: number, t: number) {
+  const { ox, oy, L, out } = P, cx = Math.max(P.view.w < 300 ? 400 : 392, ox + 60) - ox, cy = 70 + oy, home = (i: number): [number, number] => [448 + (i % 12) - ox, 196 + oy - ((i / 12) | 0)];
+  const step = HOLD + MOVE, k = (at - 3) / step, n = Math.floor(k), f = clamp(((k - n) * step - HOLD) / MOVE);
+  const place = (j: number, i: number): [number, number] => { if (j < 0 || j >= SHAPES.length) return home(i); const [x, y] = SHAPES[j](t)[i]; return [cx + x * 33, cy + y * 33]; };
+  const from = at < 3 ? -1 : n, to = at < 3 ? 0 : n + 1, e = at < 3 ? at / 3 : f;
+  const A = SHAPES[from]?.(t), B = SHAPES[to]?.(t);
+  for (let i = 0; i < N; i++) {
+    const a = A ? [cx + A[i][0] * 33, cy + A[i][1] * 33] : place(from, i), b = B ? [cx + B[i][0] * 33, cy + B[i][1] * 33] : place(to, i), q = ease(clamp(e * 1.35 - (i / N) * 0.35));
+    const x = a[0] + (b[0] - a[0]) * q, y = a[1] + (b[1] - a[1]) * q + Math.sin(t * 3 + i) * 0.4;
+    const h = (i / N + t * 0.06) % 1, c: RGB = h < 0.33 ? [118, 240, 232] : h < 0.66 ? [255, 206, 104] : [255, 128, 112];
+    if (L.night > 0.3) { put(out, x, y, c); for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(out, x + u, y + v, c, 0.3); }
+    else { put(out, x, y, [28, 32, 66]); put(out, x + 1, y, [28, 32, 66]); }
+  }
+}
+
 /** Where the clickable things are, in view pixels. */
-export function hotspots(P: Prepared, turkeyX: number) {
+export function hotspots(P: Prepared, botX: number) {
   const { ox, oy } = P;
   return {
-    turkey: { x: turkeyX - ox - 2, y: hillY(turkeyX + 10) - 24 + oy, w: 26, h: 27 },
+    bot: { x: botX - ox - 4, y: hillY(botX + 6) - 24 + oy, w: 21, h: 27 },
     telescope: { x: 441 - ox, y: hillY(462) - 41 + oy, w: 34, h: 45 },
+    chess: { x: 500 - ox, y: hillY(510) + 2 + oy, w: 28, h: 18 },
   };
 }
 
-/** The strip of ground at the foot of the page, with the turkey on it. */
-export function footerStrip(w: number, h: number, ms: number, t: number, s: SceneState): Buf {
-  const b = make(w, h), L = lightAt(sun(ms).alt, false), season = seasonOf(monthInProvidence(ms)), g = GRASS[season].map(hex);
-  const p = new Pen(b, 0, 0, L), top = h - 9, r = rng(3);
-  for (let x = 0; x < w; x++) {
-    const y0 = top - Math.round(Math.sin(x / 17) * 1.2 + Math.sin(x / 41));
-    for (let y = y0; y < h; y++) p.px(x, y, g[clamp(Math.floor((y - y0) / 4 + (bayer(x, y) - 0.5) * 0.9), 0, 3)]);
-    if (r() < 0.3) p.px(x, y0 - 1, g[1]);
+/* --- Boston, at the foot of the page --------------------------------------- */
+
+export function boston(w: number, h: number, ms: number, t: number, bot: { x: number; rolling: boolean; look: number; joy: number }): Buf {
+  const b = make(w, h), L = lightAt(sun(ms).alt, false), season = seasonOf(monthInProvidence(ms)), g = GRASS[season].map(hex), p = new Pen(b, 0, 0, L), r = rng(12), base = h - 21, snow = season === "winter";
+  const lit = L.night > 0.3, cx = w >> 1;
+  const tower = (x: number, y: number, tw: number, c: string, dx = 3, dy = 4, share = 0.5) => {
+    const col = hex(c); p.rect(x, y, tw, base - y, col); p.rect(x + tw - Math.max(2, (tw * 0.25) | 0), y, Math.max(2, (tw * 0.25) | 0), base - y, mul(col, [0.76, 0.76, 0.84]));
+    if (snow) p.rect(x, y, tw, 1, hex("#f4f7fb"));
+    for (let j = y + 3; j < base - 2; j += dy) for (let i = x + 2; i < x + tw - 1; i += dx) { const on = r() < share; if (lit && on) p.raw(i, j, r() < 0.2 ? COOL : WARM); else p.px(i, j, mul(col, [0.6, 0.62, 0.72])); }
+  };
+  p.haze = 0.4; for (let x = -6; x < w; x += 9 + r() * 14) tower(x | 0, base - ((8 + r() * 14) | 0), (9 + r() * 10) | 0, ["#a98b80", "#9a9aa8", "#b79f8b"][(r() * 3) | 0], 3, 4, 0.3);
+  p.haze = 0.1; p.boost = 0.3;
+  tower(cx - 96, base - 49, 17, "#8c96a8", 2, 3, 0.4); p.rect(cx - 92, base - 53, 9, 4, hex("#6f788b")); p.rect(cx - 88, base - 62, 1, 9, hex("#5a6072")); // the Pru
+  { const x = cx - 62; for (let i = 0; i < 15; i++) p.rect(x + i, base - 55 + (i >> 2), 1, 55 - (i >> 2), hex(i < 10 ? "#86aecb" : "#5f86a8")); for (let j = 0; j < 50; j += 3) for (let i = 1; i < 14; i += 3) if (lit && r() < 0.25) p.raw(x + i, base - 48 + j, COOL); } // the Hancock
+  tower(cx - 36, base - 30, 19, "#b98b6d"); tower(cx - 12, base - 37, 16, "#97a0ae", 2, 3);
+  { const x = cx + 14, c = hex("#d9c8a6"), d = hex("#a99a80"); p.rect(x, base - 36, 12, 36, c); p.rect(x + 8, base - 36, 4, 36, d); p.rect(x - 4, base - 9, 20, 9, c); p.rect(x + 4, base - 32, 4, 4, lit ? hex("#fff3c0") : hex("#f7f4ec")); for (let i = 0; i < 9; i++) { const q = Math.round((1 - i / 9) * 5); p.rect(x + 6 - q, base - 37 - i, q * 2, 1, hex("#7c8f86")); } p.rect(x + 6, base - 50, 1, 5, hex("#7c8f86")); } // the Custom House
+  { const x = cx - 124; p.rect(x, base - 9, 26, 9, hex("#a4553f")); p.rect(x + 8, base - 13, 10, 4, hex("#efe6d2")); for (let j = 0; j < 6; j++) { const q = Math.round(5.4 * Math.sqrt(1 - (j / 6.2) ** 2)); p.rect(x + 13 - q, base - 14 - j, q * 2, 1, hex(j < 4 ? "#e2b23f" : "#f5d57a")); } p.rect(x + 13, base - 22, 1, 3, hex("#e2b23f")); } // the State House dome
+  p.haze = 0;
+  for (let x = -4; x < w; x += 9) if (x < cx + 30 || x > cx + 176) { const q = 9 + ((r() * 5) | 0), c = hex(["#a5533e", "#8c4637", "#b0654a"][(r() * 3) | 0]); p.rect(x, base - q, 9, q, c); p.rect(x, base - q, 9, 1, snow ? hex("#f4f7fb") : mul(c, [0.7, 0.7, 0.75])); for (const [i, j] of [[2, 3], [5, 3], [2, 6], [5, 6]]) if (lit && r() < 0.55) p.raw(x + i, base - q + j, WARM); else p.px(x + i, base - q + j, hex("#4b2f33")); }
+  p.boost = 0.75;
+  // The Zakim.
+  const cable = hex(lit ? "#c9d2f5" : "#f7f6f2"), mast = hex("#e9e3d6"), deck = base - 6;
+  p.rect(cx + 32, deck, 146, 3, hex("#8b8f9c")); p.rect(cx + 32, deck, 146, 1, hex("#c6c9d2"));
+  for (const mx of [cx + 72, cx + 138]) {
+    for (let i = 1; i <= 8; i++) { p.line(mx, base - 46 + i * 2, mx - i * 4, deck, cable); p.line(mx, base - 46 + i * 2, mx + i * 4, deck, cable); }
+    p.rect(mx - 1, base - 56, 3, 26, mast); for (let i = 0; i < 26; i++) { const q = Math.round(i * 0.22); p.rect(mx - 1 - q, base - 31 + i, 2, 1, mast); p.rect(mx + 1 + q, base - 31 + i, 2, 1, mul(mast, [0.8, 0.8, 0.86])); }
+    if (lit) for (let i = 0; i < 4; i++) p.raw(mx, base - 56 + i * 6, [120, 160, 255]);
   }
-  p.boost = 0.3;
-  drawTurkey(p, Math.round(s.turkeyX), t, s, top + 1);
+  p.boost = 0.35; p.rect(0, base, w, 10, hex(snow ? "#aeb4c2" : "#8d8884"));
+  // The Green Line rolls by.
+  const tx = Math.round(((t * 24) % (w + 240)) - 90);
+  for (let c = 0; c < 2; c++) { const x = tx + c * 31, y = base - 1; p.rect(x, y - 1, 29, 8, hex("#2f8a57")); p.rect(x, y + 4, 29, 2, hex("#eceae0")); for (let i = 2; i < 27; i += 5) if (lit) { p.rect(x + i, y + 1, 3, 2, hex("#fff3c0")); } else p.rect(x + i, y + 1, 3, 2, hex("#dfeaf0")); p.rect(x + 14, y - 4, 1, 3, hex("#3c3a44")); }
+  p.rect(0, base + 7, w, 2, hex("#6f6a70"));
+  for (let x = 0; x < w; x++) { const y0 = base + 9 + Math.round(Math.sin(x / 19)); for (let y = y0; y < h; y++) p.px(x, y, g[clamp(Math.floor((y - y0) / 4 + (bayer(x, y) - 0.5) * 0.9), 0, 3)]); }
+  p.boost = 0.4; drawRook(p, Math.round(bot.x), h - 3, t, bot);
+  return b;
+}
+
+/* --- the Van Wickle Gates --------------------------------------------------- */
+
+/** open runs from 0 (shut) to 1. They open inward for new students and outward at graduation. */
+export function gates(w: number, h: number, ms: number, open: number): Buf {
+  const b = make(w, h), L = lightAt(sun(ms).alt, false), season = seasonOf(monthInProvidence(ms)), p = new Pen(b, 0, 0, L), cx = w >> 1, gy = h - 7, snow = season === "winter", lit = L.night > 0.3;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = Math.min(2.99, (y / h) * 3 + bayer(x, y) * 0.3), i = v | 0; p.raw(x, y, mix(L.sky[i], L.sky[i + 1], v - i)); }
+  // University Hall, across the green.
+  p.boost = 0.3; p.haze = 0.22; const br = hex("#a4523d");
+  p.rect(cx - 62, gy - 36, 124, 32, br); p.rect(cx - 63, gy - 38, 126, 2, hex("#efe6d2")); p.rect(cx - 16, gy - 40, 32, 36, br); for (let i = 0; i < 8; i++) p.rect(cx - 16 + i * 2, gy - 41 - i, 32 - i * 4, 1, hex("#efe6d2"));
+  p.rect(cx - 4, gy - 57, 8, 9, hex("#f7f2e4")); p.rect(cx - 3, gy - 61, 6, 4, hex("#f7f2e4")); p.rect(cx - 1, gy - 65, 2, 4, hex("#8fa38f"));
+  for (let j = 0; j < 4; j++) for (let i = -56; i < 58; i += 8) { const wy = gy - 33 + j * 7; p.rect(cx + i, wy, 3, 4, hex("#efe6d2")); if (lit && (i * 7 + j * 5) % 3) p.raw(cx + i + 1, wy + 1, WARM); else p.px(cx + i + 1, wy + 1, hex("#3f3a4c")); }
+  p.haze = 0; const gr = GRASS[season].map(hex);
+  for (let y = gy - 4; y < h; y++) for (let x = 0; x < w; x++) p.px(x, y, gr[clamp(Math.floor((y - gy + 4) / 4 + bayer(x, y) * 0.9), 0, 3)]);
+  for (let y = gy - 4; y < h; y++) { const q = 7 + (y - gy + 4) * 3; p.rect(cx - q, y, q * 2, 1, hex(snow ? "#dcd6d2" : "#b98f7c")); }
+  const iron = hex("#26242f"), gold = hex("#d8a63c");
+  const fence = (x0: number, x1: number) => { for (let x = x0; x < x1; x += 4) { p.rect(x, gy - 30, 1, 30, iron); p.px(x, gy - 31, gold); } p.rect(x0, gy - 26, x1 - x0, 1, iron); p.rect(x0, gy - 5, x1 - x0, 1, iron); };
+  fence(0, cx - 92); fence(cx + 93, w);
+  // Each leaf turns on its hinge, so it narrows as it opens.
+  const leaf = (hinge: number, dir: 1 | -1, full: number) => {
+    const width = Math.max(3, Math.round(full * Math.cos(open * 1.38)));
+    for (let i = 0; i <= 8; i++) { const x = hinge + dir * Math.round((i / 8) * width), up = Math.round(Math.sin((i / 8) * Math.PI * 0.5) * 8); p.rect(x, gy - 42 - up, 1, 42 + up, iron); p.px(x, gy - 43 - up, gold); }
+    for (const y of [38, 22, 6]) p.rect(Math.min(hinge, hinge + dir * width), gy - y, width, 1, iron);
+    for (let i = 0; i < 3; i++) { const x = hinge + dir * Math.round(((i + 0.5) / 3) * width); p.rect(x - 1, gy - 31, 2, 2, gold); p.rect(x - 1, gy - 14, 2, 2, iron); }
+  };
+  leaf(cx - 34, 1, 33); leaf(cx + 34, -1, 33);
+  for (const [x, top] of [[cx - 44, 58], [cx + 35, 58], [cx - 92, 42], [cx + 83, 42]] as const) {
+    p.rect(x, gy - top, 10, top, hex("#9c4a36")); p.rect(x + 7, gy - top, 3, top, hex("#743528"));
+    for (let j = 3; j < top; j += 4) p.rect(x + ((j >> 2) & 1), gy - j, 8, 1, hex("#7f3b2c"));
+    p.rect(x - 1, gy - top - 3, 12, 3, hex(snow ? "#f4f7fb" : "#e6dcc6")); p.rect(x - 1, gy - 4, 12, 4, hex("#cbbca8")); p.rect(x + 3, gy - top - 8, 4, 5, lit ? hex("#fff3c0") : hex("#e6dcc6"));
+    if (lit) p.raw(x + 4, gy - top - 7, [255, 240, 180]);
+  }
+  for (const s of [-1, 1]) { const x0 = s < 0 ? cx - 82 : cx + 45; for (let x = x0; x < x0 + 38; x += 4) { p.rect(x, gy - 34, 1, 34, iron); p.px(x, gy - 35, gold); } p.rect(x0, gy - 30, 38, 1, iron); p.rect(x0, gy - 5, 38, 1, iron); }
+  // The arch over the middle.
+  for (let i = -34; i <= 34; i++) { const y = Math.round(Math.sqrt(1 - (i / 36) ** 2) * 16); p.rect(cx + i, gy - 56 - y, 1, 2, iron); if (i % 6 === 0) p.rect(cx + i, gy - 56 - y, 1, Math.max(1, y - 2), iron); }
+  p.rect(cx - 5, gy - 82, 11, 11, gold); p.rect(cx - 4, gy - 81, 9, 9, hex("#f7f2e4")); p.rect(cx - 1, gy - 81, 3, 9, hex("#c23a32")); p.rect(cx - 4, gy - 78, 9, 3, hex("#c23a32"));
   return b;
 }

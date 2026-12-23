@@ -1,0 +1,5 @@
+.stack { position: relative; display: block; width: min(17rem, calc(100% - 2rem)); aspect-ratio: 4 / 5.4; background: none; border: 0; padding: 0; cursor: pointer; margin: 0.4rem 0 0 0.4rem; } .stack:disabled { cursor: default; }
+.print { position: absolute; inset: 0; background: #fbf9f3; color: #1b1e33; padding: 0.6rem 0.6rem 0; box-shadow: 0 0 0 3px #1b1e33; display: grid; grid-template-rows: 1fr 2.7rem; transition: transform 0.35s steps(7); }
+.print img { width: 100%; height: 100%; object-fit: cover; min-height: 0; } .print > span { font: 600 0.84rem/2.7rem var(--mono); font-stretch: 85%; text-align: center; }
+.print[data-back] { animation: away 0.4s steps(8); } @keyframes away { 40% { translate: 60% -6%; } }
+.hint { margin-top: 2rem; color: var(--soft); font-size: 0.95rem; }

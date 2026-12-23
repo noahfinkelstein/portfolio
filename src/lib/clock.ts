@@ -7,13 +7,14 @@ import { useSyncExternalStore } from "react";
 import { isLight, minutesInProvidence } from "@/scene/sky";
 
 export type Theme = "light" | "dark";
-type Clock = { /** ms added to real time */ offset: number; live: boolean; theme: Theme };
+type Clock = { /** ms added to real time */ offset: number; live: boolean; theme: Theme; /** three suns */ chaos: boolean };
 const KEY = "light";
-let state: Clock = { offset: 0, live: true, theme: "light" };
+let state: Clock = { offset: 0, live: true, theme: "light", chaos: false };
 const subs = new Set<() => void>();
 const now = () => Date.now() + state.offset;
 
-function set(next: Clock) {
+function set(n: Omit<Clock, "chaos"> & { chaos?: boolean }) {
+  const next: Clock = { chaos: false, ...n };
   const flip = document.documentElement.dataset.theme !== next.theme;
   state = next;
   if (flip) {
@@ -41,6 +42,12 @@ export function setTheme(theme: Theme) {
   let min = 21 * 60 + 30;
   if (theme === "light") { min = 20 * 60 + 40; while (min > 720 && !isLight(base + (min + 40 - m0) * 60000)) min -= 5; }
   set({ offset: (min - m0) * 60000, live: false, theme });
+}
+/** From The Three-Body Problem. Any other change of time ends it. */
+export function chaos(on: boolean) {
+  if (!on) return goLive();
+  const base = Date.now();
+  set({ offset: (15 * 60 - minutesInProvidence(base)) * 60000, live: false, theme: "light", chaos: true });
 }
 let started = false;
 export function startClock() {

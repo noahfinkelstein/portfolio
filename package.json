@@ -12,6 +12,7 @@
     "@fontsource-variable/hanken-grotesk": "^5.3.1",
     "@fontsource-variable/martian-mono": "^5.3.1",
     "@vercel/blob": "^3.0.1",
+    "chess.js": "^1.4.0",
     "gray-matter": "^4.0.3",
     "katex": "^0.19.1",
     "next": "15.5.25",
@@ -24,6 +25,7 @@
     "remark-math": "^6.0.0",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
+    "simple-icons": "^16.41.0",
     "unified": "^11.0.5"
   },
   "devDependencies": {

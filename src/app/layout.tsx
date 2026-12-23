@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { getSite } from "@/lib/data";
+import { iconsFor } from "@/lib/icons";
 import { themeScript } from "@/lib/theme-script";
 import { SITE_URL } from "@/lib/types";
 import "./globals.css";
@@ -37,9 +38,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
       </head>
       <body>
         <a className="skip" href="#main" data-print-hide>Skip to content</a>
-        <Header name={s.name} />
+        <Header name={s.name} resume={s.resume} />
         <main id="main" tabIndex={-1}>{children}</main>
-        <Footer email={s.email} links={s.links} />
+        <Footer email={s.email} links={s.links} icons={iconsFor(s.links.map((l) => l.label))} motto={s.motto} />
       </body>
     </html>
   );

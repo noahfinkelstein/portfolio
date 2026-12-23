@@ -9,7 +9,7 @@ Next.js 15, React 19, TypeScript, CSS Modules. No UI, animation or canvas librar
 Go to `/studio` and sign in. From there you can:
 
 - write posts: articles, notes, photos and links, with drafts and scheduling. Drop or paste pictures anywhere. Markdown, `$math$` and YouTube links work.
-- edit the bio, experience, projects, education and tools. The CV at `/cv` updates with them.
+- edit the bio, photos, experience, projects, classes, tools, books and films, and swap in a new resume PDF.
 
 Changes are live as soon as you publish, with no redeploy.
 
@@ -26,9 +26,17 @@ Changes are live as soon as you publish, with no redeploy.
 `src/scene/` draws the hero pixel by pixel, with no image files.
 
 - `sky.ts` works out where the sun, moon and bright stars are over Providence.
-- `render.ts` draws the city, the river, the hill and everyone on it. `prepare()` runs when the time changes and `frame()` runs for each animation frame.
+- `render.ts` draws Providence, Boston, Brown's gates and the robot. `prepare()` runs when the time changes and `frame()` runs for each animation frame.
+- `room.ts` draws my room. The window shows the real sky and the monitor shows the site.
 
 The page is light while the sun is up in Providence and dark once it sets (`src/lib/clock.ts`). Trees, grass and weather follow the season.
+
+## Other moving parts
+
+- `src/components/chess.worker.ts` is the chess engine: alpha-beta with a transposition table, in a web worker. `chess.js` enforces the rules on the page.
+- `src/lib/commits.ts` reads my public GitHub calendar every six hours for the skyline, with a saved copy in `content/commits.json` if that fails.
+- `src/components/Toys.tsx` has the small animations for projects without a recording.
+- `src/lib/icons.ts` finds a logo for a tool by its name, so new tools added in the studio get one too.
 
 ## Running it
 

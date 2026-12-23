@@ -1,0 +1,5 @@
+.lead { font-size: 1.1rem; margin-bottom: 0.8rem; } .lead strong { font: 800 1.5rem var(--mono); }
+.scroll { overflow-x: auto; background: linear-gradient(#b9dcec, #f6e6cc); }
+:global(html[data-theme="dark"]) .scroll { background: linear-gradient(#0b1030, #202b62); }
+.city { width: 100%; min-width: 44rem; image-rendering: pixelated; }
+.note { margin-top: 0.7rem; color: var(--soft); min-height: 1.6em; }

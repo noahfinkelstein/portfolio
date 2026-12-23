@@ -14,6 +14,7 @@ const cachedPosts = unstable_cache(async () => (await readJson<Post[]>("posts.js
 /** Fields added to the site later still get their default. */
 export const withDefaults = (s: Site | null): Site => ({ ...seedSite, ...(s ?? {}) });
 
+
 export async function getSite(): Promise<Site> {
   return withDefaults(await cachedSite());
 }

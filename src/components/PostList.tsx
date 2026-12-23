@@ -6,7 +6,7 @@ import css from "./PostList.module.css";
 
 export default function PostList({ posts, filters }: { posts: Post[]; filters?: boolean }) {
   const [kind, setKind] = useState("");
-  if (!posts.length) return <p className={css.empty}><img src="/icon.svg" alt="" width={56} height={56} />Nothing here yet. The turkey is still editing.</p>;
+  if (!posts.length) return <p className={css.empty}><img src="/icon.svg" alt="" width={56} height={56} />Nothing here yet. The robot is still thinking about its opening.</p>;
   const kinds = KINDS.filter((k) => posts.some((p) => p.kind === k.id));
   return (
     <>

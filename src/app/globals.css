@@ -41,7 +41,7 @@ html[data-switching] body, html[data-switching] body * { transition: background-
 .btn.primary:hover { background: var(--ink); color: var(--bg); }
 .btn:disabled { opacity: 0.5; cursor: default; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.tags li { font: 500 0.78rem/1 var(--mono); padding: 0.4rem 0.5rem; background: var(--sunk); }
+.tags li { font: 500 0.78rem/1 var(--mono); padding: 0.4rem 0.5rem; background: var(--sunk); display: inline-flex; align-items: center; gap: 0.35rem; }
 
 /* Writing, on a post page and in the studio preview. */
 .prose { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; font-size: 1.12rem; line-height: 1.7; }

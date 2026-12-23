@@ -4,7 +4,7 @@
 .copy { position: relative; max-width: 74rem; padding-top: clamp(6.5rem, 17vh, 9.5rem); pointer-events: none; }
 .copy > * { pointer-events: auto; }
 .label { position: absolute; transform: translateX(-50%); font: 600 0.72rem/1 var(--mono); color: #ffe0a0; text-shadow: 0 0 6px #0a0f2c, 0 1px 0 #0a0f2c; pointer-events: none; white-space: nowrap; }
-.spot { position: absolute; left: 0; top: 0; background: none; border: 0; padding: 0; cursor: pointer; }
+.spot { display: block; position: absolute; left: 0; top: 0; background: none; border: 0; padding: 0; cursor: pointer; }
 .tip, .bubble { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: #fff; color: #1b1e33; font: 600 0.75rem/1 var(--mono); padding: 0.55rem 0.65rem; box-shadow: 0 -2px #1b1e33, 0 2px #1b1e33, -2px 0 #1b1e33, 2px 0 #1b1e33; }
 .tip { opacity: 0; }
 .spot:hover .tip, .spot:focus-visible .tip { opacity: 1; }
