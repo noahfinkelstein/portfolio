@@ -39,5 +39,7 @@ function Note({ p, s, i, icon }: { p: SocialPost; s: Social; i: number; icon?: I
 }
 export default function SocialWall({ posts, icons }: { posts: SocialPost[]; icons: Record<string, I> }) {
   const all = posts.flatMap((p) => { const s = p.hidden ? null : parseSocial(p.url); return s ? [{ p, s }] : []; });
-  return <div className={css.wall}>{[0, 1, 2].map((c) => <ul key={c} role="list" className={css.col}>{all.map((x, i) => (i % 3 === c ? <Note key={x.p.url} {...x} i={i} icon={icons[x.s.site]} /> : null))}</ul>)}</div>;
+  // Each post goes to the column that is shortest so far, by a rough guess at its height.
+  const tall = [0, 0, 0], col = all.map(({ p }) => { const c = tall.indexOf(Math.min(...tall)); tall[c] += 130 + Math.ceil(p.text.length / 33) * 27 + (p.image ? 190 : 0); return c; });
+  return <div className={css.wall}>{[0, 1, 2].map((c) => <ul key={c} role="list" className={css.col}>{all.map((x, i) => (col[i] === c ? <Note key={x.p.url} {...x} i={i} icon={icons[x.s.site]} /> : null))}</ul>)}</div>;
 }

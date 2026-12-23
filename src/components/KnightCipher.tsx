@@ -37,7 +37,7 @@ export default function KnightCipher({ photo, alt }: { photo: string; alt: strin
     <div className={css.wrap}>
       <canvas ref={ref} width={S} height={S} className={css.board} role="img" aria-label={locked ? "Coloured noise. The picture is scrambled." : alt} />
       <div className={css.side}>
-        <p>A knight can visit every square of a chessboard exactly once, and there are far too many ways to do it to guess. So a tour can be a key: your password picks one, and the picture gets shuffled along it.</p>
+        <p>A knight can visit every square of a chessboard exactly once, and there are more ways to do it than anyone could try. So a tour can be a key: your password picks one, and the picture gets shuffled along it.</p>
         <form onSubmit={(e) => { e.preventDefault(); go(!locked); }} className={css.form}>
           <label htmlFor="knight-key">Password</label><input id="knight-key" value={key} maxLength={64} onChange={(e) => setKey(e.target.value)} autoComplete="off" spellCheck={false} />
           <button className="btn primary" disabled={busy || !key}>{locked ? "Unscramble" : "Scramble"}</button>

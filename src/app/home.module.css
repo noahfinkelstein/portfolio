@@ -35,3 +35,4 @@
 .tiles li:hover { background: var(--c); color: #fff; transform: translateY(-6px); } .tiles b { font-weight: 800; font-size: 1rem; line-height: 26px; }
 @media (max-width: 820px) { .about { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .roles > li { grid-template-columns: minmax(0, 1fr); } .tiles { grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); } }
+.pair { display: flex; gap: 1.2rem; }

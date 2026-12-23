@@ -73,7 +73,7 @@ export default async function Home() {
         <Panel id="tools" title="Tools">
           <dl className={css.tools}>{s.skills.map((k) => <div key={k.label}><dt>{k.label}</dt><dd><ul role="list" className={css.tiles}>{k.items.map((i) => <li key={i} style={{ "--c": icons[i] ? `#${icons[i].hex}` : "var(--accent)" } as React.CSSProperties}>{icons[i] ? <Icon icon={icons[i]} size={26} /> : <b aria-hidden="true">{i.replace(/[^A-Za-z]/g, "").slice(0, 3)}</b>}<span>{i}</span></li>)}</ul></dd></div>)}</dl>
         </Panel>
-        {s.social.some((p) => !p.hidden) ? <Panel id="social" title="Posted elsewhere" aside={<>{s.links.filter((l) => ["X", "LinkedIn"].includes(l.label)).map((l) => <a key={l.href} href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}</>}><SocialWall posts={s.social} icons={icons} /></Panel> : null}
+        {s.social.some((p) => !p.hidden) ? <Panel id="social" title="Posted elsewhere" aside={<span className={css.pair}>{s.links.filter((l) => ["X", "LinkedIn"].includes(l.label)).map((l) => <a key={l.href} href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}</span>}><SocialWall posts={s.social} icons={icons} /></Panel> : null}
         <Panel id="blog" title="Blog" aside={posts.length > 3 ? <Link href="/blog">All posts</Link> : undefined}><PostList posts={posts.slice(0, 3)} /></Panel>
       </div>
     </>

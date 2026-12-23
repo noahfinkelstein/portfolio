@@ -44,13 +44,13 @@ export default function Projects({ projects, icons }: { projects: Project[]; ico
   const dlg = useRef<HTMLDialogElement>(null);
   useEffect(() => { if (open) dlg.current?.showModal(); }, [open]);
   const [kind, setKind] = useState("All"), show = projects.filter((p) => kind === "All" || p.group === kind);
-  const main = show.filter((p) => p.featured), rest = show.filter((p) => !p.featured), sp = [...spans(main.length, 3), ...spans(rest.length, 4)];
+  const main = show.filter((p) => p.featured), rest = show.filter((p) => !p.featured), sp = kind === "All" ? [...spans(main.length, 3), ...spans(rest.length, 4)] : spans(show.length, 3);
   return (
     <>
       <div className={css.kinds} role="group" aria-label="Show projects">{["All", ...GROUPS].map((g) => <button key={g} aria-pressed={kind === g} onClick={() => setKind(g)}>{g} <span>{g === "All" ? projects.length : projects.filter((p) => p.group === g).length}</span></button>)}</div>
       <ul className={css.grid} role="list">
         {[...main, ...rest].map((p, i) => (
-          <li key={p.id} className={css.card} data-small={!p.featured || undefined} style={{ "--span": sp[i] } as React.CSSProperties}>
+          <li key={p.id} className={css.card} data-small={(kind === "All" && !p.featured) || undefined} style={{ "--span": sp[i] } as React.CSSProperties}>
             <div className={css.media}><Clip p={p} /><Reveal /></div>
             <div className={css.body}>
               <h3><button onClick={() => setOpen(p)}>{p.title}</button></h3>
