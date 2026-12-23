@@ -1,0 +1,5 @@
+.shell { font: 500 0.95rem/1.6 var(--mono); height: 19rem; overflow-y: auto; }
+.shell p { white-space: pre-wrap; overflow-wrap: anywhere; } .shell b, .shell label { color: var(--accent); font-weight: 700; }
+.shell form { display: flex; gap: 0.6rem; align-items: baseline; }
+.shell label { flex: none; } .shell input { flex: 1; min-width: 0; font-size: max(1rem, 16px); background: none; border: 0; padding: 0.3rem 0; caret-color: var(--accent); caret-shape: block; }
+.shell input:focus-visible { outline: none; box-shadow: 0 3px var(--accent); }

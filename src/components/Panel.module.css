@@ -3,3 +3,8 @@
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.7rem 1.4rem; min-height: 3.6rem; margin: 0 calc(-1 * clamp(1rem, 3vw, 2rem)) clamp(1.4rem, 3vw, 2rem); padding: 0.8rem clamp(1rem, 3vw, 2rem); background: var(--panel); border-bottom: 3px solid var(--line); }
 .top h2 { font: 800 1.35rem/1.2 var(--mono); text-box: trim-both cap alphabetic; }
 .aside { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; font-size: 0.95rem; line-height: 1.2; } .aside:empty { display: none; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.3rem; min-width: 0; }
+.head code { font: 500 0.9rem/1.2 var(--mono); color: var(--soft); overflow-wrap: anywhere; } .head code::before { content: "$ "; color: var(--accent); font-weight: 800; }
+/* The command types itself as its box scrolls into view. */
+@supports (animation-timeline: view()) { .head code { animation: type steps(var(--n)) both; animation-timeline: view(); animation-range: entry 100% cover 30%; } }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

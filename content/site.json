@@ -1595,5 +1595,93 @@
     "line": "hey! up for a game of chess :)",
     "user": "PrometheanFeat",
     "rating": "1448"
-  }
+  },
+  "commands": [
+    {
+      "section": "top",
+      "text": "whoami"
+    },
+    {
+      "section": "about",
+      "text": "cat about.md"
+    },
+    {
+      "section": "experience",
+      "text": "cd ~/work && ls -lt"
+    },
+    {
+      "section": "projects",
+      "text": "ls ~/projects"
+    },
+    {
+      "section": "research",
+      "text": "less papers/*.pdf"
+    },
+    {
+      "section": "awards",
+      "text": "sort -r awards.txt"
+    },
+    {
+      "section": "commits",
+      "text": "git log --graph --all"
+    },
+    {
+      "section": "chess",
+      "text": "./chess --play noah"
+    },
+    {
+      "section": "education",
+      "text": "cd ~/brown && pwd"
+    },
+    {
+      "section": "books",
+      "text": "cat books.txt movies.txt"
+    },
+    {
+      "section": "tools",
+      "text": "ls /usr/local/bin"
+    },
+    {
+      "section": "social",
+      "text": "tail -f posts.log"
+    },
+    {
+      "section": "blog",
+      "text": "ls -t ~/blog | head -3"
+    },
+    {
+      "section": "hello",
+      "text": "mail noah"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Expand Grant, $2,500",
+      "by": "Nelson Center for Entrepreneurship, Brown",
+      "date": "Oct 2026",
+      "note": "For CourseTrees.",
+      "link": ""
+    },
+    {
+      "title": "National Merit Commended Scholar",
+      "by": "National Merit Scholarship Corporation",
+      "date": "",
+      "note": "",
+      "link": ""
+    },
+    {
+      "title": "Seal of Biliteracy",
+      "by": "Newton North High School",
+      "date": "",
+      "note": "English and Latin.",
+      "link": ""
+    },
+    {
+      "title": "Seal of Social Justice",
+      "by": "Newton North High School",
+      "date": "",
+      "note": "",
+      "link": ""
+    }
+  ]
 }

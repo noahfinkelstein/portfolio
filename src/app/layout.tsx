@@ -40,7 +40,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <a className="skip" href="#main" data-print-hide>Skip to content</a>
         <Header name={s.name} resume={s.resume} />
         <main id="main" tabIndex={-1}>{children}</main>
-        <Footer email={s.email} links={s.links} icons={iconsFor(s.links.map((l) => l.label))} motto={s.motto} />
+        <Footer email={s.email} links={s.links} icons={iconsFor(s.links.map((l) => l.label))} motto={s.motto} cmd={s.commands.find((c) => c.section === "hello")?.text} />
       </body>
     </html>
   );

@@ -15,6 +15,8 @@ export type Site = {
   classes: { code: string; name: string; needs: string[]; /** its page on Courses@Brown */ link?: string }[];
   books: { title: string; author: string; link: string }[]; films: string[];
   experience: Role[]; projects: Project[]; education: School[]; skills: { label: string; items: string[] }[];
+  awards: { title: string; by: string; date: string; note: string; link: string }[];
+  /** the shell command beside each section title */ commands: { section: string; text: string }[];
   social: SocialPost[]; /** pull in new X posts when the site has an X key */ autoX: boolean;
   press: { outlet: string; title: string; date: string; url: string }[];
 };

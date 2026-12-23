@@ -9,11 +9,11 @@ import { boston } from "@/scene/render";
 import Icon from "./Icon";
 import css from "./Footer.module.css";
 
-export default function Footer({ email, links, icons, motto }: { email: string; links: L[]; icons: Record<string, I>; motto: string }) {
+export default function Footer({ email, links, icons, motto, cmd }: { email: string; links: L[]; icons: Record<string, I>; motto: string; cmd?: string }) {
   const path = usePathname();
-  return path.startsWith("/studio") ? null : <Inner {...{ email, links, icons, motto }} />;
+  return path.startsWith("/studio") ? null : <Inner {...{ email, links, icons, motto, cmd }} />;
 }
-function Inner({ email, links, icons, motto }: { email: string; links: L[]; icons: Record<string, I>; motto: string }) {
+function Inner({ email, links, icons, motto, cmd }: { email: string; links: L[]; icons: Record<string, I>; motto: string; cmd?: string }) {
   const [copied, setCopied] = useState(false), bot = useRef({ x: 40, rolling: false, look: 0, joy: 0 }), goal = useRef(120);
   // The rook follows your pointer along the Esplanade.
   useEffect(() => { const m = (e: PointerEvent) => { goal.current = e.clientX; }; addEventListener("pointermove", m, { passive: true }); return () => removeEventListener("pointermove", m); }, []);
@@ -25,6 +25,7 @@ function Inner({ email, links, icons, motto }: { email: string; links: L[]; icon
   return (
     <footer className={css.footer}>
       <div className={`wrap ${css.row}`}>
+        {cmd ? <p className={css.prompt} aria-hidden="true">{cmd}</p> : null}
         <h2>Say hello</h2>
         <p className={css.mail}><a href={`mailto:${email}`}>{email}</a><button onClick={() => navigator.clipboard.writeText(email).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })}>{copied ? "Copied" : "Copy"}</button></p>
         <ul role="list">{links.map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="me noopener">{icons[l.label] ? <Icon icon={icons[l.label]} /> : null}{l.label}</a></li>)}<li><a href="/feed.xml">RSS</a></li></ul>

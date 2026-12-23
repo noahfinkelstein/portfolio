@@ -58,3 +58,7 @@ STUDIO_PASSWORD=anything-12-chars npm run dev
 In development, studio edits are saved to `.data/`, which git ignores.
 
 Pushing to `main` deploys to production. Other branches get a preview.
+
+## Terminal touches
+
+The commands beside the section titles are under About, Terminal commands in the studio. The working terminal near the bottom is `src/components/Shell.tsx`; its folders come from the site's own content. Classes link to Courses@Brown; change a link under Education and tools.
