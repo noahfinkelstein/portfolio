@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "chess": "node --no-warnings scripts/train-chess.mjs"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^5.3.1",

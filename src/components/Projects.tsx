@@ -42,14 +42,16 @@ function Gallery({ shots }: { shots: Project["gallery"] }) {
   const row = shots.filter(phone), wide = shots.filter((g) => !phone(g));
   return <div className={css.gallery} onLoadCapture={mark}>{row.length ? <div className={css.phones}>{row.map((g) => <Shot key={g.src} g={g} />)}</div> : null}{wide.map((g) => <Shot key={g.src} g={g} />)}</div>;
 }
+/** Smaller projects shown before the button. */
+const FIRST = 8;
 /** Column spans out of 12 that leave no gap in the last row. */
 const spans = (n: number, per: number) => Array.from({ length: n }, (_, i) => { const r = n % per, w = 12 / per, left = n - i; if (!r || n < per) return w; if (r === 1) return per === 3 ? (left <= 4 ? 6 : w) : left <= 2 ? 6 : left <= 5 ? 4 : w; return left <= r ? 12 / r : w; });
 
 export default function Projects({ projects, icons }: { projects: Project[]; icons: Record<string, I> }) {
-  const [open, setOpen] = useState<Project | null>(null);
+  const [open, setOpen] = useState<Project | null>(null), [all, setAll] = useState(false);
   const dlg = useRef<HTMLDialogElement>(null);
   useEffect(() => { if (open) dlg.current?.showModal(); }, [open]);
-  const main = projects.filter((p) => p.featured), rest = projects.filter((p) => !p.featured), sp = [...spans(main.length, 3), ...spans(rest.length, 4)];
+  const main = projects.filter((p) => p.featured), more = projects.filter((p) => !p.featured), rest = all || more.length <= FIRST + 2 ? more : more.slice(0, FIRST), sp = [...spans(main.length, 3), ...spans(rest.length, 4)];
   return (
     <>
       <ul className={css.grid} role="list">
@@ -64,6 +66,7 @@ export default function Projects({ projects, icons }: { projects: Project[]; ico
           </li>
         ))}
       </ul>
+      {rest.length < more.length ? <p className={css.more}><button className="btn" onClick={() => setAll(true)}>Show {more.length - rest.length} more projects</button></p> : null}
       <dialog ref={dlg} className={css.dialog} aria-labelledby="project-title" onClose={() => setOpen(null)} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
         {open ? (
           <div className={css.sheet}>

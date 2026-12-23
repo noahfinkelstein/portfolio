@@ -1,5 +1,5 @@
-.panel { position: relative; margin: clamp(4.2rem, 9vw, 7rem) 3px 0; background: var(--bg); padding: 2.4rem clamp(1rem, 3vw, 2rem) clamp(1.3rem, 3vw, 2rem); box-shadow: 0 -3px var(--line), 0 3px var(--line), -3px 0 var(--line), 3px 0 var(--line); scroll-margin-top: 2rem; }
-.top { position: absolute; left: clamp(0.4rem, 2vw, 1.3rem); right: clamp(0.4rem, 2vw, 1.3rem); top: 0; transform: translateY(-52%); display: flex; justify-content: space-between; align-items: center; }
-.top h2, .aside { background: linear-gradient(transparent 48%, var(--bg) 48%); padding-inline: 0.7rem; }
-.top h2 { font: 800 1.35rem/1.2 var(--mono); }
-.aside { display: flex; gap: 1.2rem; font-size: 0.95rem; } .aside:empty { display: none; }
+/* A box with its own title bar, so nothing sits on the border. */
+.panel { position: relative; margin: clamp(3.4rem, 8vw, 5.6rem) 3px 0; background: var(--bg); padding: 0 clamp(1rem, 3vw, 2rem) clamp(1.3rem, 3vw, 2rem); box-shadow: 0 -3px var(--line), 0 3px var(--line), -3px 0 var(--line), 3px 0 var(--line); scroll-margin-top: 1.5rem; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.7rem 1.4rem; min-height: 3.6rem; margin: 0 calc(-1 * clamp(1rem, 3vw, 2rem)) clamp(1.4rem, 3vw, 2rem); padding: 0.8rem clamp(1rem, 3vw, 2rem); background: var(--panel); border-bottom: 3px solid var(--line); }
+.top h2 { font: 800 1.35rem/1.2 var(--mono); text-box: trim-both cap alphabetic; }
+.aside { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; font-size: 0.95rem; line-height: 1.2; } .aside:empty { display: none; }

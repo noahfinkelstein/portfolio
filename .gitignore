@@ -34,3 +34,5 @@ next-env.d.ts
 
 # local studio data
 .data/
+
+.chess-cache

@@ -248,9 +248,9 @@
         }
       ],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
     },
     {
       "id": "brunonia",
@@ -301,9 +301,9 @@
         }
       ],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
     },
     {
       "id": "brownsync",
@@ -336,15 +336,15 @@
       "hidden": false,
       "gallery": [],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
     },
     {
       "id": "finkos",
       "title": "FinkOS",
       "date": "Fall 2026",
-      "status": "Raspberry Pi 3",
+      "status": "CSCI 1670, Raspberry Pi 3",
       "summary": "An operating system for the Raspberry Pi 3.",
       "details": "A kernel in C and assembly, with virtual memory, system calls, its own file system and a tiling desktop. That’s a terminal, TinyBASIC, a clock and a drawing program running side by side.",
       "stack": [
@@ -359,9 +359,9 @@
       "hidden": false,
       "gallery": [],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
     },
     {
       "id": "cupid-on-thayer",
@@ -389,9 +389,9 @@
         }
       ],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
     },
     {
       "id": "brown3d",
@@ -419,9 +419,9 @@
       "hidden": false,
       "gallery": [],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
     },
     {
       "id": "resumearena",
@@ -452,15 +452,15 @@
       "hidden": false,
       "gallery": [],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
     },
     {
       "id": "kvstore",
       "title": "Distributed key-value store",
       "date": "Spring 2026",
-      "status": "",
+      "status": "CSCI 0300",
       "summary": "A key-value store that can’t deadlock.",
       "details": "Sharded across servers in C and C++. A controller hands out key ranges, and multi-key operations always take their locks in the same order.",
       "stack": [
@@ -475,15 +475,15 @@
       "hidden": false,
       "gallery": [],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
     },
     {
       "id": "betago",
       "title": "BetaGo",
       "date": "Fall 2025",
-      "status": "",
+      "status": "CSCI 0410",
       "summary": "A 9×9 Go player.",
       "details": "Alpha-beta search with a small learned value network. It beat a greedy player in 293 of 300 games.",
       "stack": [
@@ -493,38 +493,14 @@
       "links": [],
       "image": "/projects/betago.webp",
       "video": "",
-      "imageAlt": "A drawing of a 9 by 9 Go game",
+      "imageAlt": "Two boards from a 9 by 9 game of Go",
       "featured": true,
       "hidden": false,
       "gallery": [],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
-    },
-    {
-      "image": "/projects/textgames.webp",
-      "video": "",
-      "imageAlt": "Bar chart: games solved out of 10 rise from 0 to 6 with examples, then to 8 with practice",
-      "featured": false,
-      "hidden": false,
-      "links": [],
-      "gallery": [],
-      "id": "textworld",
-      "title": "Text-adventure model",
-      "date": "Fall 2026",
-      "status": "",
-      "summary": "Teaching a model to play text adventures.",
-      "details": "Out of the box it solved 1 game in 10. Learning from examples took it to 6, and practice took it to 8.",
-      "stack": [
-        "Python",
-        "PyTorch",
-        "Hugging Face"
-      ],
-      "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
     },
     {
       "id": "ops-deck",
@@ -551,9 +527,9 @@
       "hidden": false,
       "gallery": [],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
     },
     {
       "id": "sopranos-cli",
@@ -579,9 +555,9 @@
       "hidden": false,
       "gallery": [],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
     },
     {
       "id": "warm-path",
@@ -607,15 +583,148 @@
       "hidden": false,
       "gallery": [],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
+    },
+    {
+      "image": "/projects/beras.webp",
+      "video": "",
+      "imageAlt": "Forty handwritten digits with the network’s reading under each; three are wrong",
+      "featured": false,
+      "hidden": false,
+      "links": [],
+      "gallery": [
+        {
+          "src": "/projects/neural-boundary.webp",
+          "before": "",
+          "alt": "A straight boundary that misses most green points, beside a curved one that follows them",
+          "caption": ""
+        }
+      ],
+      "id": "beras",
+      "title": "Neural networks from scratch",
+      "date": "Fall 2026",
+      "status": "CSCI 2470",
+      "summary": "A small deep learning library, written by hand.",
+      "details": "A gradient tape, layers, losses and optimizers in plain NumPy, then the attention inside Llama. Trained on handwritten digits, it reads 97.7% of the ones it has never seen.\n\nThe second picture is where it started: a straight line can’t separate the green points, a small network can.",
+      "stack": [
+        "Python",
+        "NumPy",
+        "PyTorch"
+      ],
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": ""
+    },
+    {
+      "image": "/projects/textgames.webp",
+      "video": "",
+      "imageAlt": "Bar chart: games solved out of 10 rise from 0 to 6 with examples, then to 8 with practice",
+      "featured": false,
+      "hidden": false,
+      "links": [],
+      "gallery": [],
+      "id": "textworld",
+      "title": "Text-adventure model",
+      "date": "Fall 2026",
+      "status": "CSCI 2470",
+      "summary": "Teaching a model to play text adventures.",
+      "details": "Out of the box it solved 1 game in 10. Learning from examples took it to 6, and practice took it to 8.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Hugging Face"
+      ],
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": ""
+    },
+    {
+      "id": "diffusion",
+      "title": "Pictures out of noise",
+      "date": "Dec 2026",
+      "status": "CSCI 2470",
+      "summary": "Turning static into a lighthouse, one step at a time.",
+      "details": "I wrote the sampling loops around a pretrained diffusion model, DeepFloyd: denoising, guidance, editing a real photo, and pictures that read two ways. Turned one way up it’s a skull, and the other way it’s waterfalls.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Hugging Face"
+      ],
+      "links": [],
+      "image": "/projects/diffusion.webp",
+      "video": "",
+      "imageAlt": "Static becoming a lighthouse in four steps, above one image shown both ways up",
+      "featured": false,
+      "hidden": false,
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": "",
+      "gallery": []
+    },
+    {
+      "id": "vision-transformer",
+      "title": "What a transformer looks at",
+      "date": "Dec 2026",
+      "status": "CSCI 1430",
+      "summary": "Attention maps from a vision transformer I trained.",
+      "details": "Trained without labels, the way DINO is. The bright squares are where the model looks: mostly at the cat.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Transformers"
+      ],
+      "links": [],
+      "image": "/projects/vision-transformer.webp",
+      "video": "",
+      "imageAlt": "A photo of a cat and three grids that are brightest where the cat is",
+      "featured": false,
+      "hidden": false,
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": "",
+      "gallery": [
+        {
+          "src": "/projects/vision-transformer-compare.webp",
+          "before": "",
+          "alt": "The same photo seen by four models, from untrained to DINOv3",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "weensyos",
+      "title": "WeensyOS",
+      "date": "Spring 2026",
+      "status": "CSCI 0300",
+      "summary": "A small kernel, and a map of its memory.",
+      "details": "Four programs share one machine. Each gets its own page tables, so none can touch another’s memory. The numbers show who owns each page, live.",
+      "stack": [
+        "C++",
+        "Assembly"
+      ],
+      "links": [],
+      "image": "/projects/weensyos.webp",
+      "video": "",
+      "imageAlt": "A terminal map of physical and virtual memory, colored by process",
+      "featured": false,
+      "hidden": false,
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": "",
+      "gallery": []
     },
     {
       "id": "othello",
       "title": "Othello",
       "date": "Dec 2024",
-      "status": "",
+      "status": "CSCI 0150",
       "research": false,
       "summary": "Othello, with an opponent that thinks ahead.",
       "details": "Play a friend, play the computer, or watch two computers play. It looks ahead with minimax, further at each level.",
@@ -629,9 +738,131 @@
       "featured": false,
       "hidden": false,
       "gallery": [],
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
+    },
+    {
+      "id": "feature-matching",
+      "title": "Matching two photos",
+      "date": "Oct 2026",
+      "status": "CSCI 1430",
+      "summary": "Finding the same points in two photos of Notre-Dame.",
+      "details": "Corner detection, patch descriptors and matching, written from scratch. 92 of 104 matches are right (green), and 12 aren’t (red).",
+      "stack": [
+        "Python",
+        "NumPy"
+      ],
+      "links": [],
+      "image": "/projects/feature-matching.webp",
+      "video": "",
+      "imageAlt": "Lines joining the same points in two photos of Notre-Dame",
+      "featured": false,
+      "hidden": false,
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": "",
+      "gallery": [
+        {
+          "src": "/projects/feature-points.webp",
+          "before": "",
+          "alt": "Red dots on the corners found on Notre-Dame",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "cnn-filters",
+      "title": "What a neural network sees first",
+      "date": "Nov 2026",
+      "status": "CSCI 1430",
+      "summary": "The first layer of an image network, after training.",
+      "details": "A convolutional network that learned to see by guessing which way up a photo was. These are its 32 first-layer filters: edges, spots and colors, and nobody told it to look for them.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "CNNs"
+      ],
+      "links": [],
+      "image": "/projects/cnn-filters.webp",
+      "video": "",
+      "imageAlt": "Thirty-two small colored squares showing edges, spots and gradients",
+      "featured": false,
+      "hidden": false,
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": "",
+      "gallery": []
+    },
+    {
+      "id": "circuits",
+      "title": "Circuits lab",
+      "date": "Nov 2026",
+      "status": "Physics",
+      "summary": "RC circuits on a breadboard, measured and then explained.",
+      "details": "",
+      "stack": [],
+      "links": [],
+      "image": "/projects/circuits.webp",
+      "video": "",
+      "imageAlt": "An oscilloscope, a power supply and a tangle of leads on a lab bench",
+      "featured": false,
+      "hidden": false,
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": "",
+      "gallery": [
+        {
+          "src": "/projects/circuits-board.webp",
+          "before": "",
+          "alt": "A small bulb wired to a breadboard",
+          "caption": ""
+        },
+        {
+          "src": "/projects/circuits-notes.webp",
+          "before": "",
+          "alt": "Lab notes working out the resistance of a circuit",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": "blackjack",
+      "title": "Learning blackjack",
+      "date": "Nov 2025",
+      "status": "CSCI 0410",
+      "summary": "A player that taught itself when to stop.",
+      "details": "Always standing wins 38.5% of hands. After value iteration it wins 43.2%, and learning only by playing gets to 43.0%, over 100,000 hands each. The house still wins.",
+      "stack": [
+        "Python"
+      ],
+      "links": [],
+      "image": "/projects/blackjack.webp",
+      "video": "",
+      "imageAlt": "A blackjack table: the dealer shows a queen, the player has 20",
+      "featured": false,
+      "hidden": false,
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": "",
+      "gallery": [
+        {
+          "src": "/projects/blackjack-value.webp",
+          "before": "",
+          "alt": "How good each hand is, with and without an ace",
+          "caption": ""
+        },
+        {
+          "src": "/projects/blackjack-policy.webp",
+          "before": "",
+          "alt": "When to hit and when to stay",
+          "caption": ""
+        }
+      ]
     },
     {
       "id": "campus-clash",
@@ -654,36 +885,123 @@
       "hidden": false,
       "gallery": [],
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": ""
     },
     {
-      "image": "/projects/beras.webp",
-      "video": "",
-      "imageAlt": "A drawing of a small neural network in training",
-      "featured": false,
-      "hidden": false,
-      "links": [],
-      "gallery": [],
-      "id": "beras",
-      "title": "Neural networks from scratch",
-      "date": "Fall 2026",
-      "status": "",
-      "summary": "Deep learning without the library.",
-      "details": "A gradient tape, layers, losses and optimizers from scratch, then the attention inside Llama. The code stays private because the course reuses it.",
+      "id": "image-filters",
+      "title": "Image filters",
+      "date": "Sep 2026",
+      "status": "CSCI 1430",
+      "summary": "Blur, edges and detail, from one small loop.",
+      "details": "Convolution written by hand. The same loop blurs, sharpens and finds edges, depending on the numbers you give it.",
       "stack": [
         "Python",
-        "NumPy",
-        "PyTorch"
+        "NumPy"
       ],
+      "links": [],
+      "image": "/projects/image-filters.webp",
+      "video": "",
+      "imageAlt": "One photo of a dog, blurred and then reduced to its edges",
+      "featured": false,
+      "hidden": false,
       "research": false,
-      "chart": [],
-      "chartKeys": [],
-      "authors": ""
+      "authors": "",
+      "paper": "",
+      "internal": "",
+      "gallery": []
     },
     {
-      "image": "",
+      "id": "snake",
+      "title": "Snake",
+      "date": "Spring 2026",
+      "status": "CSCI 0300",
+      "summary": "Snake in the terminal, in C.",
+      "details": "A linked list for the snake, and nothing left in memory at the end.",
+      "stack": [
+        "C"
+      ],
+      "links": [],
+      "image": "/projects/snake.webp",
+      "video": "",
+      "imageAlt": "A long snake turning toward its food in a terminal",
+      "featured": false,
+      "hidden": false,
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": "",
+      "gallery": []
+    },
+    {
+      "id": "tetris",
+      "title": "Tetris",
+      "date": "Nov 2024",
+      "status": "CSCI 0150",
+      "summary": "Tetris, from an empty window.",
+      "details": "",
+      "stack": [
+        "Java"
+      ],
+      "links": [],
+      "image": "/projects/tetris.webp",
+      "video": "",
+      "imageAlt": "Three moments from a game of Tetris",
+      "featured": false,
+      "hidden": false,
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": "",
+      "gallery": []
+    },
+    {
+      "id": "nightfall",
+      "title": "Nightfall",
+      "date": "Nov 2024",
+      "status": "CSCI 0150",
+      "summary": "My favorite Asimov story, as a cartoon.",
+      "details": "On this planet night comes once every 2,500 years. When the sun leaves the screen, the astronomer panics.",
+      "stack": [
+        "Java"
+      ],
+      "links": [],
+      "image": "/projects/nightfall.webp",
+      "video": "",
+      "imageAlt": "An astronomer under a yellow sun, and the same astronomer red-eyed in the dark",
+      "featured": false,
+      "hidden": false,
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": "",
+      "gallery": []
+    },
+    {
+      "id": "doodle-jump",
+      "title": "Doodle Jump",
+      "date": "Oct 2024",
+      "status": "CSCI 0150, with a partner",
+      "summary": "Four kinds of platform and real gravity.",
+      "details": "It also tells you to take a break after a minute.",
+      "stack": [
+        "Java"
+      ],
+      "links": [],
+      "image": "/projects/doodle-jump.webp",
+      "video": "",
+      "imageAlt": "Three moments from a game of Doodle Jump",
+      "featured": false,
+      "hidden": false,
+      "research": false,
+      "authors": "",
+      "paper": "",
+      "internal": "",
+      "gallery": []
+    },
+    {
+      "image": "/papers/modality.webp",
       "video": "",
       "imageAlt": "",
       "featured": true,
@@ -694,66 +1012,25 @@
           "href": "https://github.com/xlu90/CSCI2470-Adaptive_Modality_Ordering"
         }
       ],
-      "gallery": [
-        {
-          "src": "/research/signals.webp",
-          "before": "",
-          "alt": "Dot plot of how well four signals spot wrong answers. Disagreement across all three other orders is best at 0.755; the model’s own confidence reaches 0.601.",
-          "caption": "How well each signal spots a wrong answer."
-        }
-      ],
+      "gallery": [],
       "id": "modality-order",
       "title": "Adaptive Modality Ordering for Multimodal Reasoning",
       "date": "Dec 2026",
       "status": "CSCI 2470 Deep Learning, Brown University",
-      "summary": "Vision-language models answer better when the picture comes before the question.",
-      "details": "Vision-language models take a picture and a question in some order, and the order is usually treated as formatting. We show that it isn’t. On 1,000 MathVista questions, Qwen2.5-VL-3B scores 58.3% with the image first and 46.7% with the text first (McNemar p ≈ 3×10⁻¹²), while an extra newline changes almost nothing. The gap holds for a larger model, a second dataset and longer answers. Disagreement between orders also flags wrong answers better than the model’s own confidence, though random sampling does as well at the same cost.\n\nI ran the text-first and text-image-text experiments, led the error-signal analysis and wrote the results.",
+      "summary": "Does it matter whether a model sees the picture or the question first? It does: on 1,000 MathVista questions, picture first scored 58% and question first 47%.",
+      "details": "",
       "stack": [
         "Python",
         "PyTorch",
         "Hugging Face"
       ],
       "research": true,
-      "chart": [
-        {
-          "label": "Comparison",
-          "a": "94.1",
-          "b": "68.2"
-        },
-        {
-          "label": "Finding extremes",
-          "a": "71.3",
-          "b": "46.7"
-        },
-        {
-          "label": "Arithmetic",
-          "a": "63.6",
-          "b": "44.1"
-        },
-        {
-          "label": "Counting",
-          "a": "63.5",
-          "b": "43.5"
-        },
-        {
-          "label": "Algebra",
-          "a": "54.5",
-          "b": "54.5"
-        },
-        {
-          "label": "Geometry sums",
-          "a": "47.8",
-          "b": "39.1"
-        }
-      ],
-      "chartKeys": [
-        "Image first",
-        "Question first"
-      ],
-      "authors": "Xiaoyi Lu, Yitian Liu, Lihao Xu, Noah Finkelstein"
+      "authors": "Xiaoyi Lu, Yitian Liu, Lihao Xu, Noah Finkelstein",
+      "paper": "/papers/adaptive-modality-ordering.pdf",
+      "internal": ""
     },
     {
-      "image": "",
+      "image": "/papers/brunonia.webp",
       "video": "",
       "imageAlt": "",
       "featured": true,
@@ -764,34 +1041,21 @@
           "href": "https://noahfinkelstein.github.io/brunonia/"
         }
       ],
-      "gallery": [
-        {
-          "src": "/projects/brunonia/gates-after.webp",
-          "before": "/projects/brunonia/gates-before.webp",
-          "alt": "The Van Wickle Gates in the first and last round",
-          "caption": "The Van Wickle Gates, first round and last. Drag to compare."
-        },
-        {
-          "src": "/projects/brunonia/wriston-after.webp",
-          "before": "/projects/brunonia/wriston-before.webp",
-          "alt": "Wriston Quad from the air in the first and last round",
-          "caption": "Wriston Quad. Includes Google 3D Tiles data © Google."
-        }
-      ],
+      "gallery": [],
       "id": "brunonia-paper",
       "title": "Brunonia: Geo-Registered Reconstruction of a University Campus from LiDAR, Street-Level Imagery and Handheld Video",
       "date": "Dec 2026",
       "status": "CSCI 1430 Computer Vision, Brown University",
-      "summary": "Rebuilding Brown’s campus from sources that disagree with each other.",
-      "details": "We reconstruct Brown’s College Hill campus as a walkable 3D model that runs in a browser. It combines Google 3D Tiles, USGS LiDAR, OpenStreetMap, Street View and our own video in one coordinate frame, after measuring a 30.70 m offset between their heights. At 87 fixed cameras, scored against real photos by language-model judges, mean realism rose from 3.30 to 5.26 out of 10 over four rounds, and severe defects fell from 67 to 9. A second pipeline turns phone video into 3D Gaussian splats.\n\nI built the campus pipeline, the viewer and the evaluation. Yevhen built the splatting pipeline.",
+      "summary": "Brown’s campus rebuilt as a 3D model you can walk through in a browser, from laser scans, street photos and phone video that didn’t agree with each other.",
+      "details": "",
       "stack": [
         "Python",
         "Three.js"
       ],
       "research": true,
-      "chart": [],
-      "chartKeys": [],
-      "authors": "Noah Finkelstein, Yevhen Burkovskyi"
+      "authors": "Noah Finkelstein, Yevhen Burkovskyi",
+      "paper": "/papers/brunonia.pdf",
+      "internal": ""
     },
     {
       "image": "",
@@ -805,17 +1069,17 @@
       "title": "Choosing a Cutoff for the Long COVID Research Index",
       "date": "Summer 2026",
       "status": "Biostatistics Research Group, Massachusetts General Hospital",
-      "summary": "A simulation study of the score that decides who counts as having Long COVID.",
-      "details": "NIH RECOVER uses a symptom score to identify Long COVID, and moving its cutoff changes who gets counted. I simulated thousands of studies to compare ways of choosing that cutoff, and presented the results to senior statisticians. Running the simulations in parallel cut the data step from 12 hours to 3.",
+      "summary": "Thousands of simulated studies, to compare ways of setting the score that decides who counts as having Long COVID.",
+      "details": "",
       "stack": [
         "R",
         "Python",
         "scikit-learn"
       ],
       "research": true,
-      "chart": [],
-      "chartKeys": [],
-      "authors": "Noah Finkelstein"
+      "authors": "Noah Finkelstein",
+      "paper": "",
+      "internal": "Kept internal at MGH"
     },
     {
       "image": "",
@@ -829,17 +1093,17 @@
       "title": "Particle Transport Through Dense Polymer Membranes",
       "date": "2024–2026",
       "status": "Prism, with Brown Engineering and Harvard’s Weitz Lab",
-      "summary": "How particles squeeze through a crowded membrane.",
-      "details": "I modeled how particles cross a dense polymer membrane in three ways: Brownian motion, Monte Carlo simulation, and neural networks trained to obey the transport equations.",
+      "summary": "Modeling how particles cross a dense polymer membrane, with random walks, Monte Carlo and neural networks that have to obey the physics.",
+      "details": "",
       "stack": [
         "Python",
         "PyTorch",
         "PINNs"
       ],
       "research": true,
-      "chart": [],
-      "chartKeys": [],
-      "authors": "Noah Finkelstein"
+      "authors": "Noah Finkelstein",
+      "paper": "",
+      "internal": "Kept internal at Prism"
     }
   ],
   "education": [
@@ -1220,10 +1484,7 @@
     "Dr. Strangelove",
     "The Social Network",
     "Star Wars",
-    "Joker",
-    "The Pianist",
-    "Anything set in ancient Rome",
-    "Documentaries"
+    "The Pianist"
   ],
   "social": [
     {
@@ -1310,6 +1571,7 @@
   "autoX": true,
   "chess": {
     "line": "hey! up for a game of chess :)",
-    "rating": "1400"
+    "user": "PrometheanFeat",
+    "rating": "1448"
   }
 }

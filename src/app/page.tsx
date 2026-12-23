@@ -13,7 +13,9 @@ import Research from "@/components/Research";
 import SocialWall from "@/components/SocialWall";
 import Skyline from "@/components/Skyline";
 import { newFromX } from "@/lib/autox";
+import { myRating } from "@/lib/chessRating";
 import { getCommits } from "@/lib/commits";
+import learned from "../../public/chess/noah.json";
 import { getPosts, getSite } from "@/lib/data";
 import { iconsFor } from "@/lib/icons";
 import { openLinks } from "@/lib/links";
@@ -23,8 +25,11 @@ import css from "./home.module.css";
 
 export const revalidate = 3600;
 
+/** A logo on its own colour, in white or dark ink, whichever reads better. */
+const chip = (hex = "a83a26") => { const [r, g, b] = [0, 2, 4].map((k) => parseInt(hex.slice(k, k + 2), 16)); return { "--c": `#${hex}`, "--k": r * 0.299 + g * 0.587 + b * 0.114 > 165 ? "#1b1e33" : "#fff" }; };
+
 export default async function Home() {
-  const [s, posts, commits] = await Promise.all([getSite(), getPosts(), getCommits()]);
+  const [s, posts, commits] = await Promise.all([getSite(), getPosts(), getCommits()]), rating = await myRating(s.chess.user, s.chess.rating);
   const roles = s.experience.filter((r) => !r.hidden), all = await openLinks(s.projects.filter((p) => !p.hidden)), projects = all.filter((p) => !p.research), research = all.filter((p) => p.research), latest = posts[0];
   const icons = iconsFor([...new Set([...s.links.map((l) => l.label), ...all.flatMap((p) => p.stack), ...s.skills.flatMap((k) => k.items), ...roles.flatMap((r) => r.stack), "Gmail", "X", "LinkedIn", "Instagram"])]);
   const social = mergePosts(s.social, s.autoX ? await newFromX(s.links.find((l) => l.label === "X")?.href) : []);
@@ -69,7 +74,7 @@ export default async function Home() {
         <Panel id="projects" edit="projects" title="Projects" aside={github ? <a href={`${github}?tab=repositories`} target="_blank" rel="noopener">All repositories</a> : undefined}><Projects projects={projects} icons={icons} /></Panel>
         {research.length ? <Panel id="research" edit="projects" title="Research"><Research projects={research} /></Panel> : null}
         <Panel id="commits" title="Commit city" aside={github ? <a href={github} target="_blank" rel="noopener">GitHub</a> : undefined}><Skyline start={commits.start} days={commits.days} /></Panel>
-        <Panel id="chess" edit="about" title="Play me at chess"><ChessGame line={s.chess.line} rating={s.chess.rating} /></Panel>
+        <Panel id="chess" edit="about" title="Play me at chess"><ChessGame line={s.chess.line} rating={rating} games={learned.games} profile={`https://www.chess.com/member/${s.chess.user}`} /></Panel>
         <Panel id="education" edit="education" title="Brown">
           {s.education.map((e) => (
             // eslint-disable-next-line @next/next/no-img-element
@@ -79,7 +84,7 @@ export default async function Home() {
         </Panel>
         <Panel id="books" edit="room" title="Books and movies"><Library books={s.books} films={s.films} /></Panel>
         <Panel id="tools" edit="education" title="Tools">
-          <dl className={css.tools}>{s.skills.map((k) => <div key={k.label}><dt>{k.label}</dt><dd><ul role="list" className={css.tiles}>{k.items.map((i) => <li key={i} style={{ "--c": icons[i] ? `#${icons[i].hex}` : "var(--accent)" } as React.CSSProperties}>{icons[i] ? <Icon icon={icons[i]} size={26} /> : <b aria-hidden="true">{i.replace(/[^A-Za-z]/g, "").slice(0, 3)}</b>}<span>{i}</span></li>)}</ul></dd></div>)}</dl>
+          <dl className={css.tools}>{s.skills.map((k) => <div key={k.label}><dt>{k.label}</dt><dd><ul role="list" className={css.tiles}>{k.items.map((i) => <li key={i} style={chip(icons[i]?.hex) as React.CSSProperties}><i aria-hidden="true">{icons[i] ? <Icon icon={icons[i]} size={30} /> : i.replace(/[^A-Za-z]/g, "").slice(0, 3)}</i><span>{i}</span></li>)}</ul></dd></div>)}</dl>
         </Panel>
         {social.length ? <Panel id="social" edit="social" title="Posts" aside={<span className={css.pair}>{s.links.filter((l) => ["X", "LinkedIn", "Instagram"].includes(l.label)).map((l) => <a key={l.href} href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}</span>}><SocialWall posts={social} icons={icons} /></Panel> : null}
         <Panel id="blog" edit="posts" title="Blog" aside={posts.length > 3 ? <Link href="/blog">All posts</Link> : undefined}><PostList posts={posts.slice(0, 3)} /></Panel>

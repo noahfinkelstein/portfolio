@@ -41,11 +41,11 @@ The page is light while the sun is up in Providence and dark once it sets (`src/
 
 ## Other moving parts
 
-- `src/components/chess.worker.ts` is the chess engine: alpha-beta with a transposition table, in a web worker. The rating slider sets how far it looks ahead, how roughly it judges and how often it slips. `chess.js` enforces the rules on the page.
+- The chess opponent plays like me. `scripts/train-chess.mjs` (`npm run chess`) downloads my public chess.com games, counts the openings I play and fits weights to thousands of moves I really made; the result is `public/chess/noah.json`. `src/lib/engine.ts` does the searching, `src/components/chess.worker.ts` chooses the move, and `src/lib/chessRating.ts` reads my live rating once a day. On positions held back from training it picks my exact move 44% of the time, and gives away about as much per move as I do (0.32 pawns against my 0.31). Run the script again now and then to keep it current.
 - `src/lib/commits.ts` reads my public GitHub calendar every six hours for the skyline, with a saved copy in `content/commits.json` if that fails.
-- `src/components/Me.tsx` is the portrait at the chess board: two real photos in `public/images/me`, cut out and jointed at the neck. It moves whole pieces of the photos and never redraws the face.
+- `src/components/Me.tsx` is the portrait at the chess board: eight real photos in `public/images/me`, one per mood, cut out and jointed at the neck. It moves whole pieces of the photos and never redraws the face.
 - `src/components/Backdrop.tsx` draws the sky, balloons and the train behind the page. The train’s position is how far you’ve scrolled.
-- `src/components/Research.tsx` sets a project out like a paper when **Show under Research** is ticked.
+- `src/components/Research.tsx` lists projects with **Show under Research** ticked: a short description, then the PDF from **Paper**, or a note from **Kept private**.
 - `src/lib/icons.ts` finds a logo for a tool by its name, so new tools added in the studio get one too.
 
 ## Running it
