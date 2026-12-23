@@ -3,3 +3,4 @@
 .depts li { position: relative; padding: 0.4rem 0.6rem; margin-left: -0.6rem; line-height: 1.4; break-inside: avoid; transition: transform 0.12s steps(3), opacity 0.12s steps(3); }
 .depts li[data-state="here"] { background: var(--accent); color: var(--on); transform: translateX(6px); }
 .depts li[data-state="before"], .depts li[data-state="after"] { background: var(--sunk); transform: translateX(6px); } .depts li[data-state="before"] { box-shadow: -4px 0 0 var(--accent); } .depts li[data-state="after"] { box-shadow: 4px 0 0 var(--accent); } .depts li[data-state="off"] { opacity: 0.45; }
+.depts li a { display: block; margin: -0.4rem -0.6rem; padding: 0.4rem 0.6rem; color: inherit; text-decoration: none; } .depts li a:hover { text-decoration: underline; text-underline-offset: 0.2em; }

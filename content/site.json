@@ -1253,28 +1253,32 @@
     {
       "code": "CSCI 0150",
       "name": "Object-Oriented Programming",
-      "needs": []
+      "needs": [],
+      "link": "https://cab.brown.edu/?details&srcdb=202610&code=CSCI%200150"
     },
     {
       "code": "CSCI 0200",
       "name": "Data Structures and Algorithms",
       "needs": [
         "CSCI 0150"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202620&code=CSCI%200200"
     },
     {
       "code": "CSCI 0300",
       "name": "Computer Systems",
       "needs": [
         "CSCI 0200"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202620&code=CSCI%200300"
     },
     {
       "code": "CSCI 0410",
       "name": "Foundations of Artificial Intelligence",
       "needs": [
         "CSCI 0200"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202620&code=CSCI%200410"
     },
     {
       "code": "CSCI 1420",
@@ -1283,7 +1287,8 @@
         "CSCI 0200",
         "MATH 0540",
         "APMA 1655"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202620&code=CSCI%201420"
     },
     {
       "code": "CSCI 1430",
@@ -1291,76 +1296,88 @@
       "needs": [
         "CSCI 0200",
         "MATH 0540"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202610&code=CSCI%201430"
     },
     {
       "code": "CSCI 1515",
       "name": "Applied Cryptography",
       "needs": [
         "CSCI 0300"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202520&code=CSCI%201515"
     },
     {
       "code": "CSCI 1670",
       "name": "Operating Systems",
       "needs": [
         "CSCI 0300"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202610&code=CSCI%201670"
     },
     {
       "code": "CSCI 2470",
       "name": "Deep Learning (graduate)",
       "needs": [
         "CSCI 1420"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202610&code=CSCI%202470"
     },
     {
       "code": "MATH 0200",
       "name": "Multivariable Calculus for Physics and Engineering",
-      "needs": []
+      "needs": [],
+      "link": "https://cab.brown.edu/?details&srcdb=202620&code=MATH%200200"
     },
     {
       "code": "MATH 0540",
       "name": "Linear Algebra with Theory",
-      "needs": []
+      "needs": [],
+      "link": "https://cab.brown.edu/?details&srcdb=202620&code=MATH%200540"
     },
     {
       "code": "MATH 1030",
       "name": "Graph Theory",
       "needs": [
         "MATH 0540"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202620&code=MATH%201030"
     },
     {
       "code": "MATH 1540",
       "name": "Abstract Algebra",
       "needs": [
         "MATH 0540"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202620&code=MATH%201540"
     },
     {
       "code": "APMA 1655",
       "name": "Probability and Statistics with Theory",
       "needs": [
         "MATH 0200"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202620&code=APMA%201655"
     },
     {
       "code": "PHYS 0070",
       "name": "Analytical Mechanics",
-      "needs": []
+      "needs": [],
+      "link": "https://cab.brown.edu/?details&srcdb=202610&code=PHYS%200070"
     },
     {
       "code": "PHYS 0160",
       "name": "Waves, Quantum Mechanics and Special Relativity",
       "needs": [
         "PHYS 0070"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202620&code=PHYS%200160"
     },
     {
       "code": "PHYS 0270",
       "name": "Astronomy and Astrophysics",
-      "needs": []
+      "needs": [],
+      "link": "https://cab.brown.edu/?details&srcdb=202610&code=PHYS%200270"
     },
     {
       "code": "PHYS 0470",
@@ -1368,27 +1385,32 @@
       "needs": [
         "PHYS 0070",
         "MATH 0200"
-      ]
+      ],
+      "link": "https://cab.brown.edu/?details&srcdb=202610&code=PHYS%200470"
     },
     {
       "code": "ECON 0110",
       "name": "Principles of Economics",
-      "needs": []
+      "needs": [],
+      "link": "https://cab.brown.edu/?details&srcdb=202620&code=ECON%200110"
     },
     {
       "code": "GRMN 1000A",
       "name": "German Critical Thought I: Kant to Freud",
-      "needs": []
+      "needs": [],
+      "link": "https://cab.brown.edu/?details&srcdb=202510&code=GRMN%201000A"
     },
     {
       "code": "PHIL 1440",
       "name": "Metaethics and the Nature of Morality",
-      "needs": []
+      "needs": [],
+      "link": "https://cab.brown.edu/?details&srcdb=202620&code=PHIL%201440"
     },
     {
       "code": "POLS 0821C",
       "name": "Political Violence",
-      "needs": []
+      "needs": [],
+      "link": "https://cab.brown.edu/?details&srcdb=202410&code=POLS%200821C"
     }
   ],
   "books": [

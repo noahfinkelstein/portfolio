@@ -5,7 +5,7 @@ import { time } from "@/lib/clock";
 import { blit, usePixels } from "@/lib/usePixels";
 import { gates } from "@/scene/render";
 import css from "./Classes.module.css";
-type Class = { code: string; name: string; needs: string[] };
+type Class = { code: string; name: string; needs: string[]; link?: string };
 const DEPT: Record<string, string> = { CSCI: "Computer science", MATH: "Math", APMA: "Math", PHYS: "Physics" };
 export default function Classes({ classes }: { classes: Class[] }) {
   const open = useRef(0), [hot, setHot] = useState("");
@@ -22,7 +22,7 @@ export default function Classes({ classes }: { classes: Class[] }) {
         {depts.map((d) => (
           <section key={d} aria-label={d}><h4>{d}</h4>
             <ul role="list">{classes.filter((c) => (DEPT[c.code.split(" ")[0]] ?? "Everything else") === d).map((c) => (
-              <li key={c.code} data-state={state(c.code)} onPointerEnter={() => setHot(c.code)} onPointerLeave={() => setHot("")}>{c.name}</li>))}</ul>
+              <li key={c.code} data-state={state(c.code)} onPointerEnter={() => setHot(c.code)} onPointerLeave={() => setHot("")} onFocus={() => setHot(c.code)} onBlur={() => setHot("")}>{c.link ? <a href={c.link} target="_blank" rel="noopener">{c.name}</a> : c.name}</li>))}</ul>
           </section>
         ))}
       </div>

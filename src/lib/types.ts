@@ -12,7 +12,7 @@ export type Site = {
   name: string; tagline: string; description: string; email: string; links: Link[]; about: string[];
   photos: { src: string; alt: string; caption: string }[];
   resume: string; motto: string; /** what I say first at the chess board, whose games it learned from, and a rating for when chess.com can’t be reached */ chess: { line: string; user: string; rating: string };
-  classes: { code: string; name: string; needs: string[] }[];
+  classes: { code: string; name: string; needs: string[]; /** its page on Courses@Brown */ link?: string }[];
   books: { title: string; author: string; link: string }[]; films: string[];
   experience: Role[]; projects: Project[]; education: School[]; skills: { label: string; items: string[] }[];
   social: SocialPost[]; /** pull in new X posts when the site has an X key */ autoX: boolean;
