@@ -1,0 +1,76 @@
+"use client";
+import { useId, useState } from "react";
+import type { Site } from "@/lib/types";
+import { upload } from "./api";
+import css from "./studio.module.css";
+
+type Val = string | boolean | string[] | Record<string, unknown> | Record<string, unknown>[];
+type Field = { key: string; label: string; hint?: string; type: "text" | "long" | "lines" | "commas" | "check" | "image" | "list" | "group"; fields?: Field[]; name?: string; title?: (v: Record<string, unknown>) => string };
+const f = (key: string, label: string, type: Field["type"] = "text", hint?: string): Field => ({ key, label, type, hint });
+const LINKS: Field = { key: "links", label: "Links", type: "list", name: "link", fields: [f("label", "Label"), f("href", "Web address")], title: (v) => String(v.label) };
+
+export type TabId = "about" | "experience" | "projects" | "education";
+export const TABS: { id: TabId; label: string }[] = [{ id: "about", label: "About" }, { id: "experience", label: "Experience" }, { id: "projects", label: "Projects" }, { id: "education", label: "Education and tools" }];
+const FORMS: Record<TabId, Field[]> = {
+  about: [f("name", "Name"), f("tagline", "One line under your name"), f("about", "About you", "long", "Leave a blank line between paragraphs."),
+    { key: "photo", label: "Photo", type: "group", fields: [f("src", "Picture", "image"), f("alt", "What the picture shows", "text", "Read aloud to people who can’t see it."), f("caption", "Caption")] },
+    f("email", "Email"), LINKS, f("description", "Search description", "text", "What Google and link previews show.")],
+  experience: [{ key: "experience", label: "Experience", type: "list", name: "role", title: (v) => [v.org, v.role].filter(Boolean).join(", "), fields: [f("role", "Your title"), f("org", "Organization"), f("href", "Their website"), f("date", "Dates", "text", "For example: Jun 2026 – now"), f("place", "Place"), f("summary", "One-line summary"), f("bullets", "What you did", "lines", "One per line. These also go on the CV."), f("stack", "Tools used", "commas", "Separate with commas."), f("current", "I’m doing this now", "check"), f("hidden", "Hide from the site", "check")] },
+    { key: "press", label: "Press", type: "list", name: "press item", title: (v) => String(v.title), fields: [f("title", "Headline"), f("outlet", "Outlet"), f("date", "Date"), f("url", "Web address")] }],
+  projects: [{ key: "projects", label: "Projects", type: "list", name: "project", title: (v) => String(v.title), fields: [f("title", "Name"), f("summary", "Short description", "text", "Shown on the card."), f("details", "Full story", "long", "Shown when someone opens the card."), f("date", "Date"), f("status", "Status", "text", "For example: Live, Open source, Work in progress"), f("stack", "Built with", "commas", "Separate with commas."), LINKS, f("image", "Picture", "image"), f("imageAlt", "What the picture shows"), f("video", "Video file address", "text", "Optional. A short MP4 that loops over the picture."), f("featured", "Show as a card", "check", "Otherwise it goes in the list below the cards."), f("hidden", "Hide from the site", "check")] }],
+  education: [{ key: "education", label: "Education", type: "list", name: "school", title: (v) => String(v.school), fields: [f("school", "School"), f("degree", "Degree"), f("date", "Dates"), f("note", "Note", "text", "CV only."), f("coursework", "Coursework", "commas", "CV only. Separate with commas."), f("activities", "Activities", "commas", "Separate with commas.")] },
+    { key: "skills", label: "Tools", type: "list", name: "group", title: (v) => String(v.label), fields: [f("label", "Group"), f("items", "Tools", "commas", "Separate with commas.")] }],
+};
+const blank = (fs: Field[]): Record<string, unknown> => Object.fromEntries(fs.map((x) => [x.key, x.type === "check" ? false : ["lines", "commas", "list"].includes(x.type) ? [] : x.type === "group" ? blank(x.fields!) : ""]));
+
+function Text({ field, value, onChange }: { field: Field; value: Val; onChange: (v: Val) => void }) {
+  // Lists are edited as plain text, so a half-typed comma or line isn't eaten.
+  const sep = field.key === "about" ? "\n\n" : field.type === "lines" ? "\n" : ", ";
+  const [text, setText] = useState(Array.isArray(value) ? value.join(sep) : String(value));
+  const id = useId();
+  const set = (t: string) => {
+    setText(t);
+    onChange(Array.isArray(value) ? t.split(field.key === "about" ? /\n\s*\n/ : field.type === "lines" ? "\n" : ",").map((x) => x.trim()).filter(Boolean) : t);
+  };
+  const big = field.type === "long" || field.type === "lines";
+  return <div className={css.field}><label htmlFor={id}>{field.label}</label>{big ? <textarea id={id} rows={field.type === "long" ? 9 : 5} value={text} onChange={(e) => set(e.target.value)} /> : <input id={id} value={text} onChange={(e) => set(e.target.value)} />}{field.hint ? <small>{field.hint}</small> : null}</div>;
+}
+export function Picture({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  const [msg, setMsg] = useState("");
+  // eslint-disable-next-line @next/next/no-img-element
+  return <div className={css.field}><span>{label}</span><div className={css.pic}>{value ? <img src={value} alt="" /> : null}<label className={css.file}>{value ? "Replace picture" : "Choose picture"}<input type="file" accept="image/*" className="sr-only" onChange={async (e) => { const x = e.target.files?.[0]; e.target.value = ""; if (!x) return; setMsg("Uploading"); try { onChange(await upload(x)); setMsg(""); } catch (er) { setMsg((er as Error).message); } }} /></label>{value ? <button className={css.quiet} onClick={() => onChange("")}>Remove</button> : null}<span role="status">{msg}</span></div></div>;
+}
+function List({ field, value, onChange }: { field: Field; value: Record<string, unknown>[]; onChange: (v: Val) => void }) {
+  // Stable keys so open editors stay put when items move.
+  const [keys, setKeys] = useState(() => value.map((_, i) => i)), [open, setOpen] = useState(-1);
+  const apply = (v: Record<string, unknown>[], k: number[]) => { setKeys(k); onChange(v); };
+  const move = (i: number, d: number) => { const v = [...value], k = [...keys]; [v[i], v[i + d]] = [v[i + d], v[i]]; [k[i], k[i + d]] = [k[i + d], k[i]]; apply(v, k); };
+  return (
+    <fieldset className={css.list}><legend>{field.label}</legend>
+      <button className={css.add} onClick={() => { const n = Math.max(-1, ...keys) + 1; const item = blank(field.fields!); if (field.key === "projects") item.id = `p${Date.now().toString(36)}`; apply(field.key === "links" ? [...value, item] : [item, ...value], field.key === "links" ? [...keys, n] : [n, ...keys]); setOpen(n); }}>Add {field.name}</button>
+      {value.map((item, i) => { const name = field.title!(item) || `New ${field.name}`; return (
+        <div key={keys[i]} className={css.item}>
+          <div className={css.head}>
+            <button className={css.toggle} aria-expanded={open === keys[i]} onClick={() => setOpen(open === keys[i] ? -1 : keys[i])}>{name}{item.hidden ? <small>Hidden</small> : null}</button>
+            <button disabled={i === 0} onClick={() => move(i, -1)} aria-label={`Move ${name} up`}>Up</button>
+            <button disabled={i === value.length - 1} onClick={() => move(i, 1)} aria-label={`Move ${name} down`}>Down</button>
+            <button onClick={() => { if (confirm(`Delete ${name}?`)) apply(value.filter((_, j) => j !== i), keys.filter((_, j) => j !== i)); }} aria-label={`Delete ${name}`}>Delete</button>
+          </div>
+          {open === keys[i] ? <div className={css.fields}><Fields fields={field.fields!} value={item} onChange={(v) => onChange(value.map((x, j) => (j === i ? v : x)))} /></div> : null}
+        </div>); })}
+    </fieldset>
+  );
+}
+function Fields({ fields, value, onChange }: { fields: Field[]; value: Record<string, unknown>; onChange: (v: Record<string, unknown>) => void }) {
+  return <>{fields.map((x) => {
+    const v = value[x.key] as Val, set = (n: Val) => onChange({ ...value, [x.key]: n });
+    if (x.type === "check") return <label key={x.key} className={css.check}><input type="checkbox" checked={Boolean(v)} onChange={(e) => set(e.target.checked)} /><span>{x.label}{x.hint ? <small>{x.hint}</small> : null}</span></label>;
+    if (x.type === "image") return <Picture key={x.key} label={x.label} value={String(v)} onChange={set} />;
+    if (x.type === "group") return <fieldset key={x.key} className={css.list}><legend>{x.label}</legend><Fields fields={x.fields!} value={v as Record<string, unknown>} onChange={set} /></fieldset>;
+    if (x.type === "list") return <List key={x.key} field={x} value={v as Record<string, unknown>[]} onChange={set} />;
+    return <Text key={x.key} field={x} value={v} onChange={set} />;
+  })}</>;
+}
+export default function SiteForm({ tab, site, onChange }: { tab: TabId; site: Site; onChange: (s: Site) => void }) {
+  return <div key={tab} className={css.form}><Fields fields={FORMS[tab]} value={site as unknown as Record<string, unknown>} onChange={(v) => onChange(v as unknown as Site)} /></div>;
+}

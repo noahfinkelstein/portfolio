@@ -29,6 +29,7 @@ const nextConfig = {
   async redirects() {
     return [
       // Old links to /photos land on the home page.
+      { source: "/projects", destination: "/#projects", permanent: false },
       { source: "/photos", destination: "/", permanent: true },
       // The CV lives at /cv; old links to /experience land there.
       { source: "/experience", destination: "/cv", permanent: true },

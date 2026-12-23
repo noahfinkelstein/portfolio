@@ -1,0 +1,502 @@
+{
+  "name": "Noah Finkelstein",
+  "tagline": "I study math and computer science at Brown, and build software for problems I run into myself.",
+  "description": "Noah Finkelstein studies mathematics and computer science at Brown University. Co-founder and CEO of CourseTrees, OpenAI Campus Lead, and incoming software engineering intern at General Dynamics Mission Systems.",
+  "email": "noah_finkelstein@brown.edu",
+  "links": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/noahfinkelstein"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/noah-finkelstein"
+    }
+  ],
+  "about": [
+    "I’m an undergraduate at Brown, class of 2028. Right now I run CourseTrees, work on go-to-market at Totem, and lead campus programming for OpenAI. In summer 2027 I’m joining General Dynamics Mission Systems as a software engineering intern.",
+    "My work spans machine learning, biostatistics and software: physics-informed neural networks at Prism, Long COVID research at Massachusetts General Hospital, and more maps of Brown’s campus than anyone asked for.",
+    "Away from that I play chess, which I have been losing at since I was seven and running tournaments for since I was sixteen. I also do astrophotography, which is mostly standing in a field in the cold waiting for a cloud to move. If any of this overlaps with something you’re working on, I’d like to hear about it."
+  ],
+  "photo": {
+    "src": "/images/photos/turkey.jpg",
+    "alt": "Noah on a Providence sidewalk, a wild turkey behind him",
+    "caption": "Providence, 2026. The turkey lives on College Hill."
+  },
+  "experience": [
+    {
+      "date": "Summer 2027",
+      "role": "Incoming Software Engineering Intern",
+      "org": "General Dynamics Mission Systems",
+      "href": "https://gdmissionsystems.com",
+      "place": "Dedham, MA",
+      "summary": "Joining on site for the summer.",
+      "bullets": [],
+      "stack": [],
+      "current": false,
+      "hidden": false
+    },
+    {
+      "date": "Nov 2026 – now",
+      "role": "Go-to-Market",
+      "org": "Totem",
+      "href": "https://totemlayer.com",
+      "place": "San Francisco, CA",
+      "summary": "Marketing strategy and agentic AI development for a unified layer that connects all your agents.",
+      "bullets": [],
+      "stack": [],
+      "current": true,
+      "hidden": false
+    },
+    {
+      "date": "Aug 2026 – now",
+      "role": "Campus Lead",
+      "org": "OpenAI",
+      "href": "",
+      "place": "Providence, RI",
+      "summary": "Running campus workshops that raise AI literacy among college students.",
+      "bullets": [
+        "Coordinated with the OpenAI team on campus workshops focused on ChatGPT, Codex, and AI-assisted development."
+      ],
+      "stack": [],
+      "current": true,
+      "hidden": false
+    },
+    {
+      "date": "Jun 2026 – now",
+      "role": "Co-Founder & CEO",
+      "org": "CourseTrees",
+      "href": "https://coursetrees.com",
+      "place": "",
+      "summary": "Took an academic-planning platform from a frustration with course catalogs to 450 users at 23 universities.",
+      "bullets": [
+        "Built and deployed a web and iOS academic-planning platform using TypeScript, React, Next.js, and PostgreSQL/Supabase for course discovery, prerequisite visualization, and degree planning.",
+        "Implemented AI-advising infrastructure with Redis-backed rate limiting, response caching, and spend controls.",
+        "Grew CourseTrees to 450 registered users across 23 universities and secured a $2,500 non-dilutive Expand Grant from Brown’s Nelson Center for Entrepreneurship."
+      ],
+      "stack": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "PostgreSQL",
+        "Supabase",
+        "Redis"
+      ],
+      "current": true,
+      "hidden": false
+    },
+    {
+      "date": "Jun–Aug 2026",
+      "role": "Applied Machine Learning Intern",
+      "org": "Massachusetts General Hospital, Biostatistics Research Group",
+      "href": "",
+      "place": "Boston, MA",
+      "summary": "Long COVID research for NIH RECOVER. Cut the data-generation pipeline from 12 hours to 3.",
+      "bullets": [
+        "Implemented a simulation study evaluating candidate Long COVID Research Index (LCRI) thresholds using LASSO-regularized k-means clustering for NIH RECOVER research; presented findings to senior statisticians.",
+        "Parallelized simulation and analysis workflows and ported portions of an R/Tidyverse pipeline to Python to support analysis of high-dimensional cohort data, reducing the data generation pipeline used to derive the LCRI from 12 hours to 3 hours."
+      ],
+      "stack": [
+        "R",
+        "Python",
+        "scikit-learn"
+      ],
+      "current": false,
+      "hidden": false
+    },
+    {
+      "date": "Nov 2024 – May 2026",
+      "role": "Deep Learning Researcher",
+      "org": "Prism",
+      "href": "",
+      "place": "Providence, RI",
+      "summary": "Physics-informed neural networks for how particles move through dense polymer membranes.",
+      "bullets": [
+        "Modeled particle transport through dense polymer membranes using physics-informed neural networks, Monte Carlo simulation, and Brownian-motion models.",
+        "Collaborated with Brown Engineering and Harvard’s Weitz Lab on computational methods for centrifugal particle filtration."
+      ],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "PINNs"
+      ],
+      "current": false,
+      "hidden": false
+    },
+    {
+      "date": "May–Aug 2025",
+      "role": "Software Engineering Intern",
+      "org": "Biotech Stealth Startup",
+      "href": "",
+      "place": "Cambridge, MA",
+      "summary": "Internal workflow automation in C++ that cut manual sync and triage time by 45%.",
+      "bullets": [
+        "Built an internal workflow automation system in C++ that reduced manual data synchronization and triage time by 45%."
+      ],
+      "stack": [
+        "C++"
+      ],
+      "current": false,
+      "hidden": false
+    },
+    {
+      "date": "Jan 2022 – May 2024",
+      "role": "Events Coordinator, MHSCL Committee Member, Advisor",
+      "org": "Massachusetts High School Chess League",
+      "href": "",
+      "place": "Boston, MA",
+      "summary": "Co-founded a student-run league of 200+ players across 25+ high schools.",
+      "bullets": [
+        "Co-founded a student-run chess league of 200+ members across 25+ high schools; sponsored by Chess.com and MACA."
+      ],
+      "stack": [],
+      "current": false,
+      "hidden": false
+    }
+  ],
+  "projects": [
+    {
+      "id": "coursetrees",
+      "title": "CourseTrees",
+      "date": "Jun 2026 – now",
+      "status": "Web and iOS",
+      "summary": "Turns a course catalog into a map you can walk: what each class needs, what it opens up, and how to get to a degree. 450 registered users across 23 universities.",
+      "details": "A course catalog is a few thousand paragraphs with the prerequisites buried in the prose, which makes it a graph pretending to be a list. CourseTrees parses the prose back into edges and lets you walk the result: click a course and see what it needs and what it opens up, next to grade distributions, ratings, and degree requirements. The web and iOS platform has 450 registered users across 23 universities and received a $2,500 non-dilutive Expand Grant from Brown’s Nelson Center for Entrepreneurship. AI advising uses Redis-backed rate limiting, response caching, and spend controls. The layout is a force simulation written by hand and run in a web worker, because no off-the-shelf layout stayed readable at catalog scale. Co-founded with Rohan Vittal.",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Cytoscape",
+        "Python",
+        "PostgreSQL",
+        "Supabase",
+        "Redis"
+      ],
+      "links": [
+        {
+          "label": "coursetrees.com",
+          "href": "https://coursetrees.com"
+        }
+      ],
+      "image": "/projects/coursetrees/hero-graph-poster.webp",
+      "video": "/projects/coursetrees/hero-graph.mp4",
+      "imageAlt": "The CourseTrees map of Brown's courses: colour-coded course nodes joined by prerequisite arrows, clustered by department.",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "id": "brunonia",
+      "title": "Brunonia Simulator",
+      "date": "Dec 2026",
+      "status": "Work in progress",
+      "summary": "Walk, run or fly around College Hill in your browser. Ground, buildings and trees come from city lidar.",
+      "details": "A free-roam game version of College Hill that runs in the browser. The ground, buildings and trees come from city lidar and Brown’s own building data, and landmark textures were generated from real photos. You can start anywhere from the Main Green to the Sciences Library and jump between landmarks with the number keys. A story mode about your first week at Brown is on the way.",
+      "stack": [],
+      "links": [
+        {
+          "label": "Play it",
+          "href": "https://noahfinkelstein.github.io/brunonia/"
+        }
+      ],
+      "image": "/projects/brunonia/menu.webp",
+      "video": "",
+      "imageAlt": "The Brunonia Simulator start menu over Wriston Quadrangle, with free roam, character and settings.",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "id": "brownsync",
+      "title": "BrownSync",
+      "date": "Jul–Aug 2026",
+      "status": "Live",
+      "summary": "One live map of everything happening at Brown right now: events, club meetings, classes in session, athletics.",
+      "details": "A live map of what is happening at Brown right now: events, club meetings, classes in session, athletics. It pulls from LiveWhale, an athletics calendar feed, campus news, and OpenStreetMap onto a 2.5D MapLibre map locked to College Hill. The TypeScript app and the Python ingestion pipeline share no code at all — they stay compatible by implementing one written data contract twice, as Zod schemas on one side and Pydantic models on the other.",
+      "stack": [
+        "TypeScript",
+        "MapLibre",
+        "Python",
+        "Zod",
+        "Pydantic"
+      ],
+      "links": [
+        {
+          "label": "brownsync.pages.dev",
+          "href": "https://brownsync.pages.dev"
+        }
+      ],
+      "image": "/projects/brownsync/campus-drift-loop-poster.webp",
+      "video": "/projects/brownsync/campus-drift-loop.mp4",
+      "imageAlt": "BrownSync's 3D map of College Hill, with buildings that have classes in session lit up and a feed of upcoming events beside it.",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "id": "betago",
+      "title": "BetaGo",
+      "date": "Fall 2025",
+      "status": "Course project",
+      "summary": "A 9×9 Go agent. Depth-3 alpha-beta with a small learned value network beat a greedy baseline 293 games out of 300.",
+      "details": "A Go/Baduk agent for the 9×9 board, written to compare greedy, minimax, alpha-beta, iterative deepening, and Monte Carlo tree search under a fixed per-move time budget. The winner was not the interesting-sounding one: alpha-beta at depth 3, with a small learned value network standing in for the stone-count heuristic, won 293/300 games against the greedy baseline and 99/100 against depth-2 alpha-beta in project evaluations, while MCTS never beat alpha-beta at any depth I tried.",
+      "stack": [
+        "Python",
+        "PyTorch"
+      ],
+      "links": [],
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "id": "brown3d",
+      "title": "Brown3D",
+      "date": "Jul 2026",
+      "status": "Open source",
+      "summary": "Brown’s campus rebuilt in the browser from lidar and neural radiance fields. 281 buildings on real terrain.",
+      "details": "A 3D recreation of Brown’s campus using neural radiance fields and lidar data, explorable in a browser. The 281 building footprints come from Brown’s public ArcGIS layers, extruded to heights read off USGS one-metre lidar and draped over terrain from the same survey; a Python pipeline turns 80 raw layers plus OpenStreetMap into the runtime assets. 272 buildings get a real lidar height, three are estimated from floor area, six fall back to a default, and the pipeline writes down which got which rather than hiding the difference.",
+      "stack": [
+        "TypeScript",
+        "Three.js",
+        "Vite",
+        "Python"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/noahfinkelstein/brown3d"
+        }
+      ],
+      "image": "/projects/brown3d/aerial-orbit-main-green-poster.webp",
+      "video": "/projects/brown3d/aerial-orbit-main-green.mp4",
+      "imageAlt": "An aerial view in brown3d over Brown's Main Green, with extruded brick buildings running to the horizon.",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "id": "kvstore",
+      "title": "Distributed key-value store",
+      "date": "Spring 2026",
+      "status": "Course project",
+      "summary": "A sharded key-value store with dynamic key-range routing and lock ordering that rules out deadlock.",
+      "details": "A sharded key-value store in C and C++ with dynamic key-range routing: a shard controller assigns key ranges to servers, and a client routes each operation to whichever server currently owns that key. There is one reader-writer lock per hash bucket, and multi-key operations sort and deduplicate their bucket indices before taking any of them, so two concurrent MultiPuts cannot deadlock against each other.",
+      "stack": [
+        "C",
+        "C++"
+      ],
+      "links": [],
+      "image": "/projects/kvstore/poster-control-plane.webp",
+      "video": "/projects/kvstore/loop-control-plane.mp4",
+      "imageAlt": "Terminal panes for the shard controller, a client and three servers, showing key ranges being moved between servers.",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "id": "resumearena",
+      "title": "ResumeArena",
+      "date": "2026",
+      "status": "v0.1",
+      "summary": "Resumes, rated like chess players. An LLM judge compares two at a time and a Glicko rating settles.",
+      "details": "Upload a resume and it is compared head to head with others by an LLM judge on four ladders: general, tech, finance and academia. The judge sees two anonymized cards in both orders, and a disagreement between the two orders counts as a draw. The whole thing runs on GitHub, with the repository itself as the database: no server and no sign-in. Contact details are stripped in your browser before anything is sent.",
+      "stack": [
+        "TypeScript",
+        "GitHub Actions",
+        "Claude API"
+      ],
+      "links": [
+        {
+          "label": "Open",
+          "href": "https://noahfinkelstein.github.io/resumearena/"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/noahfinkelstein/resumearena"
+        }
+      ],
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "finkos",
+      "title": "FinkOS",
+      "date": "",
+      "status": "Systems project",
+      "summary": "An operating-system kernel written from scratch. Boots on a Raspberry Pi 3.",
+      "details": "An operating-system kernel written from scratch in C and Assembly, tested using QEMU, and running on the Raspberry Pi 3 Model B+/B.",
+      "stack": [
+        "C",
+        "Assembly"
+      ],
+      "links": [],
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "sopranos-cli",
+      "title": "The Sopranos CLI",
+      "date": "Aug 2026",
+      "status": "Open source",
+      "summary": "Prints a Sopranos quote beside an ASCII portrait of whoever said it. POSIX sh and awk, no dependencies.",
+      "details": "Prints a quote from The Sopranos next to an ASCII portrait of whoever said it. POSIX sh and awk, no dependencies, and the repository doubles as its own Homebrew tap. The portraits are hex-digit pixel grids rendered at runtime as grayscale Unicode half-blocks, two pixels per terminal cell, downsampled to whatever size your terminal happens to be.",
+      "stack": [
+        "sh",
+        "awk"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/noahfinkelstein/homebrew-sopranos"
+        }
+      ],
+      "image": "/projects/sopranos-cli/loop-desktop-poster.webp",
+      "video": "/projects/sopranos-cli/loop-desktop.mp4",
+      "imageAlt": "A terminal running sopranos: a grayscale half-block portrait of Tony Soprano above one of his quotes.",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "cupid-on-thayer",
+      "title": "Cupid On Thayer",
+      "date": "",
+      "status": "Web app",
+      "summary": "A matchmaking site for Brown students, with 65 signups.",
+      "details": "A matchmaking site for Brown University students, with 65 signups.",
+      "stack": [
+        "TypeScript",
+        "MySQL"
+      ],
+      "links": [],
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "campus-clash",
+      "title": "Campus Clash",
+      "date": "Jul 2026",
+      "status": "Unreleased",
+      "summary": "Daily minigames against everyone at your school, on a leaderboard gated by university email.",
+      "details": "Students at the same school compete on the same daily minigames — sudoku, memory, archery, hoops — on a leaderboard gated by university email. The two arcade games are SpriteKit. The Firestore rules and Cloud Functions for scoring and weekly tournaments are written but not yet wired up, so for now it all runs on local state.",
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "SpriteKit",
+        "Firebase"
+      ],
+      "links": [],
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "ops-deck",
+      "title": "Ops Deck",
+      "date": "Jul–Aug 2026",
+      "status": "Unpublished",
+      "summary": "A local dashboard for watching several coding agents at once.",
+      "details": "A local dashboard for watching several coding agents at once. It tails the transcript files Claude Code, Codex, and Cursor each write to disk, merges them into one event stream, and pushes that to a React UI over server-sent events. Its doctor command reports ok, unverified, or blocked, and never rounds unverified up to ok.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Node"
+      ],
+      "links": [],
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": false,
+      "hidden": true
+    },
+    {
+      "id": "warm-path",
+      "title": "Warm Path",
+      "date": "Jul 2026",
+      "status": "Unpublished",
+      "summary": "Pulls job postings from six applicant-tracking APIs into one ranked, local, read-only list.",
+      "details": "Pulls postings from six applicant-tracking APIs across 350 companies into a local SQLite database, deduplicates them, and ranks them by keyword fit. A test suite fails the build if any connector grows a method that could log in or submit an application, so the pipeline can only ever read.",
+      "stack": [
+        "Python",
+        "SQLite"
+      ],
+      "links": [],
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": false,
+      "hidden": true
+    }
+  ],
+  "education": [
+    {
+      "date": "2024–2028",
+      "school": "Brown University",
+      "degree": "Sc.B. Mathematics–Computer Science",
+      "note": "Expected May 2028. GPA 3.8. SAT 1560.",
+      "coursework": [
+        "Machine Learning",
+        "Deep Learning",
+        "Computer Vision",
+        "Data Structures & Algorithms",
+        "Computer Systems"
+      ],
+      "activities": [
+        "Machine Intelligence Community",
+        "Brown Space Engineering",
+        "Quantitative Trading at Brown",
+        "Chess Club",
+        "Safewalk"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "label": "Languages",
+      "items": [
+        "Python",
+        "C/C++",
+        "Rust",
+        "R",
+        "Java",
+        "Go",
+        "TypeScript",
+        "Swift"
+      ]
+    },
+    {
+      "label": "Frameworks and tools",
+      "items": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "React",
+        "Next.js",
+        "PostgreSQL",
+        "Redis"
+      ]
+    },
+    {
+      "label": "AI and machine learning",
+      "items": [
+        "PyTorch",
+        "Keras",
+        "TensorFlow",
+        "scikit-learn",
+        "CNNs",
+        "Transformers",
+        "CUDA"
+      ]
+    }
+  ],
+  "press": []
+}

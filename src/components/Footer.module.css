@@ -1,0 +1,7 @@
+.footer { margin-top: 5rem; overflow: hidden; }
+.row { display: grid; gap: 0.7rem; }
+.row h2 { font: 800 clamp(1.6rem, 4vw, 2.3rem)/1.1 var(--mono); }
+.mail { display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap; font-size: 1.15rem; }
+.mail button { font: 600 0.8rem var(--mono); color: var(--accent); background: none; border: 0; cursor: pointer; min-width: 4rem; text-align: left; padding: 0.3rem 0; }
+.row ul { display: flex; gap: 1.4rem; }
+.strip { display: block; width: 100%; height: 120px; image-rendering: pixelated; margin-top: -1rem; }

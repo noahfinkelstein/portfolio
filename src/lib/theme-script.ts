@@ -1,30 +1,5 @@
-/* ---------------------------------------------------------------------------
-   The inline <head> script (see src/app/layout.tsx). It runs before the first
-   paint, so the page never flashes the wrong theme:
-
-     html[data-theme]   the saved theme (localStorage "theme") if it is one of
-                        the ids in `themes`; otherwise night when the system
-                        prefers a dark colour scheme; otherwise paper
-     html[data-js]      present whenever scripts run (the theme button is
-                        hidden without it, since it could not do anything)
-
-   Plain ES5 and self-contained on purpose: it is a string, not a module.
-   Kept out of theme.tsx because that file is "use client", and a string
-   exported from a client module reaches a server component as a reference,
-   not as text.
-   --------------------------------------------------------------------------- */
-
-import { darkTheme, defaultTheme, themes } from "@/content/site";
-
-export const THEME_STORAGE_KEY = "theme";
-
-const ids = JSON.stringify(themes.map((t) => t.id));
-const key = JSON.stringify(THEME_STORAGE_KEY);
-
-export const themeInitScript =
-  `(function(){var d=document.documentElement,t=${JSON.stringify(defaultTheme)},s=null;` +
-  `d.setAttribute("data-js","");` +
-  `try{s=localStorage.getItem(${key})}catch(e){}` +
-  `if(${ids}.indexOf(s)>-1)t=s;` +
-  `else try{if(window.matchMedia("(prefers-color-scheme: dark)").matches)t=${JSON.stringify(darkTheme)}}catch(e){}` +
-  `d.setAttribute("data-theme",t)})();`;
+/* Runs before first paint: the same sun formula as src/scene/sky.ts, boiled
+   down, so the page never flashes the wrong theme. */
+export const themeScript = `(function(){var e=document.documentElement,t=null;e.setAttribute("data-js","");try{t=localStorage.getItem("light")}catch(_){}
+if(t!=="light"&&t!=="dark"){var r=Math.PI/180,d=Date.now()/864e5+2440587.5-2451545,s=Math.sin,c=Math.cos,g=(357.529+.98560028*d)*r,l=(280.459+.98564736*d+1.915*s(g)+.02*s(2*g))*r,o=23.439*r,a=Math.atan2(s(l)*c(o),c(l)),k=Math.asin(s(o)*s(l)),h=(280.46061837+360.98564736629*d-71.41)*r-a,f=41.83*r;t=Math.asin(s(f)*s(k)+c(f)*c(k)*c(h))/r>-2?"light":"dark"}
+e.setAttribute("data-theme",t)})()`;

@@ -1,0 +1,8 @@
+.narrow { max-width: 50rem; }
+.h1 { font: 800 clamp(1.9rem, 5vw, 2.9rem)/1.12 var(--mono); font-stretch: 85%; letter-spacing: -0.03em; margin-bottom: 1.8rem; }
+.meta { color: var(--soft); margin-bottom: 0.5rem; }
+.sum { font-size: 1.2rem; color: var(--soft); margin: -0.9rem 0 1.8rem; }
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.2rem; margin-bottom: 1.8rem; }
+.photos img { width: 100%; box-shadow: 0 0 0 3px var(--line); }
+.link { margin-bottom: 1.6rem; overflow-wrap: anywhere; }
+.back { margin-top: 3rem; }

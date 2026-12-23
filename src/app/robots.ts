@@ -1,13 +1,3 @@
-/* ---------------------------------------------------------------------------
-   /robots.txt — allow everything, point crawlers at the sitemap.
-   --------------------------------------------------------------------------- */
-
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
-
-export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: { userAgent: "*", allow: "/" },
-    sitemap: `${site.url}/sitemap.xml`,
-  };
-}
+import { SITE_URL } from "@/lib/types";
+export default (): MetadataRoute.Robots => ({ rules: { userAgent: "*", allow: "/", disallow: ["/studio", "/api/"] }, sitemap: `${SITE_URL}/sitemap.xml` });

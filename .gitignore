@@ -31,3 +31,6 @@ next-env.d.ts
 
 # agent worktrees
 .claude/worktrees/
+
+# local studio data
+.data/

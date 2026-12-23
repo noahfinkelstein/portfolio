@@ -1,64 +1,32 @@
-/* ---------------------------------------------------------------------------
-   BLOG POST — "/blog/<slug>"
-
-   Renders one Markdown file from content/blog/: a header with the date line
-   (and tags) in the mono, the title and the summary, then the prose at
-   reading width, and a plain link back to all writing. Every post is built
-   at build time; an unknown slug is a static 404 (dynamicParams = false).
-   --------------------------------------------------------------------------- */
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
-import { getPost, getPostSlugs } from "@/lib/blog";
-import { formatDate } from "@/lib/format";
-import styles from "./post.module.css";
-
-/** Only the slugs from generateStaticParams exist; anything else is a 404. */
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return getPostSlugs().map((slug) => ({ slug }));
+import "katex/dist/katex.min.css";
+import { getPosts } from "@/lib/data";
+import { renderMarkdown } from "@/lib/markdown";
+import { excerpt, formatDate, postTitle } from "@/lib/types";
+import css from "../blog.module.css";
+export const revalidate = 3600;
+type P = { params: Promise<{ slug: string }> };
+export const generateStaticParams = async () => (await getPosts()).map(({ slug }) => ({ slug }));
+const find = async (p: P) => { const { slug } = await p.params; return (await getPosts()).find((x) => x.slug === slug); };
+export async function generateMetadata(p: P): Promise<Metadata> {
+  const post = await find(p);
+  return post ? { title: postTitle(post), description: excerpt(post), openGraph: { type: "article", publishedTime: post.date, ...(post.images[0] ? { images: [post.images[0].src] } : {}) } } : {};
 }
-
-// In Next 15 route params arrive as a Promise, so both functions await them.
-type Params = Promise<{ slug: string }>;
-
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { slug } = await params;
-  const post = getPost(slug);
-  if (!post) return {};
-  return { title: post.title, description: post.summary };
-}
-
-export default async function PostPage({ params }: { params: Params }) {
-  const { slug } = await params;
-  const post = getPost(slug);
+export default async function PostPage(p: P) {
+  const post = await find(p);
   if (!post) notFound();
-
   return (
-    <article className={`container ${styles.article}`}>
-      <header className={styles.header}>
-        <div className={`mono ${styles.meta}`}>
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
-          {post.tags.length > 0 ? (
-            <ul role="list" className={styles.tags} aria-label="Tags">
-              {post.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-        <h1 className={styles.title}>{post.title}</h1>
-        {post.summary ? <p className={styles.summary}>{post.summary}</p> : null}
-      </header>
-      <div className={styles.prose}>
-        <MDXRemote source={post.content} />
-      </div>
-      <p className={styles.back}>
-        <Link href="/blog">All writing</Link>
-      </p>
+    <article className={`wrap page ${css.narrow}`}>
+      <p className={css.meta}><time dateTime={post.date}>{formatDate(post.date)}</time></p>
+      <h1 className={post.title ? css.h1 : "sr-only"}>{postTitle(post)}</h1>
+      {post.summary ? <p className={css.sum}>{post.summary}</p> : null}
+      {post.url ? <p className={css.link}><a className="btn" href={post.url} target="_blank" rel="noopener">Read it on {new URL(post.url).hostname.replace(/^www\./, "")}</a></p> : null}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {post.images.length ? <div className={css.photos}>{post.images.map((i) => <img key={i.src} src={i.src} alt={i.alt} />)}</div> : null}
+      <div className="prose" dangerouslySetInnerHTML={{ __html: await renderMarkdown(post.body) }} />
+      <p className={css.back}><Link href="/blog">All posts</Link></p>
     </article>
   );
 }
