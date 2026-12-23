@@ -7,8 +7,10 @@ import Icon from "./Icon";
 import css from "./SocialWall.module.css";
 
 /** The real post in its own frame, loaded only when asked for. */
-function Live({ s }: { s: Social }) {
-  const ref = useRef<HTMLIFrameElement>(null), [h, setH] = useState(s.site === "X" ? 420 : 560);
+function Live({ s, p }: { s: Social; p: SocialPost }) {
+  // LinkedIn never says how tall a post is, so short ones without a picture or a cut get a guess.
+  const short = s.site === "LinkedIn" && !p.image && !p.text.includes("…") ? 235 + Math.ceil(p.text.length / 30) * 21 : 560;
+  const ref = useRef<HTMLIFrameElement>(null), [h, setH] = useState(s.site === "X" ? 480 : short);
   const [src] = useState(() => (s.site === "X" ? `${s.embed}&theme=${document.documentElement.dataset.theme === "dark" ? "dark" : "light"}` : s.embed));
   useEffect(() => {
     // X tells us how tall its post is.
@@ -26,7 +28,7 @@ function Note({ p, s, i, icon }: { p: SocialPost; s: Social; i: number; icon?: I
     <li className={css.note} style={{ order: i }} data-live={live || undefined}>
       <span className={css.pin} aria-hidden="true" />
       <p className={css.head}>{icon ? <Icon icon={icon} size={18} /> : null}<b>{s.site}</b><time dateTime={s.date}>{formatDate(s.date)}</time></p>
-      {live ? <Live s={s} /> : (
+      {live ? <Live s={s} p={p} /> : (
         <>
           {p.text ? <p className={css.text}>{p.text}</p> : null}
           {/* eslint-disable-next-line @next/next/no-img-element */}
