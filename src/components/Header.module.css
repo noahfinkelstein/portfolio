@@ -1,5 +1,5 @@
 .header { position: absolute; inset: 0 0 auto; z-index: 5; }
-.row { display: flex; align-items: center; justify-content: space-between; padding-block: 1.1rem; gap: 1rem; }
+.row { max-width: 74rem; display: flex; align-items: center; justify-content: space-between; padding-block: 1.1rem; gap: 1rem; }
 .mark img { image-rendering: pixelated; }
 .nav { display: flex; align-items: center; gap: clamp(0.8rem, 2.6vw, 2rem); }
 .nav a { font: 600 0.86rem var(--mono); color: var(--ink); text-decoration: none; padding-block: 0.4rem; border-bottom: 3px solid transparent; }
@@ -9,3 +9,4 @@
 :global(html[data-theme="dark"]) .switch { background: #26346e; }
 :global(html[data-theme="dark"]) .switch span { transform: translateX(27px); background: linear-gradient(90deg, #26346e 33%, #f4f0dc 33%); }
 @media (max-width: 480px) { .nav { gap: 0.75rem; } .nav a { font-size: 0.72rem; letter-spacing: -0.03em; } .switch { width: 36px; } :global(html[data-theme="dark"]) .switch span { transform: translateX(15px); } }
+@media (min-width: 1500px) { .row { max-width: 100rem; } }
