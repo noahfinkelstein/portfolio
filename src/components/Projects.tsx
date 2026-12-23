@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { GROUPS, type Project } from "@/lib/types";
+import type { Project } from "@/lib/types";
 import type { Icon as I } from "@/lib/icons";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
 import Toy from "./Toys";
 import css from "./Projects.module.css";
 
-function Clip({ p, controls }: { p: Project; controls?: boolean }) {
+export function Clip({ p, controls }: { p: Project; controls?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
@@ -36,6 +36,13 @@ function Shot({ g }: { g: Project["gallery"][number] }) {
     </figure>
   );
 }
+/** Tall phone screens sit in a row; everything else gets the full width. */
+function Gallery({ shots }: { shots: Project["gallery"] }) {
+  const [tall, setTall] = useState<Record<string, boolean>>({}), phone = (g: Project["gallery"][number]) => tall[g.src] ?? /\/app-/.test(g.src);
+  const mark = (e: React.SyntheticEvent) => { const i = e.target as HTMLImageElement; if (i.tagName === "IMG" && i.naturalWidth) { const src = i.getAttribute("src")!; setTall((t) => (src in t ? t : { ...t, [src]: i.naturalHeight > i.naturalWidth * 1.4 })); } };
+  const row = shots.filter(phone), wide = shots.filter((g) => !phone(g));
+  return <div className={css.gallery} onLoadCapture={mark}>{row.length ? <div className={css.phones}>{row.map((g) => <Shot key={g.src} g={g} />)}</div> : null}{wide.map((g) => <Shot key={g.src} g={g} />)}</div>;
+}
 /** Column spans out of 12 that leave no gap in the last row. */
 const spans = (n: number, per: number) => Array.from({ length: n }, (_, i) => { const r = n % per, w = 12 / per, left = n - i; if (!r || n < per) return w; if (r === 1) return per === 3 ? (left <= 4 ? 6 : w) : left <= 2 ? 6 : left <= 5 ? 4 : w; return left <= r ? 12 / r : w; });
 
@@ -43,14 +50,12 @@ export default function Projects({ projects, icons }: { projects: Project[]; ico
   const [open, setOpen] = useState<Project | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
   useEffect(() => { if (open) dlg.current?.showModal(); }, [open]);
-  const [kind, setKind] = useState("All"), show = projects.filter((p) => kind === "All" || p.group === kind);
-  const main = show.filter((p) => p.featured), rest = show.filter((p) => !p.featured), sp = kind === "All" ? [...spans(main.length, 3), ...spans(rest.length, 4)] : spans(show.length, 3);
+  const main = projects.filter((p) => p.featured), rest = projects.filter((p) => !p.featured), sp = [...spans(main.length, 3), ...spans(rest.length, 4)];
   return (
     <>
-      <div className={css.kinds} role="group" aria-label="Show projects">{["All", ...GROUPS].map((g) => <button key={g} aria-pressed={kind === g} onClick={() => setKind(g)}>{g} <span>{g === "All" ? projects.length : projects.filter((p) => p.group === g).length}</span></button>)}</div>
       <ul className={css.grid} role="list">
         {[...main, ...rest].map((p, i) => (
-          <li key={p.id} className={css.card} data-small={(kind === "All" && !p.featured) || undefined} style={{ "--span": sp[i] } as React.CSSProperties}>
+          <li key={p.id} className={css.card} data-small={!p.featured || undefined} style={{ "--span": sp[i] } as React.CSSProperties}>
             <div className={css.media}><Clip p={p} /><Reveal /></div>
             <div className={css.body}>
               <h3><button onClick={() => setOpen(p)}>{p.title}</button></h3>
@@ -68,7 +73,7 @@ export default function Projects({ projects, icons }: { projects: Project[]; ico
             <p className={css.meta}>{[open.date, open.status].filter(Boolean).join(", ")}</p>
             <div className={css.big}><Clip p={open} /></div>
             {(open.details || open.summary).split(/\n\s*\n/).map((t) => <p key={t}>{t}</p>)}
-            {open.gallery.filter((g) => g.src).map((g) => <Shot key={g.src} g={g} />)}
+            <Gallery shots={open.gallery.filter((g) => g.src)} />
             {open.stack.length ? <ul className="tags" role="list">{open.stack.map((s) => <li key={s}>{icons[s] ? <Icon icon={icons[s]} size={14} /> : null}{s}</li>)}</ul> : null}
             {open.links.length ? <p className={css.links}>{open.links.map((l) => <a key={l.href} className="btn" href={l.href} {...(l.href.startsWith("/#") ? { onClick: () => dlg.current?.close() } : { target: "_blank", rel: "noopener" })}>{l.label}</a>)}</p> : null}
           </div>

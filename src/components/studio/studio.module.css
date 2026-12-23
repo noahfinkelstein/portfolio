@@ -36,3 +36,4 @@
 .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; } .shots > div { display: grid; gap: 0.4rem; align-content: start; } .shots img { width: 100%; height: 9rem; object-fit: cover; }
 .drop { width: 100%; min-height: 9rem; display: grid; place-items: center; text-align: center; }
 .more summary { cursor: pointer; font-weight: 600; } .more > label { margin-top: 1rem; }
+.tip { margin-bottom: 1.4rem; max-width: 46rem; }

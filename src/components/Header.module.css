@@ -9,6 +9,6 @@
 .switch span { position: absolute; left: 3px; top: 3px; width: 15px; height: 15px; background: #ffd76a; transition: transform 0.25s steps(5); }
 :global(html[data-theme="dark"]) .switch { background: #26346e; }
 :global(html[data-theme="dark"]) .switch span { transform: translateX(27px); background: linear-gradient(90deg, #26346e 33%, #f4f0dc 33%); }
-@media (max-width: 640px) { .nav a[href="/#experience"], .nav a[href="/#room"] { display: none; } }
+@media (max-width: 640px) { .nav a[href="/#experience"], .nav a[href="/#research"] { display: none; } }
 @media (max-width: 480px) { .nav { gap: 0.8rem; } .nav a { font-size: 0.72rem; letter-spacing: -0.03em; } .switch { width: 36px; } :global(html[data-theme="dark"]) .switch span { transform: translateX(15px); } }
 @media (min-width: 1500px) { .row { max-width: 100rem; } }

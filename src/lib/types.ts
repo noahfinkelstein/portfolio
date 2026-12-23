@@ -1,21 +1,21 @@
 export type Link = { label: string; href: string };
-export type Role = { date: string; role: string; org: string; href: string; place: string; logo: string; summary: string; bullets: string[]; stack: string[]; current: boolean; hidden: boolean };
+export type Role = { date: string; role: string; org: string; href: string; place: string; logo: string; summary: string; bullets: string[]; stack: string[]; current: boolean; hidden: boolean; image: string; imageAlt: string };
 export type Project = {
   id: string; title: string; date: string; status: string; summary: string; details: string; stack: string[]; links: Link[];
   image: string; video: string; imageAlt: string; featured: boolean; hidden: boolean;
-  group: string; /** `before` turns the picture into a before-and-after slider */ gallery: { src: string; before?: string; alt: string; caption: string }[];
+  /** Shown under Research instead of Projects */ research: boolean; chartKeys: string[]; chart: { label: string; a: string; b: string }[];
+  /** `before` turns the picture into a before-and-after slider */ gallery: { src: string; before?: string; alt: string; caption: string }[];
 };
-export const GROUPS = ["Built", "Research", "Class work"];
 export type SocialPost = { url: string; text: string; image: string; alt: string; video: boolean; hidden: boolean };
 export type School = { date: string; school: string; degree: string; note: string; logo: string; coursework: string[]; activities: string[] };
 export type Site = {
   name: string; tagline: string; description: string; email: string; links: Link[]; about: string[];
   photos: { src: string; alt: string; caption: string }[];
-  resume: string; languages: string; motto: string;
-  classes: { name: string; needs: string[] }[];
-  books: { title: string; author: string }[]; films: string[];
+  resume: string; motto: string;
+  classes: { code: string; name: string; needs: string[] }[];
+  books: { title: string; author: string; shelf: string; summary: string; link: string }[]; films: string[];
   experience: Role[]; projects: Project[]; education: School[]; skills: { label: string; items: string[] }[];
-  social: SocialPost[];
+  social: SocialPost[]; /** pull in new X posts when the site has an X key */ autoX: boolean;
   press: { outlet: string; title: string; date: string; url: string }[];
 };
 

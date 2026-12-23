@@ -1,4 +1,4 @@
-/* The rook's brain. A small engine of its own: 0x88 board, alpha-beta with a
+/* The chess engine behind the board. A small engine of its own: 0x88 board, alpha-beta with a
    table of positions already seen, captures searched until things are quiet,
    deepening until its time is up. chess.js keeps the rules on the page. */
 const [P, N, B, R, Q, K] = [1, 2, 3, 4, 5, 6], VAL = [0, 100, 320, 335, 500, 950, 0];
@@ -95,20 +95,23 @@ function search(d: number, a: number, b: number, ply: number): number {
 // First replies, so games don't all open the same way.
 const BOOK: Record<string, string[]> = { "": ["e2e4"], e4: ["e7e5", "c7c5", "e7e6", "c7c6"], d4: ["d7d5", "g8f6"], c4: ["e7e5", "g8f6"], Nf3: ["d7d5", "g8f6"], "e4 e5 Nf3": ["b8c6"], "e4 c5 Nf3": ["d7d6", "b8c6"], "e4 e6 d4": ["d7d5"], "e4 c6 d4": ["d7d5"], "d4 d5 c4": ["e7e6", "c7c6"], "d4 Nf6 c4": ["e7e6", "g7g6"] };
 
-self.onmessage = (e: MessageEvent<{ fen: string; line: string; seen: string[]; easy: boolean; id: number }>) => {
-  const { fen, line, seen, easy, id } = e.data, reply = (m: string, depth: number) => self.postMessage({ id, move: { from: m.slice(0, 2), to: m.slice(2, 4), promotion: "q" }, depth, nodes }), pick = BOOK[line];
+self.onmessage = (e: MessageEvent<{ fen: string; line: string; seen: string[]; elo: number; id: number }>) => {
+  const { fen, line, seen, elo, id } = e.data, reply = (m: string, depth: number) => self.postMessage({ id, move: { from: m.slice(0, 2), to: m.slice(2, 4), promotion: "q" }, depth, nodes }), pick = BOOK[line];
   if (pick) return void setTimeout(() => reply(pick[(Math.random() * pick.length) | 0], 0), 450);
   const been = new Map<string, number>(); for (const f of seen) { load(f); const k = `${h1},${h2}`; been.set(k, (been.get(k) ?? 0) + 1); }
-  load(fen); table = new Map(); nodes = 0; stop = performance.now() + (easy ? 200 : 1100);
+  load(fen); table = new Map(); nodes = 0; stop = performance.now() + (elo < 1800 ? 500 : 1100);
+  // A lower rating looks fewer moves ahead, judges positions less exactly, and now and then plays the first thing it sees.
+  const weak = Math.max(0, (2000 - elo) / 1600), deep = elo >= 2000 ? 24 : elo >= 1800 ? 5 : elo >= 1500 ? 4 : elo >= 1200 ? 3 : elo >= 800 ? 2 : 1, noise = 300 * weak ** 1.6, slip = 0.3 * weak ** 2.4;
   let list: [number, number][] = []; for (const m of sorted(gen(true))) { const u = make(m); if (u) { undo(m, u); list.push([m, 0]); } }
   let best = list[0][0], depth = 0;
   try {
-    for (let d = 1; d <= (easy ? 2 : 24); d++) {
+    for (let d = 1; d <= deep; d++) {
       let a = -1e6; const next: [number, number][] = [];
-      for (const [m] of list) { const u = make(m)!; const again = (been.get(`${h1},${h2}`) ?? 0) > 1; const v = again ? 0 : -search(d - 1, -1e6, easy ? 1e6 : -a + 1, 1); undo(m, u); next.push([m, v + (easy ? Math.random() * 130 : 0)]); if (v > a) a = v; }
+      for (const [m] of list) { const u = make(m)!; const again = (been.get(`${h1},${h2}`) ?? 0) > 1; const v = again ? 0 : -search(d - 1, -1e6, noise ? 1e6 : -a + 1, 1); undo(m, u); next.push([m, v]); if (v > a) a = v; }
       list = next.sort((x, y) => y[1] - x[1]); best = list[0][0]; depth = d; if (Math.abs(list[0][1]) > 9e4) break;
     }
   } catch (x) { if (x !== "late") throw x; }
+  if (noise && depth) { const top = list.map(([m, v]) => [m, Math.abs(v) > 9e4 ? v : v + (Math.random() - 0.5) * 2 * noise] as [number, number]).sort((x, y) => y[1] - x[1]); best = Math.random() < slip ? list[(Math.random() * list.length) | 0][0] : top[0][0]; }
   reply(name(best & 127) + name((best >> 7) & 127), depth);
 };
 export {};

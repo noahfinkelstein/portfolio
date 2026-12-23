@@ -117,7 +117,7 @@ export default function Hero({ children }: { children: React.ReactNode }) {
       <div className={`wrap ${css.copy}`}>{children}</div>
       <button ref={scope} className={css.spot} onClick={look} aria-pressed={figures} aria-label="Look through the telescope: show constellations"><span className={css.tip}>{figures ? "Hide constellations" : "What’s up tonight?"}</span></button>
       <button ref={bird} className={css.spot} onClick={beep} aria-label="Say hello to the robot">{says ? <span className={css.bubble} role="status">{says}</span> : null}</button>
-      <a ref={set} href="#chess" className={css.spot} aria-label="Chess set: play the robot"><span className={css.tip}>Play chess</span></a>
+      <a ref={set} href="#chess" className={css.spot} aria-label="Chess set: play Noah"><span className={css.tip}>Play me at chess</span></a>
       <div className={css.dock}>
         <div className={css.panel}>
           <div className={css.read} aria-live="off">
@@ -127,7 +127,7 @@ export default function Hero({ children }: { children: React.ReactNode }) {
           <input type="range" min={0} max={1439} step={5} className={css.range} aria-label="Time of day in Providence" aria-valuetext={ms ? clockText(ms) : undefined}
             value={ms ? minutesInProvidence(ms) : 720} onChange={(e) => { setMinutes(Number(e.target.value)); setMs(time()); }} />
           <div className={css.tools}>
-            {!clock.live ? <button className={css.mini} onClick={goLive}>Back to now</button> : <span className={css.hint}>Drag to change the hour</span>}
+            {!clock.live ? <button className={css.mini} onClick={goLive}>Back to now</button> : null}
             <button className={css.mini} onClick={() => { setPaused(false); st.current.drones = 0; }}>Launch drones</button>
             <button className={css.mini} onClick={() => setPaused((p) => !p)}>{paused ? "Play" : "Pause"}</button>
           </div>

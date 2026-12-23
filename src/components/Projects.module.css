@@ -12,7 +12,7 @@
 .card h3 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
 .card h3 button::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .meta { font-size: 0.88rem; color: var(--soft); margin-top: auto; }
-.dialog { margin: auto; padding: 6px; border: 0; background: none; color: var(--ink); width: min(50rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); }
+.dialog { margin: auto; padding: 6px; border: 0; background: none; color: var(--ink); width: min(58rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); }
 .dialog::backdrop { background: rgb(10 14 40 / 0.72); }
 .sheet { background: var(--panel); padding: clamp(1.2rem, 4vw, 2.2rem); display: grid; gap: 0.95rem; box-shadow: 0 -3px var(--line), 0 3px var(--line), -3px 0 var(--line), 3px 0 var(--line); }
 .sheet h2 { font: 800 1.6rem/1.2 var(--mono); padding-right: 5rem; }
@@ -21,13 +21,14 @@
 .big > * { width: 100%; height: auto; }
 .close { position: absolute; right: 2rem; top: 2rem; font: 600 0.85rem var(--mono); background: none; border: 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 0.25em; }
 .links { display: flex; gap: 1rem; flex-wrap: wrap; padding: 3px; }
-.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: end; gap: 0.6rem; flex-wrap: wrap; padding-top: 0.4rem; } .foot .meta { margin: 0; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 0.6rem; flex-wrap: wrap; padding-top: 0.4rem; } .foot .meta { margin: 0; }
 .stack { display: flex; gap: 0.55rem; color: var(--soft); } .card:hover .stack { color: var(--accent); }
 .card[data-small] h3 { font-size: 0.95rem; }
-.kinds { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 1.9rem; padding: 3px; }
-.kinds button { font: 600 0.88rem/1 var(--mono); padding: 0.7rem 0.85rem; background: var(--panel); border: 0; cursor: pointer; box-shadow: 0 -3px var(--line), 0 3px var(--line), -3px 0 var(--line), 3px 0 var(--line); } .kinds span { color: var(--soft); font-weight: 500; }
-.kinds button:hover { background: var(--sunk); } .kinds button[aria-pressed="true"] { background: var(--accent); color: var(--on); } .kinds button[aria-pressed="true"] span { color: inherit; }
 .shot > div { position: relative; border: 3px solid var(--line); overflow: hidden; } .shot img { width: 100%; } .shot figcaption { margin-top: 0.5rem; color: var(--soft); font-size: 0.95rem; }
 .before { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--at)) 0 0); }
 .shot i { position: absolute; top: 0; bottom: 0; left: calc(var(--at) - 2px); width: 4px; background: #fff; box-shadow: 0 0 0 2px #1b1e33; pointer-events: none; } .shot i::after { content: ""; position: absolute; left: -12px; top: calc(50% - 14px); width: 28px; height: 28px; background: var(--accent); box-shadow: 0 0 0 3px #1b1e33; }
 .shot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; } .shot > div:focus-within { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.gallery { display: grid; gap: 1.2rem; } .gallery:empty { display: none; } .phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } @media (max-width: 620px) { .phones { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; overflow-x: auto; padding-bottom: 0.5rem; } }
+.card .media > img, .card .media > video { transition: transform 0.4s steps(8); } .card:hover .media > img, .card:hover .media > video { transform: scale(1.05); }
+.card[data-tall] .media { aspect-ratio: 16 / 9; }

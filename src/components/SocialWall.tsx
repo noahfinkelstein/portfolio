@@ -10,7 +10,7 @@ import css from "./SocialWall.module.css";
 function Live({ s, p }: { s: Social; p: SocialPost }) {
   // LinkedIn never says how tall a post is, so short ones without a picture or a cut get a guess.
   const short = s.site === "LinkedIn" && !p.image && !p.text.includes("…") ? 235 + Math.ceil(p.text.length / 30) * 21 : 560;
-  const ref = useRef<HTMLIFrameElement>(null), [h, setH] = useState(s.site === "X" ? 480 : short);
+  const ref = useRef<HTMLIFrameElement>(null), [h, setH] = useState(s.site === "X" ? 480 : s.site === "Instagram" ? 640 : short);
   const [src] = useState(() => (s.site === "X" ? `${s.embed}&theme=${document.documentElement.dataset.theme === "dark" ? "dark" : "light"}` : s.embed));
   useEffect(() => {
     // X tells us how tall its post is.
@@ -40,8 +40,10 @@ function Note({ p, s, i, icon }: { p: SocialPost; s: Social; i: number; icon?: I
   );
 }
 export default function SocialWall({ posts, icons }: { posts: SocialPost[]; icons: Record<string, I> }) {
-  const all = posts.flatMap((p) => { const s = p.hidden ? null : parseSocial(p.url); return s ? [{ p, s }] : []; });
+  const [n, setN] = useState(9);
+  const every = posts.flatMap((p) => { const s = p.hidden ? null : parseSocial(p.url); return s ? [{ p, s }] : []; });
+  const all = every.slice(0, n);
   // Each post goes to the column that is shortest so far, by a rough guess at its height.
   const tall = [0, 0, 0], col = all.map(({ p }) => { const c = tall.indexOf(Math.min(...tall)); tall[c] += 130 + Math.ceil(p.text.length / 33) * 27 + (p.image ? 190 : 0); return c; });
-  return <div className={css.wall}>{[0, 1, 2].map((c) => <ul key={c} role="list" className={css.col}>{all.map((x, i) => (col[i] === c ? <Note key={x.p.url} {...x} i={i} icon={icons[x.s.site]} /> : null))}</ul>)}</div>;
+  return <><div className={css.wall}>{[0, 1, 2].map((c) => <ul key={c} role="list" className={css.col}>{all.map((x, i) => (col[i] === c ? <Note key={x.p.url} {...x} i={i} icon={icons[x.s.site]} /> : null))}</ul>)}</div>{every.length > n ? <p className={css.more}><button className="btn" onClick={() => setN(n + 9)}>Show more</button></p> : null}</>;
 }

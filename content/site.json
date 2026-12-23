@@ -17,6 +17,10 @@
       "href": "https://x.com/n0ahfinkelstein"
     },
     {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/nbfink617/"
+    },
+    {
       "label": "Hugging Face",
       "href": "https://huggingface.co/noahfinkelstein"
     },
@@ -42,7 +46,9 @@
       "stack": [],
       "current": false,
       "hidden": false,
-      "logo": "/logos/gdms.webp"
+      "logo": "/logos/gdms.webp",
+      "image": "",
+      "imageAlt": ""
     },
     {
       "date": "Nov 2026 – now",
@@ -55,7 +61,9 @@
       "stack": [],
       "current": true,
       "hidden": false,
-      "logo": "/logos/totem.webp"
+      "logo": "/logos/totem.webp",
+      "image": "",
+      "imageAlt": ""
     },
     {
       "date": "Aug 2026 – now",
@@ -70,7 +78,9 @@
       "stack": [],
       "current": true,
       "hidden": false,
-      "logo": "/logos/openai.webp"
+      "logo": "/logos/openai.webp",
+      "image": "",
+      "imageAlt": ""
     },
     {
       "date": "Jun 2026 – now",
@@ -94,7 +104,9 @@
       ],
       "current": true,
       "hidden": false,
-      "logo": "/logos/coursetrees.svg"
+      "logo": "/logos/coursetrees.svg",
+      "image": "",
+      "imageAlt": ""
     },
     {
       "date": "Jun–Aug 2026",
@@ -114,13 +126,15 @@
       ],
       "current": false,
       "hidden": false,
-      "logo": "/logos/mgh.webp"
+      "logo": "/logos/mgh.webp",
+      "image": "",
+      "imageAlt": ""
     },
     {
       "date": "Nov 2024 – May 2026",
       "role": "Deep Learning Researcher",
       "org": "Prism",
-      "href": "",
+      "href": "https://www.linkedin.com/company/prism-filtr/",
       "place": "Providence, RI",
       "summary": "Physics-informed neural networks for how particles move through dense polymer membranes.",
       "bullets": [
@@ -134,7 +148,9 @@
       ],
       "current": false,
       "hidden": false,
-      "logo": "/logos/prism.svg"
+      "logo": "/logos/prism.svg",
+      "image": "",
+      "imageAlt": ""
     },
     {
       "date": "May–Aug 2025",
@@ -151,13 +167,15 @@
       ],
       "current": false,
       "hidden": false,
-      "logo": "/logos/biotech.svg"
+      "logo": "/logos/biotech.svg",
+      "image": "",
+      "imageAlt": ""
     },
     {
       "date": "Jan 2022 – May 2024",
       "role": "Events Coordinator, MHSCL Committee Member, Advisor",
       "org": "Massachusetts High School Chess League",
-      "href": "",
+      "href": "https://www.mhscl.org/",
       "place": "Boston, MA",
       "summary": "Co-founded a student-run league of 200+ players across 25+ high schools.",
       "bullets": [
@@ -166,7 +184,9 @@
       "stack": [],
       "current": false,
       "hidden": false,
-      "logo": "/logos/chess.svg"
+      "logo": "/logos/chess.svg",
+      "image": "/images/mhscl-2023.webp",
+      "imageAlt": "Twelve players from the 2023 league season standing behind three chess boards"
     }
   ],
   "projects": [
@@ -191,6 +211,10 @@
         {
           "label": "coursetrees.com",
           "href": "https://coursetrees.com"
+        },
+        {
+          "label": "App Store",
+          "href": "https://apps.apple.com/us/app/id6801833465"
         }
       ],
       "image": "/projects/coursetrees/hero-graph-poster.webp",
@@ -198,14 +222,41 @@
       "imageAlt": "The CourseTrees map of Brown's courses: colour-coded course nodes joined by prerequisite arrows, clustered by department.",
       "featured": true,
       "hidden": false,
-      "group": "Built",
-      "gallery": []
+      "gallery": [
+        {
+          "src": "/projects/coursetrees/app-map.webp",
+          "before": "",
+          "alt": "The CourseTrees iOS app showing Brown’s courses as a map",
+          "caption": ""
+        },
+        {
+          "src": "/projects/coursetrees/app-course.webp",
+          "before": "",
+          "alt": "A course page in the app with sections and professors",
+          "caption": ""
+        },
+        {
+          "src": "/projects/coursetrees/app-planner.webp",
+          "before": "",
+          "alt": "The planner with six courses added",
+          "caption": ""
+        },
+        {
+          "src": "/projects/coursetrees/app-cam.webp",
+          "before": "",
+          "alt": "Cam, the advising agent, laying out what CSCI 0200 leads to",
+          "caption": ""
+        }
+      ],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
     },
     {
       "id": "brunonia",
       "title": "Brunonia Simulator",
       "date": "Dec 2026",
-      "status": "Computer vision final project",
+      "status": "Playable",
       "summary": "Walk, run or fly around Brown in your browser. About 3,100 buildings from lidar, 3D tiles, street photos and phone video.",
       "details": "A playable copy of College Hill, built with a partner as the final project for computer vision. It lines up five kinds of source data in one coordinate frame: Google 3D Tiles, USGS lidar, OpenStreetMap, Street View and our own phone video. Google’s heights and the lidar’s disagreed by 30.70 metres, a number we measured across 14,684 ground cells before anything would sit on the ground properly.\n\nTo improve it we fixed 87 cameras around campus, scored every render for realism, repaired the worst problems and scored again. Over four rounds the average went from 3.30 to 5.26 out of 10 and severe defects fell from 67 to 9. Drag the slider to see the first round against the last. There is also a separate pipeline that turns handheld video into 3D Gaussian splats.",
       "stack": [
@@ -218,14 +269,17 @@
         {
           "label": "Play it",
           "href": "https://noahfinkelstein.github.io/brunonia/"
+        },
+        {
+          "label": "Video",
+          "href": "https://x.com/n0ahfinkelstein/status/2131974891452891513"
         }
       ],
-      "image": "/projects/brunonia/menu.webp",
+      "image": "/projects/brunonia/hero.webp",
       "video": "",
-      "imageAlt": "The Brunonia Simulator start menu over Wriston Quadrangle, with free roam, character and settings.",
+      "imageAlt": "A render of Brown’s Van Wickle Gates from inside campus",
       "featured": true,
       "hidden": false,
-      "group": "Class work",
       "gallery": [
         {
           "before": "/projects/brunonia/wriston-before.webp",
@@ -245,7 +299,10 @@
           "alt": "Render of the front of Manning Hall",
           "caption": "Manning Hall, round 0 and round 4"
         }
-      ]
+      ],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
     },
     {
       "id": "brownsync",
@@ -276,35 +333,16 @@
       "imageAlt": "BrownSync's 3D map of College Hill, with buildings that have classes in session lit up and a feed of upcoming events beside it.",
       "featured": true,
       "hidden": false,
-      "group": "Built",
-      "gallery": []
-    },
-    {
-      "image": "",
-      "video": "",
-      "imageAlt": "",
-      "featured": true,
-      "hidden": false,
-      "links": [],
       "gallery": [],
-      "id": "modality-order",
-      "group": "Research",
-      "title": "Does order matter to a model that sees?",
-      "date": "Fall 2026",
-      "status": "Deep learning, team of four",
-      "summary": "Show a vision-language model the picture before the question and it gets 58% right. Swap the two and it gets 47%.",
-      "details": "The same picture and the same question, in a different order, should get the same answer. We tested that on two sizes of Qwen2.5-VL with 1,000 MathVista problems and 2,017 from ScienceQA. With the image first, the 3B model scored 58.3%. With the text first it scored 46.7%. The 7B model lost 5.8 points and ScienceQA lost 7.6. Adding harmless newlines changed nothing, so it really is the order, and asking for step-by-step reasoning closed about 60% of the gap.\n\nThe disagreement turns out to be useful. If the model answers only when at least two of three other orderings agree with it, it answers 666 of the 1,000 questions at 73.4%, against 60.4% when you pick by the model’s own confidence. It did not beat simply sampling the model several times, which we also report.",
-      "stack": [
-        "Python",
-        "PyTorch",
-        "Hugging Face"
-      ]
+      "research": false,
+      "chart": [],
+      "chartKeys": []
     },
     {
       "id": "finkos",
       "title": "FinkOS",
       "date": "Fall 2026",
-      "status": "Operating systems course",
+      "status": "Raspberry Pi 3",
       "summary": "An operating system for the Raspberry Pi 3, with virtual memory, a file system and a desktop that runs TinyBASIC.",
       "details": "A kernel in C and assembly for the Raspberry Pi 3, built up over a semester in Brown’s operating systems course and tested in QEMU. It has virtual memory, system calls, its own on-disk file system and a tiling desktop. The picture is the real thing: a FinkOS terminal, TinyBASIC, a clock and a drawing program running side by side.\n\nThe file system uses 1 KiB blocks. I started with 512 bytes to keep latency and wasted space down, but throughput dropped too far, so I doubled it. Each inode has ten direct pointers, one indirect and one double indirect.",
       "stack": [
@@ -317,28 +355,39 @@
       "imageAlt": "The FinkOS desktop: a terminal, TinyBASIC, an analogue clock and a drawing window tiled on one screen.",
       "featured": true,
       "hidden": false,
-      "group": "Class work",
-      "gallery": []
+      "gallery": [],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
     },
     {
-      "id": "betago",
-      "title": "BetaGo",
-      "date": "Fall 2025",
-      "status": "Artificial intelligence project",
-      "summary": "A 9×9 Go agent. Depth-3 alpha-beta with a small learned value network beat a greedy baseline 293 games out of 300.",
-      "details": "A Go/Baduk agent for the 9×9 board, written to compare greedy, minimax, alpha-beta, iterative deepening, and Monte Carlo tree search under a fixed per-move time budget. The winner was not the interesting-sounding one: alpha-beta at depth 3, with a small learned value network standing in for the stone-count heuristic, won 293/300 games against the greedy baseline and 99/100 against depth-2 alpha-beta in project evaluations, while MCTS never beat alpha-beta at any depth I tried.",
+      "id": "cupid-on-thayer",
+      "title": "Cupid On Thayer",
+      "date": "",
+      "status": "Web app",
+      "summary": "Matchmaking for Brown students: one match a week, no swiping. 65 signups.",
+      "details": "A matchmaking site for Brown students, with 65 signups. You answer a long questionnaire once, and every Sunday everyone gets one person at the same time. If you both say yes, you can talk. There are no paywalls, no scrolling, and a pass is never shown to the other person.",
       "stack": [
-        "Python",
-        "PyTorch"
+        "TypeScript",
+        "MySQL"
       ],
       "links": [],
-      "image": "",
+      "image": "/projects/cupid/home.webp",
       "video": "",
-      "imageAlt": "",
+      "imageAlt": "The Cupid On Thayer home page, with a winking bear and a pink College Hill skyline",
       "featured": true,
       "hidden": false,
-      "group": "Class work",
-      "gallery": []
+      "gallery": [
+        {
+          "src": "/projects/cupid/match.webp",
+          "before": "",
+          "alt": "A sample match: Sam, 87% compatible, with three things in common",
+          "caption": ""
+        }
+      ],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
     },
     {
       "id": "brown3d",
@@ -364,115 +413,10 @@
       "imageAlt": "An aerial view in brown3d over Brown's Main Green, with extruded brick buildings running to the horizon.",
       "featured": true,
       "hidden": false,
-      "group": "Built",
-      "gallery": []
-    },
-    {
-      "id": "kvstore",
-      "title": "Distributed key-value store",
-      "date": "Spring 2026",
-      "status": "Computer systems project",
-      "summary": "A sharded key-value store with dynamic key-range routing and lock ordering that rules out deadlock.",
-      "details": "A sharded key-value store in C and C++ with dynamic key-range routing: a shard controller assigns key ranges to servers, and a client routes each operation to whichever server currently owns that key. There is one reader-writer lock per hash bucket, and multi-key operations sort and deduplicate their bucket indices before taking any of them, so two concurrent MultiPuts cannot deadlock against each other.",
-      "stack": [
-        "C",
-        "C++"
-      ],
-      "links": [],
-      "image": "/projects/kvstore/poster-control-plane.webp",
-      "video": "/projects/kvstore/loop-control-plane.mp4",
-      "imageAlt": "Terminal panes for the shard controller, a client and three servers, showing key ranges being moved between servers.",
-      "featured": true,
-      "hidden": false,
-      "group": "Class work",
-      "gallery": []
-    },
-    {
-      "image": "",
-      "video": "",
-      "imageAlt": "",
-      "featured": false,
-      "hidden": false,
-      "links": [],
       "gallery": [],
-      "id": "long-covid-index",
-      "group": "Research",
-      "title": "Where to draw the line on Long COVID",
-      "date": "Summer 2026",
-      "status": "Mass General Hospital, NIH RECOVER",
-      "summary": "A simulation study of the score that decides who counts as having Long COVID.",
-      "details": "NIH RECOVER uses a symptom score, the Long COVID Research Index, to identify who has Long COVID. Move the cutoff and you change who gets counted. In the Biostatistics Research Group at Massachusetts General Hospital I built a simulation study that compares candidate cutoffs using k-means clustering with LASSO regularization, and presented it to the senior statisticians.\n\nI also ran the simulations in parallel and moved parts of the R pipeline to Python, which took the data generation step from 12 hours to 3. The animation uses made-up points, not patient data.",
-      "stack": [
-        "R",
-        "Python",
-        "scikit-learn"
-      ]
-    },
-    {
-      "image": "",
-      "video": "",
-      "imageAlt": "",
-      "featured": false,
-      "hidden": false,
-      "links": [],
-      "gallery": [],
-      "id": "membranes",
-      "group": "Research",
-      "title": "Particles in crowded membranes",
-      "date": "2024–2026",
-      "status": "Prism, with Harvard’s Weitz Lab",
-      "summary": "Neural networks that have to obey the physics, used to model particles squeezing through dense polymer.",
-      "details": "How does a particle get through a dense polymer membrane? At Prism I modeled it three ways: Brownian motion, Monte Carlo simulation, and physics-informed neural networks, which are trained to satisfy the transport equations as well as fit the data. I also worked with Brown Engineering and Harvard’s Weitz Lab on computational methods for centrifugal particle filtration.",
-      "stack": [
-        "Python",
-        "PyTorch",
-        "PINNs"
-      ]
-    },
-    {
-      "image": "",
-      "video": "",
-      "imageAlt": "",
-      "featured": false,
-      "hidden": false,
-      "links": [
-        {
-          "label": "Try it",
-          "href": "/#knight"
-        }
-      ],
-      "gallery": [],
-      "id": "knights-tour",
-      "group": "Built",
-      "title": "Knight’s Tour cipher",
-      "date": "Dec 2026",
-      "status": "Try it on this page",
-      "summary": "A chess knight visits every square of a picture once and leaves noise behind it. The right key walks it back.",
-      "details": "A knight can visit every square of a chessboard exactly once. There are a huge number of ways to do it, so a tour can act as a key: use a password to pick one, then move the tiles of a picture along it. This demo uses 16 by 16 boards, once for the tiles and again for the pixels inside each tile, for three rounds, then masks the colours.\n\nIt is a toy. It shows the idea well, but use real encryption for real secrets.",
-      "stack": [
-        "TypeScript"
-      ]
-    },
-    {
-      "image": "",
-      "video": "",
-      "imageAlt": "",
-      "featured": false,
-      "hidden": false,
-      "links": [],
-      "gallery": [],
-      "id": "textworld",
-      "group": "Class work",
-      "title": "Teaching a model to play text adventures",
-      "date": "Fall 2026",
-      "status": "Deep learning project",
-      "summary": "A small language model learned to finish text games: 15% of the time out of the box, 80% after training.",
-      "details": "In a text adventure you read a room and type what to do. The base model finished 15% of games. After supervised fine-tuning on good playthroughs it finished 65%, and reinforcement learning on top of that took it to 80%. Reinforcement learning alone did no better than the base model: it never won often enough to learn from winning.",
-      "stack": [
-        "Python",
-        "PyTorch",
-        "Hugging Face"
-      ]
+      "research": false,
+      "chart": [],
+      "chartKeys": []
     },
     {
       "id": "resumearena",
@@ -496,13 +440,59 @@
           "href": "https://github.com/noahfinkelstein/resumearena"
         }
       ],
+      "image": "/projects/resumearena.webp",
+      "video": "",
+      "imageAlt": "The ResumeArena home page, headed: Where resumes are rated, not reviewed.",
+      "featured": true,
+      "hidden": false,
+      "gallery": [],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
+    },
+    {
+      "id": "kvstore",
+      "title": "Distributed key-value store",
+      "date": "Spring 2026",
+      "status": "",
+      "summary": "A sharded key-value store with dynamic key-range routing and lock ordering that rules out deadlock.",
+      "details": "A sharded key-value store in C and C++ with dynamic key-range routing: a shard controller assigns key ranges to servers, and a client routes each operation to whichever server currently owns that key. There is one reader-writer lock per hash bucket, and multi-key operations sort and deduplicate their bucket indices before taking any of them, so two concurrent MultiPuts cannot deadlock against each other.",
+      "stack": [
+        "C",
+        "C++"
+      ],
+      "links": [],
+      "image": "/projects/kvstore/poster-control-plane.webp",
+      "video": "/projects/kvstore/loop-control-plane.mp4",
+      "imageAlt": "Terminal panes for the shard controller, a client and three servers, showing key ranges being moved between servers.",
+      "featured": true,
+      "hidden": false,
+      "gallery": [],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
+    },
+    {
+      "id": "betago",
+      "title": "BetaGo",
+      "date": "Fall 2025",
+      "status": "",
+      "summary": "A 9×9 Go agent. Depth-3 alpha-beta with a small learned value network beat a greedy baseline 293 games out of 300.",
+      "details": "A Go/Baduk agent for the 9×9 board, written to compare greedy, minimax, alpha-beta, iterative deepening, and Monte Carlo tree search under a fixed per-move time budget. The winner was not the interesting-sounding one: alpha-beta at depth 3, with a small learned value network standing in for the stone-count heuristic, won 293/300 games against the greedy baseline and 99/100 against depth-2 alpha-beta in project evaluations, while MCTS never beat alpha-beta at any depth I tried.",
+      "stack": [
+        "Python",
+        "PyTorch"
+      ],
+      "links": [],
       "image": "",
       "video": "",
       "imageAlt": "",
-      "featured": false,
+      "featured": true,
       "hidden": false,
-      "group": "Built",
-      "gallery": []
+      "gallery": [],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
     },
     {
       "image": "",
@@ -512,18 +502,48 @@
       "hidden": false,
       "links": [],
       "gallery": [],
-      "id": "beras",
-      "group": "Class work",
-      "title": "A neural network library, from the gradients up",
+      "id": "textworld",
+      "title": "Teaching a model to play text adventures",
       "date": "Fall 2026",
-      "status": "Deep learning coursework",
-      "summary": "Layers, losses, optimizers and the gradient tape that ties them together. Later, the same for Llama’s attention.",
-      "details": "Deep learning at Brown starts by taking the library away. I wrote the pieces myself: a gradient tape that records operations and replays them backwards, then layers, losses and optimizers on top of it. Later assignments did the same for convolutions, diffusion denoising, and the parts of a Llama model: attention, rotary position embeddings, the optimizer and a classifier. The code stays private because the course reuses the assignments.",
+      "status": "",
+      "summary": "A small language model learned to win text games: 1 in 10 before training, 8 in 10 after.",
+      "details": "In a text adventure you read a room and type what to do. Out of the box the model solved 1 game in 10 and mostly walked in circles between the same few rooms. After supervised fine-tuning on good playthroughs it solved 6, and reinforcement learning on top of that took it to 8 without losing any. Reinforcement learning alone did no better than the base model.",
       "stack": [
         "Python",
-        "NumPy",
-        "PyTorch"
-      ]
+        "PyTorch",
+        "Hugging Face"
+      ],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
+    },
+    {
+      "id": "ops-deck",
+      "title": "Ops Deck",
+      "date": "Jul–Aug 2026",
+      "status": "Open source",
+      "summary": "A local dashboard for watching several coding agents at once.",
+      "details": "A local dashboard for watching several coding agents at once. It tails the transcript files Claude Code, Codex, and Cursor each write to disk, merges them into one event stream, and pushes that to a React UI over server-sent events. Its doctor command reports ok, unverified, or blocked, and never rounds unverified up to ok.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Node"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/noahfinkelstein/ops_deck"
+        }
+      ],
+      "image": "/projects/ops-deck.webp",
+      "video": "",
+      "imageAlt": "Ops Deck running on demo data: a graph of six coding agents and the work passing between them",
+      "featured": false,
+      "hidden": false,
+      "gallery": [],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
     },
     {
       "id": "sopranos-cli",
@@ -547,19 +567,48 @@
       "imageAlt": "A terminal running sopranos: a grayscale half-block portrait of Tony Soprano above one of his quotes.",
       "featured": false,
       "hidden": false,
-      "group": "Built",
-      "gallery": []
+      "gallery": [],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
     },
     {
-      "id": "cupid-on-thayer",
-      "title": "Cupid On Thayer",
-      "date": "",
-      "status": "Web app",
-      "summary": "A matchmaking site for Brown students, with 65 signups.",
-      "details": "A matchmaking site for Brown University students, with 65 signups.",
+      "id": "warm-path",
+      "title": "Warm Path",
+      "date": "Jul 2026",
+      "status": "Open source",
+      "summary": "Pulls job postings from six applicant-tracking APIs into one ranked, local, read-only list.",
+      "details": "Pulls postings from six applicant-tracking APIs across 350 companies into a local SQLite database, deduplicates them, and ranks them by keyword fit. A test suite fails the build if any connector grows a method that could log in or submit an application, so the pipeline can only ever read.",
       "stack": [
-        "TypeScript",
-        "MySQL"
+        "Python",
+        "SQLite"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/noahfinkelstein/jobscraper"
+        }
+      ],
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": false,
+      "hidden": false,
+      "gallery": [],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
+    },
+    {
+      "id": "othello",
+      "title": "Othello",
+      "date": "Dec 2024",
+      "status": "",
+      "research": false,
+      "summary": "Play a friend, play the computer, or watch two computers play each other. It thinks ahead with minimax.",
+      "details": "The board game Othello in Java, for any mix of human and computer players. The computer looks ahead with minimax, further at each difficulty level, and scores positions with a table of how much every square is worth: corners are precious, and the squares next to them are traps. Legal moves are found by recursively looking for lines of pieces that can be sandwiched.",
+      "stack": [
+        "Java"
       ],
       "links": [],
       "image": "",
@@ -567,8 +616,9 @@
       "imageAlt": "",
       "featured": false,
       "hidden": false,
-      "group": "Built",
-      "gallery": []
+      "gallery": [],
+      "chart": [],
+      "chartKeys": []
     },
     {
       "id": "campus-clash",
@@ -589,49 +639,136 @@
       "imageAlt": "",
       "featured": false,
       "hidden": false,
-      "group": "Built",
-      "gallery": []
+      "gallery": [],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
     },
     {
-      "id": "ops-deck",
-      "title": "Ops Deck",
-      "date": "Jul–Aug 2026",
-      "status": "Private",
-      "summary": "A local dashboard for watching several coding agents at once.",
-      "details": "A local dashboard for watching several coding agents at once. It tails the transcript files Claude Code, Codex, and Cursor each write to disk, merges them into one event stream, and pushes that to a React UI over server-sent events. Its doctor command reports ok, unverified, or blocked, and never rounds unverified up to ok.",
-      "stack": [
-        "TypeScript",
-        "React",
-        "Node"
-      ],
-      "links": [],
       "image": "",
       "video": "",
       "imageAlt": "",
       "featured": false,
       "hidden": false,
-      "group": "Built",
-      "gallery": []
-    },
-    {
-      "id": "warm-path",
-      "title": "Warm Path",
-      "date": "Jul 2026",
-      "status": "Private",
-      "summary": "Pulls job postings from six applicant-tracking APIs into one ranked, local, read-only list.",
-      "details": "Pulls postings from six applicant-tracking APIs across 350 companies into a local SQLite database, deduplicates them, and ranks them by keyword fit. A test suite fails the build if any connector grows a method that could log in or submit an application, so the pipeline can only ever read.",
+      "links": [],
+      "gallery": [],
+      "id": "beras",
+      "title": "A neural network library, from the gradients up",
+      "date": "Fall 2026",
+      "status": "",
+      "summary": "Layers, losses, optimizers and the gradient tape that ties them together. Later, the same for Llama’s attention.",
+      "details": "Deep learning at Brown starts by taking the library away. I wrote the pieces myself: a gradient tape that records operations and replays them backwards, then layers, losses and optimizers on top of it. Later assignments did the same for convolutions, diffusion denoising, and the parts of a Llama model: attention, rotary position embeddings, the optimizer and a classifier. The code stays private because the course reuses the assignments.",
       "stack": [
         "Python",
-        "SQLite"
+        "NumPy",
+        "PyTorch"
       ],
+      "research": false,
+      "chart": [],
+      "chartKeys": []
+    },
+    {
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": true,
+      "hidden": false,
       "links": [],
+      "gallery": [],
+      "id": "modality-order",
+      "title": "Does order matter to a model that sees?",
+      "date": "Fall 2026",
+      "status": "Team of four",
+      "summary": "Show a vision-language model the picture before the question and it gets 58% right. Swap the two and it gets 47%.",
+      "details": "The same picture and the same question, in a different order, should get the same answer. We tested that on two sizes of Qwen2.5-VL with 1,000 MathVista problems and 2,017 from ScienceQA. With the image first, the 3B model scored 58.3%. With the text first it scored 46.7%. The 7B model lost 5.8 points and ScienceQA lost 7.6. Adding harmless newlines changed nothing, so it really is the order, and asking for step-by-step reasoning closed about 60% of the gap.\n\nThe disagreement turns out to be useful. If the model answers only when at least two of three other orderings agree with it, it answers 666 of the 1,000 questions at 73.4%, against 60.4% when you pick by the model’s own confidence. It did not beat simply sampling the model several times, which we also report.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Hugging Face"
+      ],
+      "research": true,
+      "chart": [
+        {
+          "label": "Comparison",
+          "a": "94.1",
+          "b": "68.2"
+        },
+        {
+          "label": "Finding extremes",
+          "a": "71.3",
+          "b": "46.7"
+        },
+        {
+          "label": "Arithmetic",
+          "a": "63.6",
+          "b": "44.1"
+        },
+        {
+          "label": "Counting",
+          "a": "63.5",
+          "b": "43.5"
+        },
+        {
+          "label": "Algebra",
+          "a": "54.5",
+          "b": "54.5"
+        },
+        {
+          "label": "Geometry sums",
+          "a": "47.8",
+          "b": "39.1"
+        }
+      ],
+      "chartKeys": [
+        "Image first",
+        "Question first"
+      ]
+    },
+    {
       "image": "",
       "video": "",
       "imageAlt": "",
       "featured": false,
       "hidden": false,
-      "group": "Built",
-      "gallery": []
+      "links": [],
+      "gallery": [],
+      "id": "long-covid-index",
+      "title": "Where to draw the line on Long COVID",
+      "date": "Summer 2026",
+      "status": "Mass General Hospital, NIH RECOVER",
+      "summary": "A simulation study of the score that decides who counts as having Long COVID.",
+      "details": "NIH RECOVER uses a symptom score, the Long COVID Research Index, to identify who has Long COVID. Move the cutoff and you change who gets counted. In the Biostatistics Research Group at Massachusetts General Hospital I built a simulation study that compares candidate cutoffs using k-means clustering with LASSO regularization, and presented it to the senior statisticians.\n\nI also ran the simulations in parallel and moved parts of the R pipeline to Python, which took the data generation step from 12 hours to 3. The animation uses made-up points, not patient data.",
+      "stack": [
+        "R",
+        "Python",
+        "scikit-learn"
+      ],
+      "research": true,
+      "chart": [],
+      "chartKeys": []
+    },
+    {
+      "image": "",
+      "video": "",
+      "imageAlt": "",
+      "featured": false,
+      "hidden": false,
+      "links": [],
+      "gallery": [],
+      "id": "membranes",
+      "title": "Particles in crowded membranes",
+      "date": "2024–2026",
+      "status": "Prism, with Harvard’s Weitz Lab",
+      "summary": "Neural networks that have to obey the physics, used to model particles squeezing through dense polymer.",
+      "details": "How does a particle get through a dense polymer membrane? At Prism I modeled it three ways: Brownian motion, Monte Carlo simulation, and physics-informed neural networks, which are trained to satisfy the transport equations as well as fit the data. I also worked with Brown Engineering and Harvard’s Weitz Lab on computational methods for centrifugal particle filtration.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "PINNs"
+      ],
+      "research": true,
+      "chart": [],
+      "chartKeys": []
     }
   ],
   "education": [
@@ -700,154 +837,820 @@
   "press": [],
   "photos": [
     {
-      "src": "/images/photos/thumbs_up.webp",
-      "alt": "Noah on a mountain summit, both arms up",
-      "caption": "The summit"
+      "src": "/images/photos/shelf.webp",
+      "alt": "Noah next to a tall bookshelf packed with novels, philosophy and math",
+      "caption": ""
     },
     {
-      "src": "/images/photos/workshop.webp",
-      "alt": "Noah giving a thumbs up at the podium of an OpenAI workshop at Brown",
-      "caption": "First OpenAI workshop"
+      "src": "/images/photos/tunnel.webp",
+      "alt": "Noah standing in the middle of a long empty road tunnel",
+      "caption": ""
+    },
+    {
+      "src": "/images/photos/ireland.webp",
+      "alt": "Noah on a walking path in Ireland, hills behind him",
+      "caption": ""
+    },
+    {
+      "src": "/images/photos/spring.webp",
+      "alt": "Noah and two friends on campus under trees in bloom",
+      "caption": ""
+    },
+    {
+      "src": "/images/photos/thumbs_up.webp",
+      "alt": "Noah on a mountain summit, both arms up",
+      "caption": ""
+    },
+    {
+      "src": "/images/photos/dog.webp",
+      "alt": "A springer spaniel sitting behind a laptop open to CourseTrees",
+      "caption": ""
+    },
+    {
+      "src": "/images/photos/nelson.webp",
+      "alt": "Noah beside a Nelson Center for Entrepreneurship banner at Brown",
+      "caption": ""
+    },
+    {
+      "src": "/images/photos/lunch.webp",
+      "alt": "Noah and two friends at a restaurant table",
+      "caption": ""
     },
     {
       "src": "/images/photos/bruno.webp",
       "alt": "Noah with Brown’s bear mascot on the Main Green",
-      "caption": "Me and Bruno"
+      "caption": ""
+    },
+    {
+      "src": "/images/photos/dublin.webp",
+      "alt": "Noah in a flat cap in the Trinity College Dublin bookshop",
+      "caption": ""
     },
     {
       "src": "/images/photos/snow_couch.webp",
       "alt": "Noah sitting on a couch carved out of snow",
-      "caption": "A couch made of snow"
+      "caption": ""
     },
     {
-      "src": "/images/photos/graduation.webp",
-      "alt": "Noah in a cap and gown on a school field",
-      "caption": "Graduation"
+      "src": "/images/photos/woods.webp",
+      "alt": "Noah and a friend in the woods by a lake",
+      "caption": ""
+    },
+    {
+      "src": "/images/photos/walk.webp",
+      "alt": "Noah and a friend walking, both in maroon",
+      "caption": ""
     },
     {
       "src": "/images/photos/farm.webp",
       "alt": "Noah at a picnic table with two full plates of barbecue",
-      "caption": "Two plates"
+      "caption": ""
+    },
+    {
+      "src": "/images/photos/graduation.webp",
+      "alt": "Noah in a cap and gown",
+      "caption": ""
     }
   ],
   "resume": "/NoahFinkelstein_Resume.pdf",
-  "languages": "English, German, Spanish and Latin",
   "motto": "Sic itur ad astra",
   "classes": [
     {
-      "name": "Data Structures & Algorithms",
+      "code": "CSCI 0150",
+      "name": "Object-Oriented Programming",
       "needs": []
     },
     {
+      "code": "CSCI 0200",
+      "name": "Data Structures and Algorithms",
+      "needs": [
+        "CSCI 0150"
+      ]
+    },
+    {
+      "code": "CSCI 0300",
       "name": "Computer Systems",
       "needs": [
-        "Data Structures & Algorithms"
+        "CSCI 0200"
       ]
     },
     {
+      "code": "CSCI 0410",
+      "name": "Foundations of Artificial Intelligence",
+      "needs": [
+        "CSCI 0200"
+      ]
+    },
+    {
+      "code": "CSCI 1420",
+      "name": "Machine Learning",
+      "needs": [
+        "CSCI 0200",
+        "MATH 0540",
+        "APMA 1655"
+      ]
+    },
+    {
+      "code": "CSCI 1430",
+      "name": "Computer Vision",
+      "needs": [
+        "CSCI 0200",
+        "MATH 0540"
+      ]
+    },
+    {
+      "code": "CSCI 1515",
+      "name": "Applied Cryptography",
+      "needs": [
+        "CSCI 0300"
+      ]
+    },
+    {
+      "code": "CSCI 1670",
       "name": "Operating Systems",
       "needs": [
-        "Computer Systems"
+        "CSCI 0300"
       ]
     },
     {
-      "name": "Graph Theory",
-      "needs": []
-    },
-    {
-      "name": "Artificial Intelligence",
+      "code": "CSCI 2470",
+      "name": "Deep Learning (graduate)",
       "needs": [
-        "Data Structures & Algorithms"
+        "CSCI 1420"
       ]
     },
     {
-      "name": "Multivariable Calculus",
+      "code": "MATH 0200",
+      "name": "Multivariable Calculus for Physics and Engineering",
       "needs": []
     },
     {
+      "code": "MATH 0540",
       "name": "Linear Algebra with Theory",
       "needs": []
     },
     {
-      "name": "Statistics with Theory",
+      "code": "MATH 1030",
+      "name": "Graph Theory",
       "needs": [
-        "Multivariable Calculus"
+        "MATH 0540"
       ]
     },
     {
-      "name": "Machine Learning",
+      "code": "MATH 1540",
+      "name": "Abstract Algebra",
       "needs": [
-        "Linear Algebra with Theory",
-        "Statistics with Theory",
-        "Data Structures & Algorithms"
+        "MATH 0540"
       ]
     },
     {
-      "name": "Deep Learning",
+      "code": "APMA 1655",
+      "name": "Probability and Statistics with Theory",
       "needs": [
-        "Machine Learning"
+        "MATH 0200"
       ]
     },
     {
-      "name": "Computer Vision",
+      "code": "PHYS 0070",
+      "name": "Analytical Mechanics",
+      "needs": []
+    },
+    {
+      "code": "PHYS 0160",
+      "name": "Waves, Quantum Mechanics and Special Relativity",
       "needs": [
-        "Linear Algebra with Theory",
-        "Deep Learning"
+        "PHYS 0070"
       ]
+    },
+    {
+      "code": "PHYS 0270",
+      "name": "Astronomy and Astrophysics",
+      "needs": []
+    },
+    {
+      "code": "PHYS 0470",
+      "name": "Electricity and Magnetism",
+      "needs": [
+        "PHYS 0070",
+        "MATH 0200"
+      ]
+    },
+    {
+      "code": "ECON 0110",
+      "name": "Principles of Economics",
+      "needs": []
+    },
+    {
+      "code": "GRMN 1000A",
+      "name": "German Critical Thought I: Kant to Freud",
+      "needs": []
+    },
+    {
+      "code": "PHIL 1440",
+      "name": "Metaethics and the Nature of Morality",
+      "needs": []
+    },
+    {
+      "code": "POLS 0821C",
+      "name": "Political Violence",
+      "needs": []
     }
   ],
   "books": [
     {
       "title": "The Three-Body Problem",
-      "author": "Cixin Liu"
+      "author": "Cixin Liu",
+      "summary": "A secret Cold War signal gets an answer, and physics stops making sense.",
+      "link": "https://www.amazon.com/s?k=The+Three-Body+Problem+Cixin+Liu",
+      "shelf": "Favorites"
+    },
+    {
+      "title": "The Dark Forest",
+      "author": "Cixin Liu",
+      "summary": "Four people are told to plan humanity’s defense and never say what the plan is.",
+      "link": "https://www.amazon.com/s?k=The+Dark+Forest+Cixin+Liu",
+      "shelf": "Favorites"
+    },
+    {
+      "title": "Death’s End",
+      "author": "Cixin Liu",
+      "summary": "The trilogy runs on to the end of the universe, one impossible choice at a time.",
+      "link": "https://www.amazon.com/s?k=Deaths+End+Cixin+Liu",
+      "shelf": "Favorites"
     },
     {
       "title": "Foundation",
-      "author": "Isaac Asimov"
+      "author": "Isaac Asimov",
+      "summary": "A mathematician predicts the fall of an empire and sets out to shorten the dark age after it.",
+      "link": "https://www.amazon.com/s?k=Foundation+Isaac+Asimov",
+      "shelf": "Favorites"
     },
     {
       "title": "Gödel, Escher, Bach",
-      "author": "Douglas Hofstadter"
+      "author": "Douglas Hofstadter",
+      "summary": "Loops in logic, art and music, and how a mind might come out of them.",
+      "link": "https://www.amazon.com/s?k=Godel+Escher+Bach+Hofstadter",
+      "shelf": "Favorites"
     },
     {
       "title": "Siddhartha",
-      "author": "Hermann Hesse"
+      "author": "Hermann Hesse",
+      "summary": "A man leaves every teacher behind to find out what can’t be taught.",
+      "link": "https://www.gutenberg.org/ebooks/2500",
+      "shelf": "Favorites"
     },
     {
       "title": "Crime and Punishment",
-      "author": "Fyodor Dostoevsky"
+      "author": "Fyodor Dostoevsky",
+      "summary": "A student talks himself into a murder and can’t talk himself out of it.",
+      "link": "https://www.gutenberg.org/ebooks/2554",
+      "shelf": "Favorites"
     },
     {
       "title": "Fathers and Sons",
-      "author": "Ivan Turgenev"
+      "author": "Ivan Turgenev",
+      "summary": "A young nihilist comes to stay in the country and falls in love anyway.",
+      "link": "https://www.gutenberg.org/ebooks/47935",
+      "shelf": "Favorites"
+    },
+    {
+      "title": "War and Peace",
+      "author": "Leo Tolstoy",
+      "summary": "Five families, Napoleon’s invasion, and an argument about who really makes history.",
+      "link": "https://www.gutenberg.org/ebooks/2600",
+      "shelf": "Favorites"
+    },
+    {
+      "title": "Anna Karenina",
+      "author": "Leo Tolstoy",
+      "summary": "An affair that ruins one life, next to a marriage that slowly makes another.",
+      "link": "https://www.gutenberg.org/ebooks/1399",
+      "shelf": "Favorites"
+    },
+    {
+      "title": "Thus Spoke Zarathustra",
+      "author": "Friedrich Nietzsche",
+      "summary": "A hermit comes down the mountain to teach people to outgrow themselves.",
+      "link": "https://www.gutenberg.org/ebooks/1998",
+      "shelf": "Favorites"
+    },
+    {
+      "title": "Beyond Good and Evil",
+      "author": "Friedrich Nietzsche",
+      "summary": "An attack on philosophers who mistake their prejudices for truths.",
+      "link": "https://www.gutenberg.org/ebooks/4363",
+      "shelf": "Favorites"
+    },
+    {
+      "title": "Critique of Pure Reason",
+      "author": "Immanuel Kant",
+      "summary": "What the mind brings to experience, and what it can never know.",
+      "link": "https://www.gutenberg.org/ebooks/4280",
+      "shelf": "Favorites"
+    },
+    {
+      "title": "Discourse on the Method",
+      "author": "René Descartes",
+      "summary": "Doubt everything you can, then see what’s left standing.",
+      "link": "https://www.gutenberg.org/ebooks/59",
+      "shelf": "Favorites"
     },
     {
       "title": "The Accidental Billionaires",
-      "author": "Ben Mezrich"
+      "author": "Ben Mezrich",
+      "summary": "The founding of Facebook, told as a falling-out between friends.",
+      "link": "https://www.amazon.com/s?k=The+Accidental+Billionaires+Ben+Mezrich",
+      "shelf": "Favorites"
     },
     {
-      "title": "Anything by Tolstoy",
-      "author": ""
+      "title": "The House of the Dead",
+      "author": "Fyodor Dostoevsky",
+      "shelf": "Fiction",
+      "summary": "Life in a Siberian prison camp, from someone who served four years in one.",
+      "link": "https://www.amazon.com/s?k=The+House+of+the+Dead+Fyodor+Dostoevsky"
     },
     {
-      "title": "Nietzsche",
-      "author": ""
+      "title": "Great Short Works",
+      "author": "Fyodor Dostoevsky",
+      "shelf": "Fiction",
+      "summary": "Notes from Underground, The Double and the rest of the short ones.",
+      "link": "https://www.amazon.com/s?k=Great+Short+Works+Fyodor+Dostoevsky"
     },
     {
-      "title": "Kant",
-      "author": ""
+      "title": "The Death of Ivan Ilyich",
+      "author": "Leo Tolstoy",
+      "shelf": "Fiction",
+      "summary": "A judge who did everything properly finds out he is dying.",
+      "link": "https://www.amazon.com/s?k=The+Death+of+Ivan+Ilyich+Leo+Tolstoy"
     },
     {
-      "title": "Descartes",
-      "author": ""
+      "title": "Pnin",
+      "author": "Vladimir Nabokov",
+      "shelf": "Fiction",
+      "summary": "A Russian professor against American campus life, trains included.",
+      "link": "https://www.amazon.com/s?k=Pnin+Vladimir+Nabokov"
     },
     {
-      "title": "Springer math texts",
-      "author": ""
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "shelf": "Fiction",
+      "summary": "A man throws enormous parties so that one person might come.",
+      "link": "https://www.gutenberg.org/ebooks/64317"
     },
     {
-      "title": "Histories and biographies",
-      "author": ""
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "shelf": "Fiction",
+      "summary": "Two people are wrong about each other, wittily, for three hundred pages.",
+      "link": "https://www.gutenberg.org/ebooks/1342"
+    },
+    {
+      "title": "The Stranger",
+      "author": "Albert Camus",
+      "shelf": "Fiction",
+      "summary": "A man is tried for a killing and judged for not crying at a funeral.",
+      "link": "https://www.amazon.com/s?k=The+Stranger+Albert+Camus"
+    },
+    {
+      "title": "Dracula",
+      "author": "Bram Stoker",
+      "shelf": "Fiction",
+      "summary": "Told entirely in letters, diaries and telegrams by people working out what he is.",
+      "link": "https://www.gutenberg.org/ebooks/345"
+    },
+    {
+      "title": "Brave New World",
+      "author": "Aldous Huxley",
+      "shelf": "Fiction",
+      "summary": "A society that keeps control by keeping everyone happy.",
+      "link": "https://www.amazon.com/s?k=Brave+New+World+Aldous+Huxley"
+    },
+    {
+      "title": "Moby-Dick",
+      "author": "Herman Melville",
+      "shelf": "Fiction",
+      "summary": "A captain chases one whale. The narrator explains all the others.",
+      "link": "https://www.gutenberg.org/ebooks/2701"
+    },
+    {
+      "title": "Lord of the Flies",
+      "author": "William Golding",
+      "shelf": "Fiction",
+      "summary": "Schoolboys on an island try to govern themselves.",
+      "link": "https://www.amazon.com/s?k=Lord+of+the+Flies+William+Golding"
+    },
+    {
+      "title": "The Odyssey",
+      "author": "Homer",
+      "shelf": "Fiction",
+      "summary": "Ten years of trying to get home.",
+      "link": "https://www.gutenberg.org/ebooks/1727"
+    },
+    {
+      "title": "The Iliad",
+      "author": "Homer",
+      "shelf": "Fiction",
+      "summary": "A few weeks of the Trojan War, and one man’s anger.",
+      "link": "https://www.amazon.com/s?k=The+Iliad+Homer"
+    },
+    {
+      "title": "Antigone",
+      "author": "Sophocles",
+      "shelf": "Fiction",
+      "summary": "She buries her brother against the king’s order.",
+      "link": "https://www.amazon.com/s?k=Antigone+Sophocles"
+    },
+    {
+      "title": "Frankenstein",
+      "author": "Mary Shelley",
+      "shelf": "Fiction",
+      "summary": "A scientist makes a person and then won’t look after him.",
+      "link": "https://www.gutenberg.org/ebooks/84"
+    },
+    {
+      "title": "The Trial",
+      "author": "Franz Kafka",
+      "shelf": "Fiction",
+      "summary": "Josef K. is arrested and never told why.",
+      "link": "https://www.gutenberg.org/ebooks/7849"
+    },
+    {
+      "title": "Flowers for Algernon",
+      "author": "Daniel Keyes",
+      "shelf": "Fiction",
+      "summary": "An experiment makes Charlie a genius, and his own diary shows it wearing off.",
+      "link": "https://www.amazon.com/s?k=Flowers+for+Algernon+Daniel+Keyes"
+    },
+    {
+      "title": "1984",
+      "author": "George Orwell",
+      "shelf": "Fiction",
+      "summary": "A clerk whose job is rewriting the past starts keeping a diary.",
+      "link": "https://www.amazon.com/s?k=1984+George+Orwell"
+    },
+    {
+      "title": "The Picture of Dorian Gray",
+      "author": "Oscar Wilde",
+      "shelf": "Fiction",
+      "summary": "The portrait ages and the man doesn’t.",
+      "link": "https://www.gutenberg.org/ebooks/174"
+    },
+    {
+      "title": "Fight Club",
+      "author": "Chuck Palahniuk",
+      "shelf": "Fiction",
+      "summary": "An insomniac meets a soap salesman.",
+      "link": "https://www.amazon.com/s?k=Fight+Club+Chuck+Palahniuk"
+    },
+    {
+      "title": "The Complete Works",
+      "author": "William Shakespeare",
+      "shelf": "Fiction",
+      "summary": "All of it, in one very heavy book.",
+      "link": "https://www.gutenberg.org/ebooks/100"
+    },
+    {
+      "title": "Meditations",
+      "author": "Marcus Aurelius",
+      "shelf": "Philosophy",
+      "summary": "Notes a Roman emperor wrote to himself about how to behave.",
+      "link": "https://www.gutenberg.org/ebooks/2680"
+    },
+    {
+      "title": "Selected Works",
+      "author": "Cicero",
+      "shelf": "Philosophy",
+      "summary": "Speeches against tyranny and letters on duty and growing old.",
+      "link": "https://www.amazon.com/s?k=Selected+Works+Cicero"
+    },
+    {
+      "title": "Groundwork of the Metaphysics of Morals",
+      "author": "Immanuel Kant",
+      "shelf": "Philosophy",
+      "summary": "Act only on rules you could want everyone to follow.",
+      "link": "https://www.gutenberg.org/ebooks/5682"
+    },
+    {
+      "title": "Phenomenology of Spirit",
+      "author": "G. W. F. Hegel",
+      "shelf": "Philosophy",
+      "summary": "Consciousness works its way up to knowing itself. Bring a guide.",
+      "link": "https://www.amazon.com/s?k=Phenomenology+of+Spirit+G.+W.+F.+Hegel"
+    },
+    {
+      "title": "The Philosophy of History",
+      "author": "G. W. F. Hegel",
+      "shelf": "Philosophy",
+      "summary": "World history read as the slow growth of freedom.",
+      "link": "https://www.amazon.com/s?k=The+Philosophy+of+History+G.+W.+F.+Hegel"
+    },
+    {
+      "title": "The Portable Nietzsche",
+      "author": "Friedrich Nietzsche",
+      "shelf": "Philosophy",
+      "summary": "Zarathustra, Twilight of the Idols and The Antichrist in one paperback.",
+      "link": "https://www.amazon.com/s?k=The+Portable+Nietzsche+Friedrich+Nietzsche"
+    },
+    {
+      "title": "Civilization and Its Discontents",
+      "author": "Sigmund Freud",
+      "shelf": "Philosophy",
+      "summary": "What we give up in order to live together.",
+      "link": "https://www.amazon.com/s?k=Civilization+and+Its+Discontents+Sigmund+Freud"
+    },
+    {
+      "title": "Man and His Symbols",
+      "author": "Carl Jung",
+      "shelf": "Philosophy",
+      "summary": "Jung explains dreams and archetypes to everyone else.",
+      "link": "https://www.amazon.com/s?k=Man+and+His+Symbols+Carl+Jung"
+    },
+    {
+      "title": "Modern Man in Search of a Soul",
+      "author": "Carl Jung",
+      "shelf": "Philosophy",
+      "summary": "Essays on what people look for once old certainties go.",
+      "link": "https://www.amazon.com/s?k=Modern+Man+in+Search+of+a+Soul+Carl+Jung"
+    },
+    {
+      "title": "Eichmann in Jerusalem",
+      "author": "Hannah Arendt",
+      "shelf": "Philosophy",
+      "summary": "A report on a trial, and on evil done by an ordinary functionary.",
+      "link": "https://www.amazon.com/s?k=Eichmann+in+Jerusalem+Hannah+Arendt"
+    },
+    {
+      "title": "The Society of the Spectacle",
+      "author": "Guy Debord",
+      "shelf": "Philosophy",
+      "summary": "Life replaced by pictures of it, argued in 221 short theses.",
+      "link": "https://www.amazon.com/s?k=The+Society+of+the+Spectacle+Guy+Debord"
+    },
+    {
+      "title": "Anti-Oedipus",
+      "author": "Gilles Deleuze and Félix Guattari",
+      "shelf": "Philosophy",
+      "summary": "Desire as a factory, against Freud and against sitting still.",
+      "link": "https://www.amazon.com/s?k=Anti-Oedipus+Gilles+Deleuze+and+Félix+Guattari"
+    },
+    {
+      "title": "Simulacra and Simulation",
+      "author": "Jean Baudrillard",
+      "shelf": "Philosophy",
+      "summary": "When copies no longer have an original.",
+      "link": "https://www.amazon.com/s?k=Simulacra+and+Simulation+Jean+Baudrillard"
+    },
+    {
+      "title": "The Technological Society",
+      "author": "Jacques Ellul",
+      "shelf": "Philosophy",
+      "summary": "Efficiency becomes the goal, and people adapt to it.",
+      "link": "https://www.amazon.com/s?k=The+Technological+Society+Jacques+Ellul"
+    },
+    {
+      "title": "The Tao of Physics",
+      "author": "Fritjof Capra",
+      "shelf": "Philosophy",
+      "summary": "Sets quantum mechanics next to Eastern philosophy.",
+      "link": "https://www.amazon.com/s?k=The+Tao+of+Physics+Fritjof+Capra"
+    },
+    {
+      "title": "Rubicon",
+      "author": "Tom Holland",
+      "shelf": "History and science",
+      "summary": "The last century of the Roman Republic, told like a thriller.",
+      "link": "https://www.amazon.com/s?k=Rubicon+Tom+Holland"
+    },
+    {
+      "title": "The Gallic War",
+      "author": "Julius Caesar",
+      "shelf": "History and science",
+      "summary": "Caesar’s own account of conquering Gaul, in the third person.",
+      "link": "https://www.amazon.com/s?k=The+Gallic+War+Julius+Caesar"
+    },
+    {
+      "title": "Legacy of Ashes",
+      "author": "Tim Weiner",
+      "shelf": "History and science",
+      "summary": "A history of the CIA built from its own files.",
+      "link": "https://www.amazon.com/s?k=Legacy+of+Ashes+Tim+Weiner"
+    },
+    {
+      "title": "Empire of Pain",
+      "author": "Patrick Radden Keefe",
+      "shelf": "History and science",
+      "summary": "Three generations of the Sackler family and the drug that made them.",
+      "link": "https://www.amazon.com/s?k=Empire+of+Pain+Patrick+Radden+Keefe"
+    },
+    {
+      "title": "The Immortal Life of Henrietta Lacks",
+      "author": "Rebecca Skloot",
+      "shelf": "History and science",
+      "summary": "The woman behind the most used human cells in science.",
+      "link": "https://www.amazon.com/s?k=The+Immortal+Life+of+Henrietta+Lacks+Rebecca+Skloot"
+    },
+    {
+      "title": "The Diary of a Young Girl",
+      "author": "Anne Frank",
+      "shelf": "History and science",
+      "summary": "Two years in hiding in Amsterdam.",
+      "link": "https://www.amazon.com/s?k=The+Diary+of+a+Young+Girl+Anne+Frank"
+    },
+    {
+      "title": "Homo Deus",
+      "author": "Yuval Noah Harari",
+      "shelf": "History and science",
+      "summary": "What people might aim for once famine and plague are handled.",
+      "link": "https://www.amazon.com/s?k=Homo+Deus+Yuval+Noah+Harari"
+    },
+    {
+      "title": "Predictably Irrational",
+      "author": "Dan Ariely",
+      "shelf": "History and science",
+      "summary": "Experiments on the ways we choose badly, over and over.",
+      "link": "https://www.amazon.com/s?k=Predictably+Irrational+Dan+Ariely"
+    },
+    {
+      "title": "The Evolution of Cooperation",
+      "author": "Robert Axelrod",
+      "shelf": "History and science",
+      "summary": "Why being nice, then firm, then forgiving wins repeated games.",
+      "link": "https://www.amazon.com/s?k=The+Evolution+of+Cooperation+Robert+Axelrod"
+    },
+    {
+      "title": "Behave",
+      "author": "Robert Sapolsky",
+      "shelf": "History and science",
+      "summary": "Traces one human act back from the neuron to evolution.",
+      "link": "https://www.amazon.com/s?k=Behave+Robert+Sapolsky"
+    },
+    {
+      "title": "A Brief History of Time",
+      "author": "Stephen Hawking",
+      "shelf": "History and science",
+      "summary": "The universe with exactly one equation.",
+      "link": "https://www.amazon.com/s?k=A+Brief+History+of+Time+Stephen+Hawking"
+    },
+    {
+      "title": "Tuesdays with Morrie",
+      "author": "Mitch Albom",
+      "shelf": "History and science",
+      "summary": "A student visits his old professor for one last class.",
+      "link": "https://www.amazon.com/s?k=Tuesdays+with+Morrie+Mitch+Albom"
+    },
+    {
+      "title": "Undergraduate Texts in Mathematics",
+      "author": "Springer",
+      "summary": "The yellow ones. Start anywhere and bring a pencil.",
+      "link": "https://www.springer.com/series/666",
+      "shelf": "Math, physics and computing"
+    },
+    {
+      "title": "Linear Algebra Done Right",
+      "author": "Sheldon Axler",
+      "shelf": "Math, physics and computing",
+      "summary": "Linear algebra through maps, with determinants kept for the end.",
+      "link": "https://linear.axler.net/"
+    },
+    {
+      "title": "Understanding Analysis",
+      "author": "Stephen Abbott",
+      "shelf": "Math, physics and computing",
+      "summary": "Real analysis, starting from why calculus needed fixing.",
+      "link": "https://www.amazon.com/s?k=Understanding+Analysis+Stephen+Abbott"
+    },
+    {
+      "title": "Abstract Algebra: An Integrated Approach",
+      "author": "Joseph Silverman",
+      "shelf": "Math, physics and computing",
+      "summary": "Groups, rings and fields taught side by side.",
+      "link": "https://www.amazon.com/s?k=Abstract+Algebra:+An+Integrated+Approach+Joseph+Silverman"
+    },
+    {
+      "title": "Galois Theory",
+      "author": "Harold Edwards",
+      "shelf": "Math, physics and computing",
+      "summary": "Follows Galois’s own memoir on which equations can be solved.",
+      "link": "https://www.amazon.com/s?k=Galois+Theory+Harold+Edwards"
+    },
+    {
+      "title": "The Theory of Numbers",
+      "author": "G. H. Hardy and E. M. Wright",
+      "shelf": "Math, physics and computing",
+      "summary": "The classic tour, from primes to partitions.",
+      "link": "https://www.amazon.com/s?k=The+Theory+of+Numbers+G.+H.+Hardy+and+E.+M.+Wright"
+    },
+    {
+      "title": "Introduction to Graph Theory",
+      "author": "Douglas West",
+      "shelf": "Math, physics and computing",
+      "summary": "Proof-heavy and full of exercises.",
+      "link": "https://www.amazon.com/s?k=Introduction+to+Graph+Theory+Douglas+West"
+    },
+    {
+      "title": "Graph Theory",
+      "author": "Reinhard Diestel",
+      "shelf": "Math, physics and computing",
+      "summary": "The graduate one.",
+      "link": "https://www.amazon.com/s?k=Graph+Theory+Reinhard+Diestel"
+    },
+    {
+      "title": "Brownian Motion and Stochastic Calculus",
+      "author": "Ioannis Karatzas and Steven Shreve",
+      "shelf": "Math, physics and computing",
+      "summary": "Continuous randomness, done rigorously.",
+      "link": "https://www.amazon.com/s?k=Brownian+Motion+and+Stochastic+Calculus+Ioannis+Karatzas+and+Steven+Shreve"
+    },
+    {
+      "title": "The Princeton Companion to Mathematics",
+      "author": "Timothy Gowers",
+      "shelf": "Math, physics and computing",
+      "summary": "A thousand pages on what all of mathematics is up to.",
+      "link": "https://www.amazon.com/s?k=The+Princeton+Companion+to+Mathematics+Timothy+Gowers"
+    },
+    {
+      "title": "Biostatistical Analysis",
+      "author": "Jerrold Zar",
+      "shelf": "Math, physics and computing",
+      "summary": "Which test to use when the data came from something alive.",
+      "link": "https://www.amazon.com/s?k=Biostatistical+Analysis+Jerrold+Zar"
+    },
+    {
+      "title": "An Introduction to Mathematical Cryptography",
+      "author": "Hoffstein, Pipher and Silverman",
+      "shelf": "Math, physics and computing",
+      "summary": "Written by three Brown professors, from Diffie–Hellman to lattices.",
+      "link": "https://www.amazon.com/s?k=An+Introduction+to+Mathematical+Cryptography+Hoffstein,+Pipher+and+Silverman"
+    },
+    {
+      "title": "Handbook of Applied Cryptography",
+      "author": "Menezes, van Oorschot and Vanstone",
+      "shelf": "Math, physics and computing",
+      "summary": "The reference for how the protocols actually work.",
+      "link": "https://www.amazon.com/s?k=Handbook+of+Applied+Cryptography+Menezes,+van+Oorschot+and+Vanstone"
+    },
+    {
+      "title": "Introduction to the Theory of Computation",
+      "author": "Michael Sipser",
+      "shelf": "Math, physics and computing",
+      "summary": "What computers can’t do, and how to prove it.",
+      "link": "https://www.amazon.com/s?k=Introduction+to+the+Theory+of+Computation+Michael+Sipser"
+    },
+    {
+      "title": "Artificial Intelligence: A Modern Approach",
+      "author": "Stuart Russell and Peter Norvig",
+      "shelf": "Math, physics and computing",
+      "summary": "The big one, from search to deep learning.",
+      "link": "https://www.amazon.com/s?k=Artificial+Intelligence:+A+Modern+Approach+Stuart+Russell+and+Peter+Norvig"
+    },
+    {
+      "title": "Artificial Intelligence",
+      "author": "Patrick Winston",
+      "shelf": "Math, physics and computing",
+      "summary": "How the field looked when intelligence meant symbols and search.",
+      "link": "https://www.amazon.com/s?k=Artificial+Intelligence+Patrick+Winston"
+    },
+    {
+      "title": "Understanding Machine Learning",
+      "author": "Shai Shalev-Shwartz and Shai Ben-David",
+      "shelf": "Math, physics and computing",
+      "summary": "Why learning works at all, with proofs.",
+      "link": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/index.html"
+    },
+    {
+      "title": "An Introduction to Mechanics",
+      "author": "Daniel Kleppner and Robert Kolenkow",
+      "shelf": "Math, physics and computing",
+      "summary": "Freshman mechanics with problems that fight back.",
+      "link": "https://www.amazon.com/s?k=An+Introduction+to+Mechanics+Daniel+Kleppner+and+Robert+Kolenkow"
+    },
+    {
+      "title": "Electricity and Magnetism",
+      "author": "Edward Purcell and David Morin",
+      "shelf": "Math, physics and computing",
+      "summary": "Gets magnetism out of relativity.",
+      "link": "https://www.amazon.com/s?k=Electricity+and+Magnetism+Edward+Purcell+and+David+Morin"
+    },
+    {
+      "title": "Vibrations and Waves",
+      "author": "A. P. French",
+      "shelf": "Math, physics and computing",
+      "summary": "Everything that wobbles.",
+      "link": "https://www.amazon.com/s?k=Vibrations+and+Waves+A.+P.+French"
+    },
+    {
+      "title": "Introducing Einstein’s Relativity",
+      "author": "Ray d’Inverno and James Vickers",
+      "shelf": "Math, physics and computing",
+      "summary": "Tensors, then black holes, then gravitational waves.",
+      "link": "https://www.amazon.com/s?k=Introducing+Einsteins+Relativity+Ray+dInverno+and+James+Vickers"
+    },
+    {
+      "title": "Fundamentals of Astrophysics",
+      "author": "Stan Owocki",
+      "shelf": "Math, physics and computing",
+      "summary": "Stars, galaxies and the universe in short chapters.",
+      "link": "https://www.amazon.com/s?k=Fundamentals+of+Astrophysics+Stan+Owocki"
     }
   ],
   "films": [
@@ -895,6 +1698,14 @@
       "text": "Meandering around campus is a very serene experience. I’m inclined to agree with Nietzsche in that one’s best thoughts are had during long walks. Many great individuals throughout history have had their “Eureka” moments during physical activity. Solvitur ambulando—it is solved by walking!"
     },
     {
+      "url": "https://www.instagram.com/p/DN66ccfjjfq/",
+      "text": "Mount Monadnock",
+      "image": "/posts/monadnock.webp",
+      "alt": "Clouds over the forest from the top of Mount Monadnock",
+      "video": false,
+      "hidden": false
+    },
+    {
       "image": "/posts/workshop.webp",
       "alt": "Noah at the podium beside a slide reading OpenAI Student Collective at Brown University",
       "video": false,
@@ -934,5 +1745,6 @@
       "url": "https://www.linkedin.com/feed/update/urn:li:share:7533206120501268480",
       "text": "A startup called OpenAI just released an LLM (Large Language Model) based on the transformer architecture introduced in Google Deepmind’s 2017 paper. They’re calling it “ChatGPT.” […] Do you think this product has potential?"
     }
-  ]
+  ],
+  "autoX": true
 }

@@ -2,7 +2,6 @@
 /* Small pixel scenes for projects that have no recording: each acts out what
    the project does. 160 by 100. */
 import { useRef } from "react";
-import { rng, tour } from "@/lib/knight";
 import { usePixels } from "@/lib/usePixels";
 type C = CanvasRenderingContext2D;
 type Toy = { label: string; make: () => (c: C, t: number, dt: number) => void; fps?: number };
@@ -154,20 +153,24 @@ function backprop() {
     box(c, "#3d2f5e", 130, 16, 24, 56); hist.forEach((h, i) => box(c, "#5fd07a", 131 + i * 0.85, 70 - h * 50, 2, 2)); box(c, "#3d2f5e", 10, 86, 144, 5); box(c, "#ff8fab", 10, 86, 144 * loss, 5);
   };
 }
-function knight() {
-  const w = tour(rng("noah"), 8), at = (i: number) => [32 + (w[i] % 8) * 12, 2 + ((w[i] / 8) | 0) * 12] as const;
-  return (c: C, t: number) => {
-    bg(c, "#2b3f78"); const k = (t * 9) % 150, n = k < 64 ? Math.floor(k) : k < 75 ? 64 : Math.max(0, 139 - Math.floor(k));
-    // A small picture: sky, sun, hills. Visited squares turn to noise.
-    box(c, "#8fd0ee", 32, 2, 96, 60); box(c, "#ffe08a", 98, 10, 14, 14); box(c, "#7fb552", 32, 60, 96, 38); for (let i = 0; i < 96; i += 3) { const h = 14 + Math.sin(i / 13) * 10 + Math.sin(i / 5) * 3; box(c, "#5f8f78", 32 + i, 60 - h, 3, h); } box(c, "#d6484a", 52, 62, 18, 14); box(c, "#8a3a30", 50, 58, 22, 4); box(c, "#ffe08a", 58, 68, 5, 8);
-    for (let i = 0; i < n; i++) { const [x, y] = at(i); for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) box(c, ["#d6484a", "#ffcf5c", "#3f7fb8", "#5fd07a", "#1b1e33", "#f3efe6", "#cdb4ff"][(w[i] * 31 + a * 17 + b * 7 + a * b * 5) % 7], x + a * 3, y + b * 3, 3, 3); }
-    const [x, y] = at(Math.min(63, Math.max(0, n - 1))); for (let i = Math.max(1, n - 5); i < n; i++) { const [a, b] = at(i - 1), [d, e] = at(i); line(c, "#ffcf5c", a + 6, b + 6, d + 6, e + 6); }
-    box(c, "#1b1e33", x + 1, y - 1, 11, 13); box(c, "#fff", x + 4, y, 5, 3); box(c, "#fff", x + 2, y + 2, 8, 4); box(c, "#fff", x + 5, y + 5, 5, 3); box(c, "#fff", x + 3, y + 8, 8, 3); box(c, "#1b1e33", x + 5, y + 2, 1, 1);
+function othello() {
+  // A real game, played by looking one move ahead at a table of square values.
+  const V = [120, -20, 20, 5, 5, 20, -20, 120, -20, -40, -5, -5, -5, -5, -40, -20, 20, -5, 15, 3, 3, 15, -5, 20, 5, -5, 3, 3, 3, 3, -5, 5], val = (i: number) => V[(i >> 3 < 4 ? i >> 3 : 7 - (i >> 3)) * 8 + (i & 7)];
+  let g = new Int8Array(64), turn = 1, wait = 0, flips = new Map<number, number>(), last = -1;
+  const reset = () => { g = new Int8Array(64); g[27] = g[36] = -1; g[28] = g[35] = 1; turn = 1; last = -1; }; reset();
+  const taken = (i: number, c: number) => { const out: number[] = []; if (g[i]) return out; for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) { if (!dx && !dy) continue; const run: number[] = []; let x = (i & 7) + dx, y = (i >> 3) + dy; while (x >= 0 && y >= 0 && x < 8 && y < 8 && g[y * 8 + x] === -c) { run.push(y * 8 + x); x += dx; y += dy; } if (run.length && x >= 0 && y >= 0 && x < 8 && y < 8 && g[y * 8 + x] === c) out.push(...run); } return out; };
+  const step = () => { for (let pass = 0; pass < 2; pass++) { let best = -1e9, at = -1, run: number[] = []; for (let i = 0; i < 64; i++) { const t = taken(i, turn); if (!t.length) continue; const v = val(i) + t.length * 2 + rnd() * 14; if (v > best) { best = v; at = i; run = t; } } if (at >= 0) { g[at] = turn; last = at; for (const j of run) { flips.set(j, 0); g[j] = turn; } turn = -turn; return true; } turn = -turn; } return false; };
+  for (let i = 0; i < 14; i++) step(); flips.clear();
+  return (c: C, _t: number, dt: number) => {
+    if ((wait += dt) > 0.95) { wait = 0; if (!step()) { wait = -2.5; reset(); } }
+    bg(c, "#3b2a22"); box(c, "#24180f", 31, 3, 98, 96); box(c, "#2f8a56", 32, 2, 96, 96); for (let i = 1; i < 8; i++) { box(c, "#1f6a40", 32 + i * 12, 2, 1, 96); box(c, "#1f6a40", 32, 2 + i * 12, 96, 1); }
+    g.forEach((v, i) => { if (!v) return; const x = 38 + (i & 7) * 12, y = 8 + (i >> 3) * 12; let w = 9, col = v; const f = flips.get(i); if (f !== undefined) { const k = f + dt * 2.6; if (k >= 1) flips.delete(i); else { flips.set(i, k); w = Math.max(1, Math.round(9 * Math.abs(1 - 2 * k))); if (k < 0.5) col = -v; } } const h = (w - 1) / 2; box(c, "#1b5a37", x - h + 1, y - 3, w, 9); box(c, col > 0 ? "#1d1d2a" : "#f7f3e8", x - h, y - 4, w, 8); if (w > 6) { box(c, col > 0 ? "#1d1d2a" : "#f7f3e8", x - h - 1 + 1, y - 3, w, 6); box(c, col > 0 ? "#4b4d66" : "#ffffff", x - 2, y - 3, 3, 1); } if (i === last) box(c, "#e2574c", x, y, 2, 2); });
+    let b = 0, w = 0; g.forEach((v) => { if (v > 0) b++; else if (v) w++; }); box(c, "#24180f", 10, 6, 10, 88); const k = (88 * b) / Math.max(1, b + w); box(c, "#1d1d2a", 11, 7, 8, k - 2); box(c, "#f7f3e8", 11, 6 + k, 8, 87 - k);
   };
 }
 export const TOYS: Record<string, Toy> = {
   betago: { label: "A 9 by 9 Go board playing out a game", make: go }, finkos: { label: "A Raspberry Pi printing a kernel boot log", make: kernel, fps: 10 }, "cupid-on-thayer": { label: "Two columns of students being matched up", make: hearts },
-  resumearena: { label: "Resumes trading places on a rating ladder", make: ladder, fps: 24 }, "campus-clash": { label: "An archer shooting at a target", make: archery, fps: 20 }, "ops-deck": { label: "Four coding agents at work in one window", make: agents }, "warm-path": { label: "Job postings being sorted by a machine", make: sorter, fps: 20 }, "modality-order": { label: "A robot shown a picture then a question, and the reverse, with its two scores", make: order, fps: 20 }, "long-covid-index": { label: "Two groups of made-up points and a cutoff sliding between them", make: cutoff }, membranes: { label: "Particles jostling through a dense membrane", make: membrane, fps: 20 }, textworld: { label: "A small agent finding its way through connected rooms", make: rooms, fps: 20 }, beras: { label: "Signals running forward through a network and gradients running back", make: backprop, fps: 20 }, "knights-tour": { label: "A knight turning a picture to noise square by square", make: knight, fps: 20 }, "*": { label: "A small pixel city", make: moves },
+  resumearena: { label: "Resumes trading places on a rating ladder", make: ladder, fps: 24 }, "campus-clash": { label: "An archer shooting at a target", make: archery, fps: 20 }, "ops-deck": { label: "Four coding agents at work in one window", make: agents }, "warm-path": { label: "Job postings being sorted by a machine", make: sorter, fps: 20 }, "modality-order": { label: "A robot shown a picture then a question, and the reverse, with its two scores", make: order, fps: 20 }, "long-covid-index": { label: "Two groups of made-up points and a cutoff sliding between them", make: cutoff }, membranes: { label: "Particles jostling through a dense membrane", make: membrane, fps: 20 }, textworld: { label: "A small agent finding its way through connected rooms", make: rooms, fps: 20 }, beras: { label: "Signals running forward through a network and gradients running back", make: backprop, fps: 20 }, othello: { label: "An Othello board playing itself", make: othello, fps: 20 }, "*": { label: "A small pixel city", make: moves },
 };
 export default function Toy({ id }: { id: string }) {
   const toy = TOYS[id] ?? TOYS["*"], run = useRef<ReturnType<Toy["make"]> | null>(null);

@@ -9,8 +9,8 @@ Next.js 15, React 19, TypeScript, CSS Modules. No UI, animation or canvas librar
 Go to `/studio` and sign in. From there you can:
 
 - write posts: articles, notes, photos and links, with drafts and scheduling. Drop or paste pictures anywhere. Markdown and `$math$` work, and a YouTube, X or LinkedIn post link on its own line becomes the real thing.
-- show posts from X and LinkedIn on the home page: paste the address in the **X and LinkedIn** tab (X fills in the words by itself)
-- edit the bio, photos, experience, projects, classes, tools, books and films, and swap in a new resume PDF.
+- show posts from X, LinkedIn and Instagram on the home page, in the **Social posts** tab (see below)
+- edit the bio, photos, experience, projects, research, classes, tools, books and films, and swap in a new resume PDF.
 
 Changes are live as soon as you publish, with no redeploy.
 
@@ -20,6 +20,13 @@ Changes are live as soon as you publish, with no redeploy.
 2. In **Settings, Environment Variables**, add `STUDIO_PASSWORD` (at least 12 characters). Changing it signs every device out.
 3. Redeploy.
 
+### Keeping social posts up to date
+
+- **X** can update itself. Create an app at [developer.x.com](https://developer.x.com), copy its bearer token into `X_BEARER_TOKEN` in Vercel and redeploy. The site then asks for the newest five posts twice a day (`src/lib/autox.ts`). X charges a small amount per post read, so set a spending limit there. Turn it off with a tick box in the studio.
+- **LinkedIn and Instagram** don't let personal sites read posts this way. Drag **Add to my site** from the Social posts tab to your bookmarks bar, open a post, select its words and click the bookmark. It opens the studio with the post filled in.
+
+A GitHub link on a project stays hidden while its repository is private and appears within an hour of it becoming public.
+
 `content/site.json` is the starting content. Once you publish an edit in the studio, the saved copy in Blob is used instead, so later edits belong in the studio.
 
 ## The scene
@@ -28,13 +35,13 @@ Changes are live as soon as you publish, with no redeploy.
 
 - `sky.ts` works out where the sun, moon and bright stars are over Providence.
 - `render.ts` draws Providence, Boston, Brown's gates and the robot. `prepare()` runs when the time changes and `frame()` runs for each animation frame.
-- `room.ts` draws my room. The window shows the real sky and the monitor shows the site.
+- `room.ts` draws my room, above the books. The window shows the real sky and the monitor shows the site.
 
 The page is light while the sun is up in Providence and dark once it sets (`src/lib/clock.ts`). Trees, grass and weather follow the season.
 
 ## Other moving parts
 
-- `src/components/chess.worker.ts` is the chess engine: alpha-beta with a transposition table, in a web worker. `chess.js` enforces the rules on the page.
+- `src/components/chess.worker.ts` is the chess engine: alpha-beta with a transposition table, in a web worker. The rating slider sets how far it looks ahead, how roughly it judges and how often it slips. `chess.js` enforces the rules on the page.
 - `src/lib/commits.ts` reads my public GitHub calendar every six hours for the skyline, with a saved copy in `content/commits.json` if that fails.
 - `src/components/Toys.tsx` has the small animations for projects without a recording.
 - `src/lib/icons.ts` finds a logo for a tool by its name, so new tools added in the studio get one too.

@@ -1,18 +1,20 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import css from "./PhotoStack.module.css";
-/** A pile of prints. Click to send the top one to the back. */
-export default function PhotoStack({ photos }: { photos: { src: string; alt: string; caption: string }[] }) {
-  const [top, setTop] = useState(0), n = photos.length;
+type Photo = { src: string; alt: string; caption: string };
+/** A pile of prints. Click or swipe to send the top one to the back. Only the top few are loaded. */
+export default function PhotoStack({ photos }: { photos: Photo[] }) {
+  const [top, setTop] = useState(0), [gone, setGone] = useState(-1), n = photos.length, x = useRef(0), swiped = useRef(false);
+  useEffect(() => { if (gone < 0) return; const id = setTimeout(() => setGone(-1), 420); return () => clearTimeout(id); }, [gone]);
   if (!n) return null;
+  const at = top % n, next = () => { setGone(at); setTop(at + 1); };
+  const show = Array.from({ length: Math.min(4, n) }, (_, k) => (at + k) % n); if (gone >= 0 && !show.includes(gone)) show.push(gone);
   return (
-    <div>
-      <button className={css.stack} onClick={() => setTop((t) => (t + 1) % n)} disabled={n < 2} aria-label={`${photos[top % n].alt}${n > 1 ? ". Show the next photo" : ""}`}>
-        {photos.map((p, i) => { const k = (i - (top % n) + n) % n; return (
-          // eslint-disable-next-line @next/next/no-img-element
-          <span key={p.src + i} className={css.print} data-back={k === n - 1 && n > 1 && top > 0 ? "" : undefined} style={{ zIndex: n - k, transform: `translate(${Math.min(k, 3) * 9}px, ${Math.min(k, 3) * 7}px) rotate(${k ? (i % 2 ? 1 : -1) * (2 + k) : -1.2}deg)` }}><img src={p.src} alt="" /><span>{p.caption}</span></span>); })}
-      </button>
-      {n > 1 ? <p className={css.hint}>Click for another.</p> : null}
-    </div>
+    <button className={css.stack} disabled={n < 2} aria-label={`${photos[at].alt}${n > 1 ? ". Show the next photo" : ""}`}
+      onPointerDown={(e) => { x.current = e.clientX; swiped.current = false; }} onPointerUp={(e) => { if (n > 1 && Math.abs(e.clientX - x.current) > 40) { swiped.current = true; next(); } }} onClick={() => { if (!swiped.current) next(); swiped.current = false; }}>
+      {show.map((i, k) => { const p = photos[i], away = i === gone, d = Math.min(k, 3); return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <span key={p.src} className={css.print} data-away={away || undefined} data-caption={p.caption ? "" : undefined} style={{ zIndex: away ? 9 : 4 - k, transform: `translate(${d * 8}px, ${d * 7}px) rotate(${k ? (i % 2 ? 1 : -1) * (1.4 + k * 0.8) : -0.8}deg)` }}><img src={p.src} alt="" draggable={false} />{p.caption ? <span>{p.caption}</span> : null}</span>); })}
+    </button>
   );
 }

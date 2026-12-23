@@ -1,8 +1,0 @@
-.wrap { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3rem); align-items: center; }
-.board { width: calc(100% - 6px); margin: 3px; aspect-ratio: 1; image-rendering: pixelated; box-shadow: 0 -3px var(--line), 0 3px var(--line), -3px 0 var(--line), 3px 0 var(--line), 9px 9px 0 var(--shade); }
-.side { display: grid; gap: 1.1rem; justify-items: start; max-width: 32rem; }
-.form { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; } .form label { font-weight: 600; }
-.form input { width: 9rem; background: var(--bg); border: 3px solid var(--line); padding: 0.55rem 0.7rem; font-family: var(--mono); }
-.say { font: 700 0.95rem/1.45 var(--mono); min-height: 2.9em; } .soft { color: var(--soft); font-size: 0.95rem; }
-.file { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; position: relative; } .file:focus-within { outline: 3px solid var(--accent); outline-offset: 4px; }
-@media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
